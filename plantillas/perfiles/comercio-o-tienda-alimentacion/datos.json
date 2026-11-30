@@ -1,0 +1,98 @@
+{
+ "tema": "comercio",
+ "fotos_carpeta": "comercio",
+ "cta": {
+  "texto": "Preguntar por WhatsApp",
+  "mensaje": "Hola, quería preguntar por"
+ },
+ "cta2": "Ver novedades",
+ "meta_extra": "Novedades, horario y cómo llegar.",
+ "schema_tipo": "GroceryStore",
+ "actividad": "Alimentación",
+ "protagonista": {
+  "modo": "tarjeta",
+  "titulo": "Hoy tenemos",
+  "items": [
+   {
+    "texto": "Producto de temporada",
+    "valor": "Fresco"
+   },
+   {
+    "texto": "Pan del día",
+    "valor": "Recién hecho"
+   },
+   {
+    "texto": "Oferta de la semana",
+    "valor": ""
+   }
+  ]
+ },
+ "lista": {
+  "id": "productos",
+  "titulo": "Nuestros productos",
+  "nav": "Productos",
+  "nota": "Te lo reservamos por WhatsApp.",
+  "secciones": [
+   {
+    "seccion": "Frescos",
+    "items": [
+     {
+      "nombre": "Fruta y verdura"
+     },
+     {
+      "nombre": "Carnes"
+     },
+     {
+      "nombre": "Quesos"
+     }
+    ]
+   },
+   {
+    "seccion": "Despensa",
+    "items": [
+     {
+      "nombre": "Aceite"
+     },
+     {
+      "nombre": "Conservas"
+     },
+     {
+      "nombre": "Vinos"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Comprar con nosotros",
+   "nota": "",
+   "items": [
+    "Pedido por WhatsApp",
+    "Reparto en el barrio",
+    "Producto local"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#7c2d12",
+  "acento": "#fb923c"
+ },
+ "nombre": "Tu negocio · Alimentación",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Alimentación. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Clark Street Mercantile, Laura Peruchi, A65 Design, Nadiia Shuran, Baby Natur e Irene Kredenets en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Alimentación · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

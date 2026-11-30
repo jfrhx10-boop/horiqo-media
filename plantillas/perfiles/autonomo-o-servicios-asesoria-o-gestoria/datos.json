@@ -1,0 +1,117 @@
+{
+ "tema": "servicios",
+ "fotos_carpeta": "servicios",
+ "cta": {
+  "texto": "Consultar por WhatsApp",
+  "mensaje": "Hola, quería consultar"
+ },
+ "cta2": "Ver servicios",
+ "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+ "schema_tipo": "AccountingService",
+ "actividad": "Asesoría",
+ "protagonista": {
+  "modo": "pasos",
+  "titulo": "Empezamos en 3 pasos",
+  "items": [
+   {
+    "texto": "Nos cuentas tu caso"
+   },
+   {
+    "texto": "Te decimos qué necesitas y cuánto cuesta"
+   },
+   {
+    "texto": "Nos encargamos de todo"
+   }
+  ],
+  "pregunta": "¿Qué necesitas?",
+  "opciones": [
+   "Soy autónomo",
+   "Tengo una sociedad",
+   "La renta",
+   "Empezar un negocio"
+  ]
+ },
+ "galeria_titulo": "Nuestra oficina",
+ "lista": {
+  "id": "servicios",
+  "titulo": "Lo que hacemos",
+  "nav": "Servicios",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "Autónomos",
+    "items": [
+     {
+      "nombre": "Alta y cuota"
+     },
+     {
+      "nombre": "Impuestos trimestrales"
+     },
+     {
+      "nombre": "Facturación"
+     }
+    ]
+   },
+   {
+    "seccion": "Empresas",
+    "items": [
+     {
+      "nombre": "Contabilidad"
+     },
+     {
+      "nombre": "Sociedades"
+     },
+     {
+      "nombre": "Nóminas"
+     }
+    ]
+   },
+   {
+    "seccion": "Particulares",
+    "items": [
+     {
+      "nombre": "Renta"
+     },
+     {
+      "nombre": "Herencias"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Trabajamos con",
+   "nota": "",
+   "items": [
+    "Factura electrónica",
+    "Verifactu",
+    "Atención por WhatsApp",
+    "Online o en la oficina"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/asesoria.jpg",
+ "credito_portada": "Jakub Żerdzicki",
+ "colores": {
+  "principal": "#1e3a8a",
+  "acento": "#38bdf8"
+ },
+ "nombre": "Tu negocio · Asesoría",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Asesoría. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Jakub Żerdzicki, Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash, Josh Sonnenberg y Suzanne Rushton",
+ "aviso": "Propuesta para Tu negocio · Asesoría · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

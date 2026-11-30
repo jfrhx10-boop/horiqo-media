@@ -1,0 +1,111 @@
+{
+ "tema": "clinicas",
+ "fotos_carpeta": "clinicas",
+ "cta": {
+  "texto": "Pedir cita por WhatsApp",
+  "mensaje": "Hola, quería pedir cita"
+ },
+ "cta2": "Ver tratamientos",
+ "meta_extra": "Tratamientos, equipo y cita.",
+ "schema_tipo": "Dentist",
+ "actividad": "Clínica dental",
+ "protagonista": {
+  "modo": "citas",
+  "titulo": "Próximas citas libres",
+  "nota": "Elige una hora y te la confirmamos por WhatsApp.",
+  "items": [
+   {
+    "texto": "Mañana · 10:30"
+   },
+   {
+    "texto": "Jueves · 17:00"
+   },
+   {
+    "texto": "Viernes · 9:15"
+   }
+  ]
+ },
+ "lista": {
+  "id": "tratamientos",
+  "titulo": "Tratamientos",
+  "nav": "Tratamientos",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "General",
+    "items": [
+     {
+      "nombre": "Primera visita"
+     },
+     {
+      "nombre": "Limpieza"
+     },
+     {
+      "nombre": "Empastes"
+     }
+    ]
+   },
+   {
+    "seccion": "Estética",
+    "items": [
+     {
+      "nombre": "Blanqueamiento"
+     },
+     {
+      "nombre": "Carillas"
+     }
+    ]
+   },
+   {
+    "seccion": "Ortodoncia e implantes",
+    "items": [
+     {
+      "nombre": "Ortodoncia invisible"
+     },
+     {
+      "nombre": "Implantes"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "equipo",
+   "titulo": "Quién te atiende",
+   "nota": "Siempre el mismo equipo, desde la primera visita.",
+   "personas": []
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Facilidades",
+   "nota": "Pregúntanos por tu aseguradora.",
+   "items": [
+    "Financiación",
+    "Urgencias",
+    "Aseguradoras",
+    "Accesible"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#0f5e4c",
+  "acento": "#d1fae5"
+ },
+ "nombre": "Tu negocio · Clínica dental",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Clínica dental. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Benyamin Bohlouli, Atikah Akhtar y Ozkan Guner en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Clínica dental · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

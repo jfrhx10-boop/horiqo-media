@@ -1,0 +1,2188 @@
+{
+ "Restaurante o bar": {
+  "Restaurante": {
+   "tema": "hosteleria",
+   "fotos_carpeta": "hosteleria",
+   "cta": {
+    "texto": "Reservar por WhatsApp",
+    "mensaje": "Hola, quería reservar mesa"
+   },
+   "cta2": "Ver la carta",
+   "meta_extra": "Carta, horario y reservas.",
+   "schema_tipo": "Restaurant",
+   "actividad": "Restaurante",
+   "protagonista": {
+    "modo": "pizarra",
+    "titulo": "Hoy te recomendamos",
+    "items": [
+     {
+      "texto": "Plato del día",
+      "valor": ""
+     },
+     {
+      "texto": "Pescado de lonja",
+      "valor": ""
+     },
+     {
+      "texto": "Postre casero",
+      "valor": ""
+     }
+    ]
+   },
+   "lista": {
+    "id": "carta",
+    "titulo": "Nuestra carta",
+    "nav": "Carta",
+    "nota": "Pregunta por los platos fuera de carta.",
+    "secciones": [
+     {
+      "seccion": "Entrantes",
+      "items": [
+       {
+        "nombre": "Entrante 1"
+       },
+       {
+        "nombre": "Entrante 2"
+       }
+      ]
+     },
+     {
+      "seccion": "Principales",
+      "items": [
+       {
+        "nombre": "Principal 1"
+       },
+       {
+        "nombre": "Principal 2"
+       }
+      ]
+     },
+     {
+      "seccion": "Postres",
+      "items": [
+       {
+        "nombre": "Postre 1"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Antes de venir",
+     "nota": "",
+     "items": [
+      "Reservas para grupos",
+      "Menú del día",
+      "Opciones sin gluten",
+      "Terraza",
+      "Accesible"
+     ]
+    }
+   ]
+  },
+  "Bar o taberna": {
+   "tema": "hosteleria",
+   "fotos_carpeta": "hosteleria",
+   "cta": {
+    "texto": "Reservar por WhatsApp",
+    "mensaje": "Hola, quería reservar mesa"
+   },
+   "cta2": "Ver la carta",
+   "meta_extra": "Carta, horario y reservas.",
+   "schema_tipo": "BarOrPub",
+   "actividad": "Bar de tapas",
+   "protagonista": {
+    "modo": "pizarra",
+    "titulo": "Tapas de hoy",
+    "items": [
+     {
+      "texto": "Tapa del día",
+      "valor": ""
+     },
+     {
+      "texto": "Montadito de la casa",
+      "valor": ""
+     },
+     {
+      "texto": "Vino de la tierra",
+      "valor": ""
+     }
+    ]
+   },
+   "lista": {
+    "id": "carta",
+    "titulo": "Tapas y raciones",
+    "nav": "Carta",
+    "nota": "Todas nuestras tapas también en ración.",
+    "secciones": [
+     {
+      "seccion": "Tapas",
+      "items": [
+       {
+        "nombre": "Tapa 1"
+       },
+       {
+        "nombre": "Tapa 2"
+       },
+       {
+        "nombre": "Tapa 3"
+       }
+      ]
+     },
+     {
+      "seccion": "Raciones",
+      "items": [
+       {
+        "nombre": "Ración 1"
+       },
+       {
+        "nombre": "Ración 2"
+       }
+      ]
+     },
+     {
+      "seccion": "Bebidas",
+      "items": [
+       {
+        "nombre": "Vinos de la tierra"
+       },
+       {
+        "nombre": "Cervezas"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "En la barra",
+     "nota": "",
+     "items": [
+      "Fútbol en directo",
+      "Terraza",
+      "Reservas para grupos",
+      "Tapa con cada consumición"
+     ]
+    }
+   ]
+  },
+  "Cafetería": {
+   "tema": "hosteleria",
+   "fotos_carpeta": "hosteleria",
+   "cta": {
+    "texto": "Encargar por WhatsApp",
+    "mensaje": "Hola, quería encargar"
+   },
+   "cta2": "Ver desayunos",
+   "meta_extra": "Carta, horario y reservas.",
+   "schema_tipo": "CafeOrCoffeeShop",
+   "actividad": "Cafetería",
+   "protagonista": {
+    "modo": "pizarra",
+    "titulo": "Desayunos de hoy",
+    "items": [
+     {
+      "texto": "Tostada con tomate y aceite",
+      "valor": ""
+     },
+     {
+      "texto": "Café y bollería",
+      "valor": ""
+     },
+     {
+      "texto": "Zumo natural",
+      "valor": ""
+     }
+    ]
+   },
+   "lista": {
+    "id": "carta",
+    "titulo": "Desayunos y meriendas",
+    "nav": "Carta",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Desayunos",
+      "items": [
+       {
+        "nombre": "Tostadas"
+       },
+       {
+        "nombre": "Bollería"
+       }
+      ]
+     },
+     {
+      "seccion": "Cafés",
+      "items": [
+       {
+        "nombre": "Café con leche"
+       },
+       {
+        "nombre": "Cortado"
+       },
+       {
+        "nombre": "Bebidas vegetales"
+       }
+      ]
+     },
+     {
+      "seccion": "Meriendas",
+      "items": [
+       {
+        "nombre": "Tartas caseras"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Además",
+     "nota": "",
+     "items": [
+      "Tartas por encargo",
+      "Para llevar",
+      "Wifi",
+      "Leche sin lactosa y vegetal"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/cafeteria.jpg",
+   "credito_portada": "Joshua Rodriguez"
+  },
+  "Varios locales": {
+   "tema": "hosteleria",
+   "fotos_carpeta": "hosteleria",
+   "cta": {
+    "texto": "Reservar por WhatsApp",
+    "mensaje": "Hola, quería reservar mesa"
+   },
+   "cta2": "Ver la carta",
+   "meta_extra": "Carta, horario y reservas.",
+   "schema_tipo": "Restaurant",
+   "actividad": "Grupo de hostelería",
+   "protagonista": {
+    "modo": "tarjeta",
+    "titulo": "Nuestros locales",
+    "items": [
+     {
+      "texto": "Local 1",
+      "valor": "Centro"
+     },
+     {
+      "texto": "Local 2",
+      "valor": "Zona norte"
+     },
+     {
+      "texto": "Local 3",
+      "valor": "Terraza"
+     }
+    ]
+   },
+   "lista": {
+    "id": "carta",
+    "titulo": "La carta de la casa",
+    "nav": "Carta",
+    "nota": "Cada local tiene alguna especialidad propia.",
+    "secciones": [
+     {
+      "seccion": "Para compartir",
+      "items": [
+       {
+        "nombre": "Plato 1"
+       },
+       {
+        "nombre": "Plato 2"
+       }
+      ]
+     },
+     {
+      "seccion": "Principales",
+      "items": [
+       {
+        "nombre": "Plato 3"
+       },
+       {
+        "nombre": "Plato 4"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Para grupos y eventos",
+     "nota": "",
+     "items": [
+      "Comidas de empresa",
+      "Celebraciones",
+      "Menús cerrados",
+      "Reserva en cualquier local"
+     ]
+    }
+   ]
+  }
+ },
+ "Clínica o salud": {
+  "Fisioterapia": {
+   "tema": "clinicas",
+   "fotos_carpeta": "clinicas",
+   "cta": {
+    "texto": "Pedir cita por WhatsApp",
+    "mensaje": "Hola, quería pedir cita"
+   },
+   "cta2": "Ver tratamientos",
+   "meta_extra": "Tratamientos, equipo y cita.",
+   "schema_tipo": "Physiotherapy",
+   "actividad": "Fisioterapia",
+   "protagonista": {
+    "modo": "citas",
+    "titulo": "Próximas citas libres",
+    "nota": "Elige una hora y te la confirmamos por WhatsApp.",
+    "items": [
+     {
+      "texto": "Mañana · 10:30"
+     },
+     {
+      "texto": "Jueves · 17:00"
+     },
+     {
+      "texto": "Viernes · 9:15"
+     }
+    ]
+   },
+   "lista": {
+    "id": "tratamientos",
+    "titulo": "Tratamientos",
+    "nav": "Tratamientos",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Fisioterapia",
+      "items": [
+       {
+        "nombre": "Fisioterapia general"
+       },
+       {
+        "nombre": "Deportiva"
+       },
+       {
+        "nombre": "Suelo pélvico"
+       }
+      ]
+     },
+     {
+      "seccion": "Técnicas",
+      "items": [
+       {
+        "nombre": "Punción seca"
+       },
+       {
+        "nombre": "Ejercicio terapéutico"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "equipo",
+     "titulo": "Quién te atiende",
+     "nota": "Siempre el mismo equipo, desde la primera visita.",
+     "personas": []
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Facilidades",
+     "nota": "Pregúntanos por tu aseguradora.",
+     "items": [
+      "Bonos de sesiones",
+      "Mutuas deportivas",
+      "A domicilio",
+      "Accesible"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/fisioterapia.jpg",
+   "credito_portada": "Kimiya Sabbaghan"
+  },
+  "Dental": {
+   "tema": "clinicas",
+   "fotos_carpeta": "clinicas",
+   "cta": {
+    "texto": "Pedir cita por WhatsApp",
+    "mensaje": "Hola, quería pedir cita"
+   },
+   "cta2": "Ver tratamientos",
+   "meta_extra": "Tratamientos, equipo y cita.",
+   "schema_tipo": "Dentist",
+   "actividad": "Clínica dental",
+   "protagonista": {
+    "modo": "citas",
+    "titulo": "Próximas citas libres",
+    "nota": "Elige una hora y te la confirmamos por WhatsApp.",
+    "items": [
+     {
+      "texto": "Mañana · 10:30"
+     },
+     {
+      "texto": "Jueves · 17:00"
+     },
+     {
+      "texto": "Viernes · 9:15"
+     }
+    ]
+   },
+   "lista": {
+    "id": "tratamientos",
+    "titulo": "Tratamientos",
+    "nav": "Tratamientos",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "General",
+      "items": [
+       {
+        "nombre": "Primera visita"
+       },
+       {
+        "nombre": "Limpieza"
+       },
+       {
+        "nombre": "Empastes"
+       }
+      ]
+     },
+     {
+      "seccion": "Estética",
+      "items": [
+       {
+        "nombre": "Blanqueamiento"
+       },
+       {
+        "nombre": "Carillas"
+       }
+      ]
+     },
+     {
+      "seccion": "Ortodoncia e implantes",
+      "items": [
+       {
+        "nombre": "Ortodoncia invisible"
+       },
+       {
+        "nombre": "Implantes"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "equipo",
+     "titulo": "Quién te atiende",
+     "nota": "Siempre el mismo equipo, desde la primera visita.",
+     "personas": []
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Facilidades",
+     "nota": "Pregúntanos por tu aseguradora.",
+     "items": [
+      "Financiación",
+      "Urgencias",
+      "Aseguradoras",
+      "Accesible"
+     ]
+    }
+   ]
+  },
+  "Podología": {
+   "tema": "clinicas",
+   "fotos_carpeta": "clinicas",
+   "cta": {
+    "texto": "Pedir cita por WhatsApp",
+    "mensaje": "Hola, quería pedir cita"
+   },
+   "cta2": "Ver tratamientos",
+   "meta_extra": "Tratamientos, equipo y cita.",
+   "schema_tipo": "MedicalClinic",
+   "actividad": "Podología",
+   "protagonista": {
+    "modo": "citas",
+    "titulo": "Próximas citas libres",
+    "nota": "Elige una hora y te la confirmamos por WhatsApp.",
+    "items": [
+     {
+      "texto": "Mañana · 10:30"
+     },
+     {
+      "texto": "Jueves · 17:00"
+     },
+     {
+      "texto": "Viernes · 9:15"
+     }
+    ]
+   },
+   "lista": {
+    "id": "tratamientos",
+    "titulo": "Tratamientos",
+    "nav": "Tratamientos",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Podología",
+      "items": [
+       {
+        "nombre": "Quiropodia"
+       },
+       {
+        "nombre": "Estudio de la pisada"
+       },
+       {
+        "nombre": "Plantillas a medida"
+       }
+      ]
+     },
+     {
+      "seccion": "Especialidades",
+      "items": [
+       {
+        "nombre": "Pie diabético"
+       },
+       {
+        "nombre": "Uñas"
+       },
+       {
+        "nombre": "Podología infantil"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "equipo",
+     "titulo": "Quién te atiende",
+     "nota": "Siempre el mismo equipo, desde la primera visita.",
+     "personas": []
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Facilidades",
+     "nota": "Pregúntanos por tu aseguradora.",
+     "items": [
+      "Estudio biomecánico",
+      "Plantillas en el día",
+      "Aseguradoras",
+      "Accesible"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/podologia.jpg",
+   "credito_portada": "Toralf Thomassen"
+  },
+  "Estética o dermatología": {
+   "tema": "clinicas",
+   "fotos_carpeta": "clinicas",
+   "cta": {
+    "texto": "Pedir cita por WhatsApp",
+    "mensaje": "Hola, quería pedir cita"
+   },
+   "cta2": "Ver tratamientos",
+   "meta_extra": "Tratamientos, equipo y cita.",
+   "schema_tipo": "MedicalClinic",
+   "actividad": "Dermatología y estética",
+   "protagonista": {
+    "modo": "citas",
+    "titulo": "Próximas citas libres",
+    "nota": "Elige una hora y te la confirmamos por WhatsApp.",
+    "items": [
+     {
+      "texto": "Mañana · 10:30"
+     },
+     {
+      "texto": "Jueves · 17:00"
+     },
+     {
+      "texto": "Viernes · 9:15"
+     }
+    ]
+   },
+   "lista": {
+    "id": "tratamientos",
+    "titulo": "Tratamientos",
+    "nav": "Tratamientos",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Dermatología",
+      "items": [
+       {
+        "nombre": "Revisión de lunares"
+       },
+       {
+        "nombre": "Acné"
+       },
+       {
+        "nombre": "Dermatología infantil"
+       }
+      ]
+     },
+     {
+      "seccion": "Estética",
+      "items": [
+       {
+        "nombre": "Láser"
+       },
+       {
+        "nombre": "Tratamientos faciales"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "equipo",
+     "titulo": "Quién te atiende",
+     "nota": "Siempre el mismo equipo, desde la primera visita.",
+     "personas": []
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Facilidades",
+     "nota": "Pregúntanos por tu aseguradora.",
+     "items": [
+      "Primera valoración",
+      "Financiación",
+      "Aseguradoras"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/dermatologia.jpg",
+   "credito_portada": "Karelys Ruiz"
+  },
+  "Psicología": {
+   "tema": "clinicas",
+   "fotos_carpeta": "clinicas",
+   "cta": {
+    "texto": "Pedir cita por WhatsApp",
+    "mensaje": "Hola, quería pedir cita"
+   },
+   "cta2": "Ver tratamientos",
+   "meta_extra": "Tratamientos, equipo y cita.",
+   "schema_tipo": "MedicalBusiness",
+   "actividad": "Psicología",
+   "protagonista": {
+    "modo": "citas",
+    "titulo": "Próximas horas libres",
+    "nota": "Presencial u online. Te confirmamos por WhatsApp.",
+    "items": [
+     {
+      "texto": "Mañana · 10:30"
+     },
+     {
+      "texto": "Jueves · 17:00"
+     },
+     {
+      "texto": "Viernes · 9:15"
+     }
+    ]
+   },
+   "lista": {
+    "id": "tratamientos",
+    "titulo": "En qué te ayudamos",
+    "nav": "Tratamientos",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Terapia",
+      "items": [
+       {
+        "nombre": "Ansiedad y estrés"
+       },
+       {
+        "nombre": "Terapia de pareja"
+       },
+       {
+        "nombre": "Infanto-juvenil"
+       }
+      ]
+     },
+     {
+      "seccion": "Formatos",
+      "items": [
+       {
+        "nombre": "Presencial"
+       },
+       {
+        "nombre": "Online"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "equipo",
+     "titulo": "Quién te atiende",
+     "nota": "Siempre el mismo equipo, desde la primera visita.",
+     "personas": []
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Facilidades",
+     "nota": "Pregúntanos por tu aseguradora.",
+     "items": [
+      "Primera sesión de valoración",
+      "Sesiones online",
+      "Confidencialidad"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/psicologia.jpg",
+   "credito_portada": "Amelia Lowell"
+  },
+  "Otra": {
+   "tema": "clinicas",
+   "fotos_carpeta": "clinicas",
+   "cta": {
+    "texto": "Pedir cita por WhatsApp",
+    "mensaje": "Hola, quería pedir cita"
+   },
+   "cta2": "Ver tratamientos",
+   "meta_extra": "Tratamientos, equipo y cita.",
+   "schema_tipo": "MedicalClinic",
+   "actividad": "Clínica",
+   "protagonista": {
+    "modo": "citas",
+    "titulo": "Próximas citas libres",
+    "nota": "Elige una hora y te la confirmamos por WhatsApp.",
+    "items": [
+     {
+      "texto": "Mañana · 10:30"
+     },
+     {
+      "texto": "Jueves · 17:00"
+     },
+     {
+      "texto": "Viernes · 9:15"
+     }
+    ]
+   },
+   "lista": {
+    "id": "tratamientos",
+    "titulo": "Tratamientos",
+    "nav": "Tratamientos",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Servicios",
+      "items": [
+       {
+        "nombre": "Primera consulta"
+       },
+       {
+        "nombre": "Tratamiento 1"
+       },
+       {
+        "nombre": "Tratamiento 2"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "equipo",
+     "titulo": "Quién te atiende",
+     "nota": "Siempre el mismo equipo, desde la primera visita.",
+     "personas": []
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Facilidades",
+     "nota": "Pregúntanos por tu aseguradora.",
+     "items": [
+      "Aseguradoras",
+      "Financiación",
+      "Accesible"
+     ]
+    }
+   ]
+  }
+ },
+ "Distribución o recambios": {
+  "Maquinaria industrial": {
+   "tema": "recambios",
+   "fotos_carpeta": "recambios",
+   "cta": {
+    "texto": "Pedir por WhatsApp",
+    "mensaje": "Hola, busco esta referencia:"
+   },
+   "cta2": "Ver catálogo",
+   "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+   "schema_tipo": "Store",
+   "actividad": "Recambios industriales",
+   "protagonista": {
+    "modo": "buscador",
+    "titulo": "Búscalo por referencia",
+    "busqueda": "6205",
+    "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+    "items": [
+     {
+      "texto": "Rodamiento SKF 6205-2RS1",
+      "valor": "En stock",
+      "busca": "rodamiento"
+     },
+     {
+      "texto": "Rodamiento FAG 6205-2RSR",
+      "valor": "En stock",
+      "busca": "rodamiento"
+     },
+     {
+      "texto": "Correa Gates SPZ 1250",
+      "valor": "En stock",
+      "busca": "correa"
+     },
+     {
+      "texto": "Retén 35x52x7 NBR",
+      "valor": "En stock",
+      "busca": "reten"
+     }
+    ]
+   },
+   "lista": {
+    "id": "catalogo",
+    "titulo": "Catálogo",
+    "nav": "Catálogo",
+    "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+    "secciones": [
+     {
+      "seccion": "Rodamientos",
+      "items": [
+       {
+        "nombre": "Rodamientos de bolas"
+       },
+       {
+        "nombre": "Rodamientos de rodillos"
+       }
+      ]
+     },
+     {
+      "seccion": "Transmisión",
+      "items": [
+       {
+        "nombre": "Correas"
+       },
+       {
+        "nombre": "Cadenas y piñones"
+       }
+      ]
+     },
+     {
+      "seccion": "Hidráulica",
+      "items": [
+       {
+        "nombre": "Latiguillos"
+       },
+       {
+        "nombre": "Filtros"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "marcas",
+     "titulo": "Marcas con las que trabajamos",
+     "items": [
+      "SKF",
+      "FAG",
+      "NSK",
+      "Gates",
+      "Optibelt",
+      "Parker",
+      "Donaldson"
+     ]
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Cómo te lo hacemos llegar",
+     "nota": "",
+     "items": [
+      "Recogida en mostrador",
+      "Envío 24-48 h",
+      "Pedido por WhatsApp con foto",
+      "Factura a empresa"
+     ]
+    }
+   ]
+  },
+  "Agrícola": {
+   "tema": "recambios",
+   "fotos_carpeta": "recambios",
+   "cta": {
+    "texto": "Pedir por WhatsApp",
+    "mensaje": "Hola, busco esta referencia:"
+   },
+   "cta2": "Ver catálogo",
+   "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+   "schema_tipo": "Store",
+   "actividad": "Recambios agrícolas",
+   "protagonista": {
+    "modo": "buscador",
+    "titulo": "Búscalo por referencia",
+    "busqueda": "cuchilla",
+    "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+    "items": [
+     {
+      "texto": "Cuchilla de desbrozadora",
+      "valor": "En stock",
+      "busca": "cuchilla"
+     },
+     {
+      "texto": "Punta de cultivador",
+      "valor": "En stock",
+      "busca": "punta reja"
+     },
+     {
+      "texto": "Filtro de aceite tractor",
+      "valor": "24-48 h",
+      "busca": "filtro"
+     },
+     {
+      "texto": "Cardán homocinético",
+      "valor": "24-48 h",
+      "busca": "cardan transmision"
+     }
+    ]
+   },
+   "lista": {
+    "id": "catalogo",
+    "titulo": "Catálogo",
+    "nav": "Catálogo",
+    "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+    "secciones": [
+     {
+      "seccion": "Laboreo",
+      "items": [
+       {
+        "nombre": "Puntas y rejas"
+       },
+       {
+        "nombre": "Cuchillas"
+       }
+      ]
+     },
+     {
+      "seccion": "Tractor",
+      "items": [
+       {
+        "nombre": "Filtros"
+       },
+       {
+        "nombre": "Iluminación"
+       },
+       {
+        "nombre": "Asientos"
+       }
+      ]
+     },
+     {
+      "seccion": "Transmisión",
+      "items": [
+       {
+        "nombre": "Cardanes"
+       },
+       {
+        "nombre": "Cadenas"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "marcas",
+     "titulo": "Marcas con las que trabajamos",
+     "items": [
+      "John Deere",
+      "New Holland",
+      "Kverneland",
+      "Bondioli & Pavesi",
+      "Hifi Filter"
+     ]
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Cómo te lo hacemos llegar",
+     "nota": "",
+     "items": [
+      "Recogida en mostrador",
+      "Envío 24-48 h",
+      "Pedido por WhatsApp con foto",
+      "Factura a empresa",
+      "Reparto a fincas"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/agricola.jpg",
+   "credito_portada": "Randy Fath"
+  },
+  "Automóvil": {
+   "tema": "recambios",
+   "fotos_carpeta": "recambios",
+   "cta": {
+    "texto": "Pedir por WhatsApp",
+    "mensaje": "Hola, busco esta referencia:"
+   },
+   "cta2": "Ver catálogo",
+   "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+   "schema_tipo": "AutoPartsStore",
+   "actividad": "Recambios de automóvil",
+   "protagonista": {
+    "modo": "buscador",
+    "titulo": "Búscalo por referencia",
+    "busqueda": "pastillas",
+    "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+    "items": [
+     {
+      "texto": "Pastillas de freno delanteras",
+      "valor": "En stock",
+      "busca": "freno pastillas"
+     },
+     {
+      "texto": "Discos de freno",
+      "valor": "En stock",
+      "busca": "freno discos"
+     },
+     {
+      "texto": "Kit de distribución",
+      "valor": "24 h",
+      "busca": "correa distribucion"
+     },
+     {
+      "texto": "Batería 70 Ah",
+      "valor": "En stock",
+      "busca": "bateria"
+     }
+    ]
+   },
+   "lista": {
+    "id": "catalogo",
+    "titulo": "Catálogo",
+    "nav": "Catálogo",
+    "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+    "secciones": [
+     {
+      "seccion": "Frenos",
+      "items": [
+       {
+        "nombre": "Pastillas"
+       },
+       {
+        "nombre": "Discos"
+       }
+      ]
+     },
+     {
+      "seccion": "Motor",
+      "items": [
+       {
+        "nombre": "Filtros"
+       },
+       {
+        "nombre": "Distribución"
+       },
+       {
+        "nombre": "Aceites"
+       }
+      ]
+     },
+     {
+      "seccion": "Eléctrico",
+      "items": [
+       {
+        "nombre": "Baterías"
+       },
+       {
+        "nombre": "Lámparas"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "marcas",
+     "titulo": "Marcas con las que trabajamos",
+     "items": [
+      "Bosch",
+      "Brembo",
+      "Valeo",
+      "Mann-Filter",
+      "Varta",
+      "Castrol"
+     ]
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Cómo te lo hacemos llegar",
+     "nota": "",
+     "items": [
+      "Recogida en tienda",
+      "Reparto a talleres",
+      "Precios para profesionales",
+      "Búsqueda por matrícula"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/automovil.jpg",
+   "credito_portada": "Benjamin Brunner"
+  },
+  "Electrodomésticos": {
+   "tema": "recambios",
+   "fotos_carpeta": "recambios",
+   "cta": {
+    "texto": "Pedir por WhatsApp",
+    "mensaje": "Hola, busco esta referencia:"
+   },
+   "cta2": "Ver catálogo",
+   "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+   "schema_tipo": "Store",
+   "actividad": "Recambios de electrodomésticos",
+   "protagonista": {
+    "modo": "buscador",
+    "titulo": "Búscalo por referencia",
+    "busqueda": "resistencia",
+    "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+    "items": [
+     {
+      "texto": "Resistencia de lavadora",
+      "valor": "En stock",
+      "busca": "resistencia lavadora"
+     },
+     {
+      "texto": "Bomba de desagüe",
+      "valor": "En stock",
+      "busca": "bomba lavadora lavavajillas"
+     },
+     {
+      "texto": "Junta de puerta de frigorífico",
+      "valor": "48 h",
+      "busca": "junta frigorifico"
+     },
+     {
+      "texto": "Mando universal de aire",
+      "valor": "En stock",
+      "busca": "mando aire acondicionado"
+     }
+    ]
+   },
+   "lista": {
+    "id": "catalogo",
+    "titulo": "Catálogo",
+    "nav": "Catálogo",
+    "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+    "secciones": [
+     {
+      "seccion": "Lavado",
+      "items": [
+       {
+        "nombre": "Resistencias"
+       },
+       {
+        "nombre": "Bombas"
+       },
+       {
+        "nombre": "Correas"
+       }
+      ]
+     },
+     {
+      "seccion": "Frío",
+      "items": [
+       {
+        "nombre": "Juntas"
+       },
+       {
+        "nombre": "Termostatos"
+       }
+      ]
+     },
+     {
+      "seccion": "Clima",
+      "items": [
+       {
+        "nombre": "Mandos"
+       },
+       {
+        "nombre": "Filtros"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "marcas",
+     "titulo": "Marcas con las que trabajamos",
+     "items": [
+      "Bosch",
+      "Balay",
+      "Samsung",
+      "LG",
+      "Whirlpool",
+      "Daikin"
+     ]
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Cómo te lo hacemos llegar",
+     "nota": "",
+     "items": [
+      "Recogida en mostrador",
+      "Envío 24-48 h",
+      "Pedido por WhatsApp con foto",
+      "Factura a empresa",
+      "Te ayudamos a identificar la pieza"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/electrodomesticos.jpg",
+   "credito_portada": "PlanetCare"
+  },
+  "Otro": {
+   "tema": "recambios",
+   "fotos_carpeta": "recambios",
+   "cta": {
+    "texto": "Pedir por WhatsApp",
+    "mensaje": "Hola, busco esta referencia:"
+   },
+   "cta2": "Ver catálogo",
+   "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+   "schema_tipo": "Store",
+   "actividad": "Distribución",
+   "protagonista": {
+    "modo": "buscador",
+    "titulo": "Búscalo por referencia",
+    "busqueda": "referencia",
+    "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+    "items": [
+     {
+      "texto": "Producto 1",
+      "valor": "En stock",
+      "busca": "producto"
+     },
+     {
+      "texto": "Producto 2",
+      "valor": "En stock",
+      "busca": "producto"
+     },
+     {
+      "texto": "Producto 3",
+      "valor": "24-48 h",
+      "busca": "producto"
+     }
+    ]
+   },
+   "lista": {
+    "id": "catalogo",
+    "titulo": "Catálogo",
+    "nav": "Catálogo",
+    "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+    "secciones": [
+     {
+      "seccion": "Familia 1",
+      "items": [
+       {
+        "nombre": "Producto 1"
+       },
+       {
+        "nombre": "Producto 2"
+       }
+      ]
+     },
+     {
+      "seccion": "Familia 2",
+      "items": [
+       {
+        "nombre": "Producto 3"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "marcas",
+     "titulo": "Marcas con las que trabajamos",
+     "items": [
+      "Marca 1",
+      "Marca 2",
+      "Marca 3"
+     ]
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Cómo te lo hacemos llegar",
+     "nota": "",
+     "items": [
+      "Recogida en mostrador",
+      "Envío 24-48 h",
+      "Pedido por WhatsApp con foto",
+      "Factura a empresa"
+     ]
+    }
+   ]
+  }
+ },
+ "Autónomo o servicios": {
+  "Reformas y oficios": {
+   "tema": "servicios",
+   "fotos_carpeta": "servicios",
+   "cta": {
+    "texto": "Pedir presupuesto",
+    "mensaje": "Hola, quería un presupuesto para"
+   },
+   "cta2": "Ver servicios",
+   "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+   "schema_tipo": "HomeAndConstructionBusiness",
+   "actividad": "Reformas",
+   "protagonista": {
+    "modo": "pasos",
+    "titulo": "Tu presupuesto en 24 h",
+    "items": [
+     {
+      "texto": "Nos cuentas qué necesitas"
+     },
+     {
+      "texto": "Vamos a verlo sin compromiso"
+     },
+     {
+      "texto": "Precio cerrado por escrito"
+     }
+    ],
+    "pregunta": "¿Qué quieres reformar?",
+    "opciones": [
+     "Baño",
+     "Cocina",
+     "Piso completo",
+     "Otra cosa"
+    ]
+   },
+   "galeria_titulo": "Trabajos realizados",
+   "lista": {
+    "id": "servicios",
+    "titulo": "Lo que hacemos",
+    "nav": "Servicios",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Reformas",
+      "items": [
+       {
+        "nombre": "Baños"
+       },
+       {
+        "nombre": "Cocinas"
+       },
+       {
+        "nombre": "Reforma integral"
+       }
+      ]
+     },
+     {
+      "seccion": "Oficios",
+      "items": [
+       {
+        "nombre": "Fontanería"
+       },
+       {
+        "nombre": "Electricidad"
+       },
+       {
+        "nombre": "Pintura"
+       },
+       {
+        "nombre": "Pladur"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Dónde trabajamos",
+     "nota": "Sin coste de desplazamiento para el presupuesto.",
+     "items": [
+      "Tu ciudad",
+      "Pueblos de alrededor"
+     ]
+    }
+   ]
+  },
+  "Asesoría o gestoría": {
+   "tema": "servicios",
+   "fotos_carpeta": "servicios",
+   "cta": {
+    "texto": "Consultar por WhatsApp",
+    "mensaje": "Hola, quería consultar"
+   },
+   "cta2": "Ver servicios",
+   "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+   "schema_tipo": "AccountingService",
+   "actividad": "Asesoría",
+   "protagonista": {
+    "modo": "pasos",
+    "titulo": "Empezamos en 3 pasos",
+    "items": [
+     {
+      "texto": "Nos cuentas tu caso"
+     },
+     {
+      "texto": "Te decimos qué necesitas y cuánto cuesta"
+     },
+     {
+      "texto": "Nos encargamos de todo"
+     }
+    ],
+    "pregunta": "¿Qué necesitas?",
+    "opciones": [
+     "Soy autónomo",
+     "Tengo una sociedad",
+     "La renta",
+     "Empezar un negocio"
+    ]
+   },
+   "galeria_titulo": "Nuestra oficina",
+   "lista": {
+    "id": "servicios",
+    "titulo": "Lo que hacemos",
+    "nav": "Servicios",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Autónomos",
+      "items": [
+       {
+        "nombre": "Alta y cuota"
+       },
+       {
+        "nombre": "Impuestos trimestrales"
+       },
+       {
+        "nombre": "Facturación"
+       }
+      ]
+     },
+     {
+      "seccion": "Empresas",
+      "items": [
+       {
+        "nombre": "Contabilidad"
+       },
+       {
+        "nombre": "Sociedades"
+       },
+       {
+        "nombre": "Nóminas"
+       }
+      ]
+     },
+     {
+      "seccion": "Particulares",
+      "items": [
+       {
+        "nombre": "Renta"
+       },
+       {
+        "nombre": "Herencias"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Trabajamos con",
+     "nota": "",
+     "items": [
+      "Factura electrónica",
+      "Verifactu",
+      "Atención por WhatsApp",
+      "Online o en la oficina"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/asesoria.jpg",
+   "credito_portada": "Jakub Żerdzicki"
+  },
+  "Abogados": {
+   "tema": "servicios",
+   "fotos_carpeta": "servicios",
+   "cta": {
+    "texto": "Consultar mi caso",
+    "mensaje": "Hola, quería consultar un caso de"
+   },
+   "cta2": "Ver servicios",
+   "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+   "schema_tipo": "LegalService",
+   "actividad": "Despacho de abogados",
+   "protagonista": {
+    "modo": "pasos",
+    "titulo": "Primera consulta",
+    "items": [
+     {
+      "texto": "Nos explicas tu caso"
+     },
+     {
+      "texto": "Te decimos qué opciones tienes"
+     },
+     {
+      "texto": "Presupuesto claro antes de empezar"
+     }
+    ],
+    "pregunta": "¿De qué se trata?",
+    "opciones": [
+     "Laboral",
+     "Familia",
+     "Herencias",
+     "Reclamaciones"
+    ]
+   },
+   "galeria_titulo": "El despacho",
+   "lista": {
+    "id": "servicios",
+    "titulo": "Lo que hacemos",
+    "nav": "Servicios",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Áreas",
+      "items": [
+       {
+        "nombre": "Derecho laboral"
+       },
+       {
+        "nombre": "Familia y divorcios"
+       },
+       {
+        "nombre": "Herencias"
+       },
+       {
+        "nombre": "Reclamaciones y deudas"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "equipo",
+     "titulo": "El despacho",
+     "nota": "",
+     "personas": []
+    },
+    {
+     "tipo": "chips",
+     "titulo": "Cómo trabajamos",
+     "nota": "",
+     "items": [
+      "Presupuesto cerrado",
+      "Consulta online",
+      "Confidencialidad"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/abogados.jpg",
+   "credito_portada": "Vitaly Gariev"
+  },
+  "Formación o coaching": {
+   "tema": "servicios",
+   "fotos_carpeta": "servicios",
+   "cta": {
+    "texto": "Reservar plaza",
+    "mensaje": "Hola, quería información de"
+   },
+   "cta2": "Ver servicios",
+   "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+   "schema_tipo": "EducationalOrganization",
+   "actividad": "Formación",
+   "protagonista": {
+    "modo": "tarjeta",
+    "titulo": "Próximas convocatorias",
+    "items": [
+     {
+      "texto": "Curso 1",
+      "valor": "Plazas libres"
+     },
+     {
+      "texto": "Taller 2",
+      "valor": "Últimas plazas"
+     },
+     {
+      "texto": "Sesión individual",
+      "valor": "A tu ritmo"
+     }
+    ]
+   },
+   "galeria_titulo": "Así son las clases",
+   "lista": {
+    "id": "servicios",
+    "titulo": "Lo que hacemos",
+    "nav": "Servicios",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Cursos",
+      "items": [
+       {
+        "nombre": "Curso 1"
+       },
+       {
+        "nombre": "Curso 2"
+       }
+      ]
+     },
+     {
+      "seccion": "Individual",
+      "items": [
+       {
+        "nombre": "Sesiones 1 a 1"
+       },
+       {
+        "nombre": "Mentoría"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Formatos",
+     "nota": "",
+     "items": [
+      "Presencial",
+      "Online en directo",
+      "Grupos reducidos",
+      "Bonificable FUNDAE"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/formacion.jpg",
+   "credito_portada": "Wonderlane"
+  },
+  "Otro": {
+   "tema": "servicios",
+   "fotos_carpeta": "servicios",
+   "cta": {
+    "texto": "Pedir presupuesto",
+    "mensaje": "Hola, quería un presupuesto para"
+   },
+   "cta2": "Ver servicios",
+   "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+   "schema_tipo": "ProfessionalService",
+   "actividad": "Servicios profesionales",
+   "protagonista": {
+    "modo": "pasos",
+    "titulo": "Cómo trabajamos",
+    "items": [
+     {
+      "texto": "Nos cuentas qué necesitas"
+     },
+     {
+      "texto": "Te mandamos propuesta y precio"
+     },
+     {
+      "texto": "Nos ponemos con ello"
+     }
+    ]
+   },
+   "galeria_titulo": "Trabajos realizados",
+   "lista": {
+    "id": "servicios",
+    "titulo": "Lo que hacemos",
+    "nav": "Servicios",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Servicios",
+      "items": [
+       {
+        "nombre": "Servicio 1"
+       },
+       {
+        "nombre": "Servicio 2"
+       },
+       {
+        "nombre": "Servicio 3"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Por qué nosotros",
+     "nota": "",
+     "items": [
+      "Presupuesto sin compromiso",
+      "Respuesta en 24 h",
+      "Trato directo"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/pymes.jpg",
+   "credito_portada": "Redd Francisco"
+  }
+ },
+ "Comercio o tienda": {
+  "Moda y complementos": {
+   "tema": "comercio",
+   "fotos_carpeta": "comercio",
+   "cta": {
+    "texto": "Preguntar por WhatsApp",
+    "mensaje": "Hola, quería preguntar por"
+   },
+   "cta2": "Ver novedades",
+   "meta_extra": "Novedades, horario y cómo llegar.",
+   "schema_tipo": "ClothingStore",
+   "actividad": "Moda",
+   "protagonista": {
+    "modo": "novedades",
+    "titulo": "Esta semana ha llegado",
+    "items": [
+     {
+      "texto": "Novedad 1",
+      "valor": ""
+     },
+     {
+      "texto": "Novedad 2",
+      "valor": ""
+     },
+     {
+      "texto": "Novedad 3",
+      "valor": ""
+     }
+    ]
+   },
+   "lista": {
+    "id": "productos",
+    "titulo": "Lo que vas a encontrar",
+    "nav": "Productos",
+    "nota": "Te lo reservamos por WhatsApp.",
+    "secciones": [
+     {
+      "seccion": "Ropa",
+      "items": [
+       {
+        "nombre": "Vestidos"
+       },
+       {
+        "nombre": "Abrigos"
+       },
+       {
+        "nombre": "Pantalones"
+       }
+      ]
+     },
+     {
+      "seccion": "Complementos",
+      "items": [
+       {
+        "nombre": "Bolsos"
+       },
+       {
+        "nombre": "Pañuelos"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Comprar con nosotros",
+     "nota": "",
+     "items": [
+      "Tallas S a XL",
+      "Te lo reservamos 48 h",
+      "Cambios en 30 días",
+      "Tarjeta regalo"
+     ]
+    }
+   ]
+  },
+  "Hogar y decoración": {
+   "tema": "comercio",
+   "fotos_carpeta": "comercio",
+   "cta": {
+    "texto": "Preguntar por WhatsApp",
+    "mensaje": "Hola, quería preguntar por"
+   },
+   "cta2": "Ver novedades",
+   "meta_extra": "Novedades, horario y cómo llegar.",
+   "schema_tipo": "HomeGoodsStore",
+   "actividad": "Hogar y decoración",
+   "protagonista": {
+    "modo": "novedades",
+    "titulo": "Recién llegado",
+    "items": [
+     {
+      "texto": "Novedad 1",
+      "valor": ""
+     },
+     {
+      "texto": "Novedad 2",
+      "valor": ""
+     },
+     {
+      "texto": "Novedad 3",
+      "valor": ""
+     }
+    ]
+   },
+   "lista": {
+    "id": "productos",
+    "titulo": "Lo que vas a encontrar",
+    "nav": "Productos",
+    "nota": "Te lo reservamos por WhatsApp.",
+    "secciones": [
+     {
+      "seccion": "Decoración",
+      "items": [
+       {
+        "nombre": "Cojines y textil"
+       },
+       {
+        "nombre": "Lámparas"
+       },
+       {
+        "nombre": "Cuadros"
+       }
+      ]
+     },
+     {
+      "seccion": "Menaje",
+      "items": [
+       {
+        "nombre": "Vajilla"
+       },
+       {
+        "nombre": "Cocina"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Comprar con nosotros",
+     "nota": "",
+     "items": [
+      "Lista de bodas",
+      "Envío a domicilio",
+      "Envolvemos para regalo"
+     ]
+    }
+   ]
+  },
+  "Alimentación": {
+   "tema": "comercio",
+   "fotos_carpeta": "comercio",
+   "cta": {
+    "texto": "Preguntar por WhatsApp",
+    "mensaje": "Hola, quería preguntar por"
+   },
+   "cta2": "Ver novedades",
+   "meta_extra": "Novedades, horario y cómo llegar.",
+   "schema_tipo": "GroceryStore",
+   "actividad": "Alimentación",
+   "protagonista": {
+    "modo": "tarjeta",
+    "titulo": "Hoy tenemos",
+    "items": [
+     {
+      "texto": "Producto de temporada",
+      "valor": "Fresco"
+     },
+     {
+      "texto": "Pan del día",
+      "valor": "Recién hecho"
+     },
+     {
+      "texto": "Oferta de la semana",
+      "valor": ""
+     }
+    ]
+   },
+   "lista": {
+    "id": "productos",
+    "titulo": "Nuestros productos",
+    "nav": "Productos",
+    "nota": "Te lo reservamos por WhatsApp.",
+    "secciones": [
+     {
+      "seccion": "Frescos",
+      "items": [
+       {
+        "nombre": "Fruta y verdura"
+       },
+       {
+        "nombre": "Carnes"
+       },
+       {
+        "nombre": "Quesos"
+       }
+      ]
+     },
+     {
+      "seccion": "Despensa",
+      "items": [
+       {
+        "nombre": "Aceite"
+       },
+       {
+        "nombre": "Conservas"
+       },
+       {
+        "nombre": "Vinos"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Comprar con nosotros",
+     "nota": "",
+     "items": [
+      "Pedido por WhatsApp",
+      "Reparto en el barrio",
+      "Producto local"
+     ]
+    }
+   ]
+  },
+  "Electrónica": {
+   "tema": "comercio",
+   "fotos_carpeta": "comercio",
+   "cta": {
+    "texto": "Preguntar por WhatsApp",
+    "mensaje": "Hola, quería preguntar por"
+   },
+   "cta2": "Ver novedades",
+   "meta_extra": "Novedades, horario y cómo llegar.",
+   "schema_tipo": "ElectronicsStore",
+   "actividad": "Electrónica",
+   "protagonista": {
+    "modo": "buscador",
+    "titulo": "Búscalo por referencia",
+    "busqueda": "funda",
+    "nota": "¿Buscas otra cosa? Pregúntanos.",
+    "items": [
+     {
+      "texto": "Funda de móvil",
+      "valor": "En tienda",
+      "busca": "funda movil"
+     },
+     {
+      "texto": "Cargador rápido",
+      "valor": "En tienda",
+      "busca": "cargador"
+     },
+     {
+      "texto": "Cambio de pantalla",
+      "valor": "Reparación 24 h",
+      "busca": "pantalla reparacion"
+     }
+    ]
+   },
+   "lista": {
+    "id": "productos",
+    "titulo": "Lo que vas a encontrar",
+    "nav": "Productos",
+    "nota": "Te lo reservamos por WhatsApp.",
+    "secciones": [
+     {
+      "seccion": "Móviles",
+      "items": [
+       {
+        "nombre": "Accesorios"
+       },
+       {
+        "nombre": "Reparación"
+       }
+      ]
+     },
+     {
+      "seccion": "Informática",
+      "items": [
+       {
+        "nombre": "Portátiles"
+       },
+       {
+        "nombre": "Periféricos"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Comprar con nosotros",
+     "nota": "",
+     "items": [
+      "Reparación en el día",
+      "Garantía",
+      "Te lo configuramos"
+     ]
+    }
+   ]
+  },
+  "Otro": {
+   "tema": "comercio",
+   "fotos_carpeta": "comercio",
+   "cta": {
+    "texto": "Preguntar por WhatsApp",
+    "mensaje": "Hola, quería preguntar por"
+   },
+   "cta2": "Ver novedades",
+   "meta_extra": "Novedades, horario y cómo llegar.",
+   "schema_tipo": "Store",
+   "actividad": "Tienda",
+   "protagonista": {
+    "modo": "novedades",
+    "titulo": "Novedades",
+    "items": [
+     {
+      "texto": "Novedad 1",
+      "valor": ""
+     },
+     {
+      "texto": "Novedad 2",
+      "valor": ""
+     },
+     {
+      "texto": "Novedad 3",
+      "valor": ""
+     }
+    ]
+   },
+   "lista": {
+    "id": "productos",
+    "titulo": "Lo que vas a encontrar",
+    "nav": "Productos",
+    "nota": "Te lo reservamos por WhatsApp.",
+    "secciones": [
+     {
+      "seccion": "Productos",
+      "items": [
+       {
+        "nombre": "Producto 1"
+       },
+       {
+        "nombre": "Producto 2"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Comprar con nosotros",
+     "nota": "",
+     "items": [
+      "Te lo reservamos",
+      "Envío a domicilio",
+      "Tarjeta regalo"
+     ]
+    }
+   ]
+  }
+ },
+ "Otro": {
+  "": {
+   "tema": "servicios",
+   "fotos_carpeta": "servicios",
+   "cta": {
+    "texto": "Contactar por WhatsApp",
+    "mensaje": "Hola, quería información sobre"
+   },
+   "cta2": "Ver servicios",
+   "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+   "schema_tipo": "LocalBusiness",
+   "actividad": "Empresa",
+   "protagonista": {
+    "modo": "pasos",
+    "titulo": "Cómo trabajamos",
+    "items": [
+     {
+      "texto": "Nos cuentas qué necesitas"
+     },
+     {
+      "texto": "Te mandamos propuesta"
+     },
+     {
+      "texto": "Lo ponemos en marcha"
+     }
+    ]
+   },
+   "galeria_titulo": "Así trabajamos",
+   "lista": {
+    "id": "servicios",
+    "titulo": "Lo que hacemos",
+    "nav": "Servicios",
+    "nota": "",
+    "secciones": [
+     {
+      "seccion": "Servicios",
+      "items": [
+       {
+        "nombre": "Servicio 1"
+       },
+       {
+        "nombre": "Servicio 2"
+       },
+       {
+        "nombre": "Servicio 3"
+       }
+      ]
+     }
+    ]
+   },
+   "bloques": [
+    {
+     "tipo": "chips",
+     "titulo": "Por qué nosotros",
+     "nota": "",
+     "items": [
+      "Respuesta en 24 h",
+      "Trato directo",
+      "Presupuesto sin compromiso"
+     ]
+    }
+   ],
+   "portada_banco": "perfiles-fotos/pymes.jpg",
+   "credito_portada": "Redd Francisco"
+  }
+ }
+}

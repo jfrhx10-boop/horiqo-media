@@ -1,0 +1,96 @@
+{
+ "tema": "servicios",
+ "fotos_carpeta": "servicios",
+ "cta": {
+  "texto": "Reservar plaza",
+  "mensaje": "Hola, quería información de"
+ },
+ "cta2": "Ver servicios",
+ "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+ "schema_tipo": "EducationalOrganization",
+ "actividad": "Formación",
+ "protagonista": {
+  "modo": "tarjeta",
+  "titulo": "Próximas convocatorias",
+  "items": [
+   {
+    "texto": "Curso 1",
+    "valor": "Plazas libres"
+   },
+   {
+    "texto": "Taller 2",
+    "valor": "Últimas plazas"
+   },
+   {
+    "texto": "Sesión individual",
+    "valor": "A tu ritmo"
+   }
+  ]
+ },
+ "galeria_titulo": "Así son las clases",
+ "lista": {
+  "id": "servicios",
+  "titulo": "Lo que hacemos",
+  "nav": "Servicios",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "Cursos",
+    "items": [
+     {
+      "nombre": "Curso 1"
+     },
+     {
+      "nombre": "Curso 2"
+     }
+    ]
+   },
+   {
+    "seccion": "Individual",
+    "items": [
+     {
+      "nombre": "Sesiones 1 a 1"
+     },
+     {
+      "nombre": "Mentoría"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Formatos",
+   "nota": "",
+   "items": [
+    "Presencial",
+    "Online en directo",
+    "Grupos reducidos",
+    "Bonificable FUNDAE"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/formacion.jpg",
+ "credito_portada": "Wonderlane",
+ "colores": {
+  "principal": "#1e3a8a",
+  "acento": "#38bdf8"
+ },
+ "nombre": "Tu negocio · Formación",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Formación. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Wonderlane, Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash, Josh Sonnenberg y Suzanne Rushton",
+ "aviso": "Propuesta para Tu negocio · Formación · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

@@ -1,0 +1,101 @@
+{
+ "tema": "clinicas",
+ "fotos_carpeta": "clinicas",
+ "cta": {
+  "texto": "Pedir cita por WhatsApp",
+  "mensaje": "Hola, quería pedir cita"
+ },
+ "cta2": "Ver tratamientos",
+ "meta_extra": "Tratamientos, equipo y cita.",
+ "schema_tipo": "MedicalBusiness",
+ "actividad": "Psicología",
+ "protagonista": {
+  "modo": "citas",
+  "titulo": "Próximas horas libres",
+  "nota": "Presencial u online. Te confirmamos por WhatsApp.",
+  "items": [
+   {
+    "texto": "Mañana · 10:30"
+   },
+   {
+    "texto": "Jueves · 17:00"
+   },
+   {
+    "texto": "Viernes · 9:15"
+   }
+  ]
+ },
+ "lista": {
+  "id": "tratamientos",
+  "titulo": "En qué te ayudamos",
+  "nav": "Tratamientos",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "Terapia",
+    "items": [
+     {
+      "nombre": "Ansiedad y estrés"
+     },
+     {
+      "nombre": "Terapia de pareja"
+     },
+     {
+      "nombre": "Infanto-juvenil"
+     }
+    ]
+   },
+   {
+    "seccion": "Formatos",
+    "items": [
+     {
+      "nombre": "Presencial"
+     },
+     {
+      "nombre": "Online"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "equipo",
+   "titulo": "Quién te atiende",
+   "nota": "Siempre el mismo equipo, desde la primera visita.",
+   "personas": []
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Facilidades",
+   "nota": "Pregúntanos por tu aseguradora.",
+   "items": [
+    "Primera sesión de valoración",
+    "Sesiones online",
+    "Confidencialidad"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/psicologia.jpg",
+ "credito_portada": "Amelia Lowell",
+ "colores": {
+  "principal": "#0f5e4c",
+  "acento": "#d1fae5"
+ },
+ "nombre": "Tu negocio · Psicología",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Psicología. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Amelia Lowell, Benyamin Bohlouli, Atikah Akhtar y Ozkan Guner en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Psicología · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

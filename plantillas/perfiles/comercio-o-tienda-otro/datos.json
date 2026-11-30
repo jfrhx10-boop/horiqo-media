@@ -1,0 +1,81 @@
+{
+ "tema": "comercio",
+ "fotos_carpeta": "comercio",
+ "cta": {
+  "texto": "Preguntar por WhatsApp",
+  "mensaje": "Hola, quería preguntar por"
+ },
+ "cta2": "Ver novedades",
+ "meta_extra": "Novedades, horario y cómo llegar.",
+ "schema_tipo": "Store",
+ "actividad": "Tienda",
+ "protagonista": {
+  "modo": "novedades",
+  "titulo": "Novedades",
+  "items": [
+   {
+    "texto": "Novedad 1",
+    "valor": ""
+   },
+   {
+    "texto": "Novedad 2",
+    "valor": ""
+   },
+   {
+    "texto": "Novedad 3",
+    "valor": ""
+   }
+  ]
+ },
+ "lista": {
+  "id": "productos",
+  "titulo": "Lo que vas a encontrar",
+  "nav": "Productos",
+  "nota": "Te lo reservamos por WhatsApp.",
+  "secciones": [
+   {
+    "seccion": "Productos",
+    "items": [
+     {
+      "nombre": "Producto 1"
+     },
+     {
+      "nombre": "Producto 2"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Comprar con nosotros",
+   "nota": "",
+   "items": [
+    "Te lo reservamos",
+    "Envío a domicilio",
+    "Tarjeta regalo"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#7c2d12",
+  "acento": "#fb923c"
+ },
+ "nombre": "Tu negocio · Tienda",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Tienda. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Clark Street Mercantile, Laura Peruchi, A65 Design, Nadiia Shuran, Baby Natur e Irene Kredenets en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Tienda · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

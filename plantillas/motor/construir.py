@@ -122,7 +122,9 @@ else:
 
 # ── Bloques propios de cada sector ──
 def bloque(b, k):
-    t = b.get("tipo"); h2 = f'<h2>{e(b["titulo"])}</h2>' if b.get("titulo") else ""
+    t = b.get("tipo")
+    if (t == "equipo" and not b.get("personas")) or (t in ("chips", "marcas") and not b.get("items")): return ""
+    h2 = f'<h2>{e(b["titulo"])}</h2>' if b.get("titulo") else ""
     nota = f'<p>{e(b["nota"])}</p>' if b.get("nota") else ""
     tint = " tint" if k % 2 == 0 else ""
     if t == "equipo":
@@ -147,7 +149,8 @@ val = D.get("valoracion")
 logo = f'<img src="{e(D["logo"])}" alt="{e(D["nombre"])}" class="logo-img">' if D.get("logo") else e(D["nombre"])
 boton = lambda cls="", id_="": (f'<a class="btn{cls}"{f" id={chr(34)}{id_}{chr(34)}" if id_ else ""} href="{e(wa_link)}" target="_blank" rel="noopener" data-base="{e(CTA["texto"])}">{e(CTA["texto"])}</a>' if wa_link else (f'<a class="btn{cls}" href="tel:{e(tel)}">Llamar</a>' if tel else ""))
 foto = D["fotos"]["portada"]; alt = e(D.get("portada_alt") or ("Interior de " + D["nombre"]))
-txt = (f'<div class="txt"><div class="estado" id="estado"><i></i><span>Consultando horario…</span></div>'
+HAY_H = any(D.get("horario", {}).values())
+txt = ((f'<div class="txt"><div class="estado" id="estado"><i></i><span>Consultando horario…</span></div>' if HAY_H else '<div class="txt">') +
        f'<h1>{e(D["nombre"])}</h1><p class="lema">{e(D.get("frase",""))}</p>'
        f'<div class="acciones">{boton(" grande", "ctaHero")}<a class="btn alt" href="#{e(L["id"])}">{e(D.get("cta2", "Ver la carta"))}</a></div></div>')
 img = f'<img class="hfoto" src="{e(foto)}" alt="{alt}" fetchpriority="high" width="1600" height="1067">'
@@ -167,7 +170,7 @@ css = open(os.path.join(AQUI, "base.css"), encoding="utf-8").read()
 js = open(os.path.join(AQUI, "base.js"), encoding="utf-8").read()
 vars_css = f':root{{--c1:{c1};--c2:{c2};--ink:{T["ink"]};--paper:{T["papel"]};--fd:{T["fd"]};--fb:{T["fb"]};--pd:{T["pd"]};--r:{T["radio"]}}}'
 cfg = json.dumps({"horario": D.get("horario", {}), "wa": wa}, ensure_ascii=False)
-titulo = f'{D["nombre"]} · ' + (" y ".join(D.get("cocina", [])[:2]) or D.get("actividad", "")) + f' en {dirc.get("ciudad","")}'
+titulo = " · ".join(x for x in [D["nombre"], " ".join(x for x in [" y ".join(D.get("cocina", [])[:2]) or D.get("actividad", ""), ("en " + dirc["ciudad"]) if dirc.get("ciudad") else ""] if x)] if x)
 
 page = f"""<!DOCTYPE html>
 <html lang="es">
@@ -190,10 +193,10 @@ page = f"""<!DOCTYPE html>
 {css}</style>
 </head>
 <body class="t-{e(D.get("tema","hosteleria"))}">
-{'<div class="demo">Maqueta de ejemplo de horiqo · negocio y datos ficticios</div>' if D.get("demo") else ""}
+{f'<div class="demo">{e(D.get("aviso") or "Maqueta de ejemplo de horiqo · negocio y datos ficticios")}</div>' if D.get("demo") or D.get("aviso") else ""}
 <header><div class="wrap bar">
   <a href="#" class="logo-txt" aria-label="{e(D["nombre"])}, inicio">{logo}</a>
-  <nav aria-label="Principal"><a href="#{e(L["id"])}">{e(L.get("nav", L["titulo"]))}</a><a href="#galeria">Galería</a><a href="#horario">Horario</a></nav>
+  <nav aria-label="Principal"><a href="#{e(L["id"])}">{e(L.get("nav", L["titulo"]))}</a><a href="#galeria">Galería</a><a href="#horario">{"Horario" if HAY_H else "Contacto"}</a></nav>
   {boton(" peq")}
 </div></header>
 <main>
@@ -207,9 +210,9 @@ page = f"""<!DOCTYPE html>
 {bloques}
 {f'<section class="band tint" id="galeria"><div class="wrap rev"><div class="cab"><h2>{e(D.get("galeria_titulo") or ("Así se está en " + D["nombre"]))}</h2><div class="galnav"><button type="button" id="gPrev" aria-label="Foto anterior">‹</button><button type="button" id="gNext" aria-label="Foto siguiente">›</button></div></div><div class="gal" id="gal">{galeria}</div></div></section>' if galeria else ""}
 <section class="band" id="horario"><div class="wrap dos rev">
-  <div><h2>Horario</h2><table aria-label="Horario de apertura"><tbody>{"".join(filas)}</tbody></table></div>
-  <div class="donde"><h2>Cómo llegar</h2><address>{e(dir_txt)}</address>
-    <div class="acciones"><a class="btn" href="{e(maps)}" target="_blank" rel="noopener">Abrir en Google Maps</a>{f'<a class="btn alt" href="tel:{e(tel)}">Llamar</a>' if tel else ""}</div>
+  {f'<div><h2>Horario</h2><table aria-label="Horario de apertura"><tbody>{"".join(filas)}</tbody></table></div>' if HAY_H else ""}
+  <div class="donde"><h2>{"Cómo llegar" if dir_txt else "Contacto"}</h2>{f"<address>{e(dir_txt)}</address>" if dir_txt else ""}
+    <div class="acciones">{f'<a class="btn" href="{e(maps)}" target="_blank" rel="noopener">Abrir en Google Maps</a>' if dir_txt else boton()}{f'<a class="btn alt" href="tel:{e(tel)}">Llamar</a>' if tel else ""}</div>
   </div>
 </div></section>
 </main>

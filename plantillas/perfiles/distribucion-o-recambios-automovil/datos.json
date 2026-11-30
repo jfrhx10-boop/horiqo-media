@@ -1,0 +1,131 @@
+{
+ "tema": "recambios",
+ "fotos_carpeta": "recambios",
+ "cta": {
+  "texto": "Pedir por WhatsApp",
+  "mensaje": "Hola, busco esta referencia:"
+ },
+ "cta2": "Ver catálogo",
+ "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+ "schema_tipo": "AutoPartsStore",
+ "actividad": "Recambios de automóvil",
+ "protagonista": {
+  "modo": "buscador",
+  "titulo": "Búscalo por referencia",
+  "busqueda": "pastillas",
+  "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+  "items": [
+   {
+    "texto": "Pastillas de freno delanteras",
+    "valor": "En stock",
+    "busca": "freno pastillas"
+   },
+   {
+    "texto": "Discos de freno",
+    "valor": "En stock",
+    "busca": "freno discos"
+   },
+   {
+    "texto": "Kit de distribución",
+    "valor": "24 h",
+    "busca": "correa distribucion"
+   },
+   {
+    "texto": "Batería 70 Ah",
+    "valor": "En stock",
+    "busca": "bateria"
+   }
+  ]
+ },
+ "lista": {
+  "id": "catalogo",
+  "titulo": "Catálogo",
+  "nav": "Catálogo",
+  "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+  "secciones": [
+   {
+    "seccion": "Frenos",
+    "items": [
+     {
+      "nombre": "Pastillas"
+     },
+     {
+      "nombre": "Discos"
+     }
+    ]
+   },
+   {
+    "seccion": "Motor",
+    "items": [
+     {
+      "nombre": "Filtros"
+     },
+     {
+      "nombre": "Distribución"
+     },
+     {
+      "nombre": "Aceites"
+     }
+    ]
+   },
+   {
+    "seccion": "Eléctrico",
+    "items": [
+     {
+      "nombre": "Baterías"
+     },
+     {
+      "nombre": "Lámparas"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "marcas",
+   "titulo": "Marcas con las que trabajamos",
+   "items": [
+    "Bosch",
+    "Brembo",
+    "Valeo",
+    "Mann-Filter",
+    "Varta",
+    "Castrol"
+   ]
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Cómo te lo hacemos llegar",
+   "nota": "",
+   "items": [
+    "Recogida en tienda",
+    "Reparto a talleres",
+    "Precios para profesionales",
+    "Búsqueda por matrícula"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/automovil.jpg",
+ "credito_portada": "Benjamin Brunner",
+ "colores": {
+  "principal": "#0b2e59",
+  "acento": "#3b82f6"
+ },
+ "nombre": "Tu negocio · Recambios de automóvil",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Recambios de automóvil. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Benjamin Brunner, Lance Chang, Russ Murray, CPG.IO y Adrian Sulyok en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Recambios de automóvil · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

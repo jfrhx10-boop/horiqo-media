@@ -1,0 +1,104 @@
+{
+ "tema": "recambios",
+ "fotos_carpeta": "recambios",
+ "cta": {
+  "texto": "Pedir por WhatsApp",
+  "mensaje": "Hola, busco esta referencia:"
+ },
+ "cta2": "Ver catálogo",
+ "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+ "schema_tipo": "Store",
+ "actividad": "Distribución",
+ "protagonista": {
+  "modo": "buscador",
+  "titulo": "Búscalo por referencia",
+  "busqueda": "referencia",
+  "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+  "items": [
+   {
+    "texto": "Producto 1",
+    "valor": "En stock",
+    "busca": "producto"
+   },
+   {
+    "texto": "Producto 2",
+    "valor": "En stock",
+    "busca": "producto"
+   },
+   {
+    "texto": "Producto 3",
+    "valor": "24-48 h",
+    "busca": "producto"
+   }
+  ]
+ },
+ "lista": {
+  "id": "catalogo",
+  "titulo": "Catálogo",
+  "nav": "Catálogo",
+  "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+  "secciones": [
+   {
+    "seccion": "Familia 1",
+    "items": [
+     {
+      "nombre": "Producto 1"
+     },
+     {
+      "nombre": "Producto 2"
+     }
+    ]
+   },
+   {
+    "seccion": "Familia 2",
+    "items": [
+     {
+      "nombre": "Producto 3"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "marcas",
+   "titulo": "Marcas con las que trabajamos",
+   "items": [
+    "Marca 1",
+    "Marca 2",
+    "Marca 3"
+   ]
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Cómo te lo hacemos llegar",
+   "nota": "",
+   "items": [
+    "Recogida en mostrador",
+    "Envío 24-48 h",
+    "Pedido por WhatsApp con foto",
+    "Factura a empresa"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#0b2e59",
+  "acento": "#3b82f6"
+ },
+ "nombre": "Tu negocio · Distribución",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Distribución. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Lance Chang, Russ Murray, CPG.IO y Adrian Sulyok en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Distribución · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

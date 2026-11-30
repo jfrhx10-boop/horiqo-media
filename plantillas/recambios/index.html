@@ -23,7 +23,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--fb)}
 a{color:inherit}
 img{max-width:100%;display:block}
-h1,h2{font-family:var(--fd);font-weight:var(--pd);line-height:1.04;margin:0}
+h1,h2{hyphens:auto;font-family:var(--fd);font-weight:var(--pd);line-height:1.04;margin:0}
 h2{font-size:clamp(32px,4.6vw,50px);color:var(--c1)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
@@ -42,7 +42,7 @@ nav a:hover{color:var(--c1)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:max(var(--r),999px);background:var(--c1);color:#fff;text-decoration:none;font-weight:700;transition:transform .15s,box-shadow .15s,background .2s;text-align:center}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--c1) 35%,transparent)}
 .btn.alt{background:transparent;color:var(--c1);box-shadow:inset 0 0 0 2px var(--c1)}
-.btn.peq{min-height:42px;padding:8px 18px;font-size:15px}
+.btn.peq{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
 
 /* Portada: piezas comunes */
@@ -162,6 +162,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .sl img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .sl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ink);font-size:19px}
 .sl b{font-weight:600;color:var(--c1)}
+.sl:not(:has(img)) div{font-family:var(--fd);font-style:italic;font-size:clamp(28px,3vw,40px);padding:28px 0 18px}
 .pdots{display:flex;gap:8px;margin-top:12px}
 .pdots button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
 .pdots button::after{content:"";position:absolute;left:8px;right:8px;top:21px;height:2px;background:var(--line)}

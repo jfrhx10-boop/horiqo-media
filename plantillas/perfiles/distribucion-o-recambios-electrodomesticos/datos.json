@@ -1,0 +1,132 @@
+{
+ "tema": "recambios",
+ "fotos_carpeta": "recambios",
+ "cta": {
+  "texto": "Pedir por WhatsApp",
+  "mensaje": "Hola, busco esta referencia:"
+ },
+ "cta2": "Ver catálogo",
+ "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+ "schema_tipo": "Store",
+ "actividad": "Recambios de electrodomésticos",
+ "protagonista": {
+  "modo": "buscador",
+  "titulo": "Búscalo por referencia",
+  "busqueda": "resistencia",
+  "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+  "items": [
+   {
+    "texto": "Resistencia de lavadora",
+    "valor": "En stock",
+    "busca": "resistencia lavadora"
+   },
+   {
+    "texto": "Bomba de desagüe",
+    "valor": "En stock",
+    "busca": "bomba lavadora lavavajillas"
+   },
+   {
+    "texto": "Junta de puerta de frigorífico",
+    "valor": "48 h",
+    "busca": "junta frigorifico"
+   },
+   {
+    "texto": "Mando universal de aire",
+    "valor": "En stock",
+    "busca": "mando aire acondicionado"
+   }
+  ]
+ },
+ "lista": {
+  "id": "catalogo",
+  "titulo": "Catálogo",
+  "nav": "Catálogo",
+  "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+  "secciones": [
+   {
+    "seccion": "Lavado",
+    "items": [
+     {
+      "nombre": "Resistencias"
+     },
+     {
+      "nombre": "Bombas"
+     },
+     {
+      "nombre": "Correas"
+     }
+    ]
+   },
+   {
+    "seccion": "Frío",
+    "items": [
+     {
+      "nombre": "Juntas"
+     },
+     {
+      "nombre": "Termostatos"
+     }
+    ]
+   },
+   {
+    "seccion": "Clima",
+    "items": [
+     {
+      "nombre": "Mandos"
+     },
+     {
+      "nombre": "Filtros"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "marcas",
+   "titulo": "Marcas con las que trabajamos",
+   "items": [
+    "Bosch",
+    "Balay",
+    "Samsung",
+    "LG",
+    "Whirlpool",
+    "Daikin"
+   ]
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Cómo te lo hacemos llegar",
+   "nota": "",
+   "items": [
+    "Recogida en mostrador",
+    "Envío 24-48 h",
+    "Pedido por WhatsApp con foto",
+    "Factura a empresa",
+    "Te ayudamos a identificar la pieza"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/electrodomesticos.jpg",
+ "credito_portada": "PlanetCare",
+ "colores": {
+  "principal": "#0b2e59",
+  "acento": "#3b82f6"
+ },
+ "nombre": "Tu negocio · Recambios de electrodomésticos",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Recambios de electrodomésticos. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: PlanetCare, Lance Chang, Russ Murray, CPG.IO y Adrian Sulyok en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Recambios de electrodomésticos · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

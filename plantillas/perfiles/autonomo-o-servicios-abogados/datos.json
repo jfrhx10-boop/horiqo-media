@@ -1,0 +1,100 @@
+{
+ "tema": "servicios",
+ "fotos_carpeta": "servicios",
+ "cta": {
+  "texto": "Consultar mi caso",
+  "mensaje": "Hola, quería consultar un caso de"
+ },
+ "cta2": "Ver servicios",
+ "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+ "schema_tipo": "LegalService",
+ "actividad": "Despacho de abogados",
+ "protagonista": {
+  "modo": "pasos",
+  "titulo": "Primera consulta",
+  "items": [
+   {
+    "texto": "Nos explicas tu caso"
+   },
+   {
+    "texto": "Te decimos qué opciones tienes"
+   },
+   {
+    "texto": "Presupuesto claro antes de empezar"
+   }
+  ],
+  "pregunta": "¿De qué se trata?",
+  "opciones": [
+   "Laboral",
+   "Familia",
+   "Herencias",
+   "Reclamaciones"
+  ]
+ },
+ "galeria_titulo": "El despacho",
+ "lista": {
+  "id": "servicios",
+  "titulo": "Lo que hacemos",
+  "nav": "Servicios",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "Áreas",
+    "items": [
+     {
+      "nombre": "Derecho laboral"
+     },
+     {
+      "nombre": "Familia y divorcios"
+     },
+     {
+      "nombre": "Herencias"
+     },
+     {
+      "nombre": "Reclamaciones y deudas"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "equipo",
+   "titulo": "El despacho",
+   "nota": "",
+   "personas": []
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Cómo trabajamos",
+   "nota": "",
+   "items": [
+    "Presupuesto cerrado",
+    "Consulta online",
+    "Confidencialidad"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/abogados.jpg",
+ "credito_portada": "Vitaly Gariev",
+ "colores": {
+  "principal": "#1e3a8a",
+  "acento": "#38bdf8"
+ },
+ "nombre": "Tu negocio · Despacho de abogados",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Despacho de abogados. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Vitaly Gariev, Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash, Josh Sonnenberg y Suzanne Rushton",
+ "aviso": "Propuesta para Tu negocio · Despacho de abogados · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

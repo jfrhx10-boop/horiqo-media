@@ -1,0 +1,131 @@
+{
+ "tema": "recambios",
+ "fotos_carpeta": "recambios",
+ "cta": {
+  "texto": "Pedir por WhatsApp",
+  "mensaje": "Hola, busco esta referencia:"
+ },
+ "cta2": "Ver catálogo",
+ "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+ "schema_tipo": "Store",
+ "actividad": "Recambios agrícolas",
+ "protagonista": {
+  "modo": "buscador",
+  "titulo": "Búscalo por referencia",
+  "busqueda": "cuchilla",
+  "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+  "items": [
+   {
+    "texto": "Cuchilla de desbrozadora",
+    "valor": "En stock",
+    "busca": "cuchilla"
+   },
+   {
+    "texto": "Punta de cultivador",
+    "valor": "En stock",
+    "busca": "punta reja"
+   },
+   {
+    "texto": "Filtro de aceite tractor",
+    "valor": "24-48 h",
+    "busca": "filtro"
+   },
+   {
+    "texto": "Cardán homocinético",
+    "valor": "24-48 h",
+    "busca": "cardan transmision"
+   }
+  ]
+ },
+ "lista": {
+  "id": "catalogo",
+  "titulo": "Catálogo",
+  "nav": "Catálogo",
+  "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+  "secciones": [
+   {
+    "seccion": "Laboreo",
+    "items": [
+     {
+      "nombre": "Puntas y rejas"
+     },
+     {
+      "nombre": "Cuchillas"
+     }
+    ]
+   },
+   {
+    "seccion": "Tractor",
+    "items": [
+     {
+      "nombre": "Filtros"
+     },
+     {
+      "nombre": "Iluminación"
+     },
+     {
+      "nombre": "Asientos"
+     }
+    ]
+   },
+   {
+    "seccion": "Transmisión",
+    "items": [
+     {
+      "nombre": "Cardanes"
+     },
+     {
+      "nombre": "Cadenas"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "marcas",
+   "titulo": "Marcas con las que trabajamos",
+   "items": [
+    "John Deere",
+    "New Holland",
+    "Kverneland",
+    "Bondioli & Pavesi",
+    "Hifi Filter"
+   ]
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Cómo te lo hacemos llegar",
+   "nota": "",
+   "items": [
+    "Recogida en mostrador",
+    "Envío 24-48 h",
+    "Pedido por WhatsApp con foto",
+    "Factura a empresa",
+    "Reparto a fincas"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/agricola.jpg",
+ "credito_portada": "Randy Fath",
+ "colores": {
+  "principal": "#0b2e59",
+  "acento": "#3b82f6"
+ },
+ "nombre": "Tu negocio · Recambios agrícolas",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Recambios agrícolas. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Randy Fath, Lance Chang, Russ Murray, CPG.IO y Adrian Sulyok en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Recambios agrícolas · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

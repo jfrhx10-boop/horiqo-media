@@ -1,0 +1,93 @@
+{
+ "tema": "hosteleria",
+ "fotos_carpeta": "hosteleria",
+ "cta": {
+  "texto": "Reservar por WhatsApp",
+  "mensaje": "Hola, quería reservar mesa"
+ },
+ "cta2": "Ver la carta",
+ "meta_extra": "Carta, horario y reservas.",
+ "schema_tipo": "Restaurant",
+ "actividad": "Grupo de hostelería",
+ "protagonista": {
+  "modo": "tarjeta",
+  "titulo": "Nuestros locales",
+  "items": [
+   {
+    "texto": "Local 1",
+    "valor": "Centro"
+   },
+   {
+    "texto": "Local 2",
+    "valor": "Zona norte"
+   },
+   {
+    "texto": "Local 3",
+    "valor": "Terraza"
+   }
+  ]
+ },
+ "lista": {
+  "id": "carta",
+  "titulo": "La carta de la casa",
+  "nav": "Carta",
+  "nota": "Cada local tiene alguna especialidad propia.",
+  "secciones": [
+   {
+    "seccion": "Para compartir",
+    "items": [
+     {
+      "nombre": "Plato 1"
+     },
+     {
+      "nombre": "Plato 2"
+     }
+    ]
+   },
+   {
+    "seccion": "Principales",
+    "items": [
+     {
+      "nombre": "Plato 3"
+     },
+     {
+      "nombre": "Plato 4"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Para grupos y eventos",
+   "nota": "",
+   "items": [
+    "Comidas de empresa",
+    "Celebraciones",
+    "Menús cerrados",
+    "Reserva en cualquier local"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#7a1f1f",
+  "acento": "#c8935b"
+ },
+ "nombre": "Tu negocio · Grupo de hostelería",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Grupo de hostelería. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Jason Zeis, Paul y Christopher Jolly en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Grupo de hostelería · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

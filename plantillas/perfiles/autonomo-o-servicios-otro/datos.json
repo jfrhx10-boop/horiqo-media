@@ -1,0 +1,84 @@
+{
+ "tema": "servicios",
+ "fotos_carpeta": "servicios",
+ "cta": {
+  "texto": "Pedir presupuesto",
+  "mensaje": "Hola, quería un presupuesto para"
+ },
+ "cta2": "Ver servicios",
+ "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+ "schema_tipo": "ProfessionalService",
+ "actividad": "Servicios profesionales",
+ "protagonista": {
+  "modo": "pasos",
+  "titulo": "Cómo trabajamos",
+  "items": [
+   {
+    "texto": "Nos cuentas qué necesitas"
+   },
+   {
+    "texto": "Te mandamos propuesta y precio"
+   },
+   {
+    "texto": "Nos ponemos con ello"
+   }
+  ]
+ },
+ "galeria_titulo": "Trabajos realizados",
+ "lista": {
+  "id": "servicios",
+  "titulo": "Lo que hacemos",
+  "nav": "Servicios",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "Servicios",
+    "items": [
+     {
+      "nombre": "Servicio 1"
+     },
+     {
+      "nombre": "Servicio 2"
+     },
+     {
+      "nombre": "Servicio 3"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Por qué nosotros",
+   "nota": "",
+   "items": [
+    "Presupuesto sin compromiso",
+    "Respuesta en 24 h",
+    "Trato directo"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/pymes.jpg",
+ "credito_portada": "Redd Francisco",
+ "colores": {
+  "principal": "#1e3a8a",
+  "acento": "#38bdf8"
+ },
+ "nombre": "Tu negocio · Servicios profesionales",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Servicios profesionales. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Redd Francisco, Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash, Josh Sonnenberg y Suzanne Rushton",
+ "aviso": "Propuesta para Tu negocio · Servicios profesionales · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

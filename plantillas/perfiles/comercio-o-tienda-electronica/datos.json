@@ -1,0 +1,97 @@
+{
+ "tema": "comercio",
+ "fotos_carpeta": "comercio",
+ "cta": {
+  "texto": "Preguntar por WhatsApp",
+  "mensaje": "Hola, quería preguntar por"
+ },
+ "cta2": "Ver novedades",
+ "meta_extra": "Novedades, horario y cómo llegar.",
+ "schema_tipo": "ElectronicsStore",
+ "actividad": "Electrónica",
+ "protagonista": {
+  "modo": "buscador",
+  "titulo": "Búscalo por referencia",
+  "busqueda": "funda",
+  "nota": "¿Buscas otra cosa? Pregúntanos.",
+  "items": [
+   {
+    "texto": "Funda de móvil",
+    "valor": "En tienda",
+    "busca": "funda movil"
+   },
+   {
+    "texto": "Cargador rápido",
+    "valor": "En tienda",
+    "busca": "cargador"
+   },
+   {
+    "texto": "Cambio de pantalla",
+    "valor": "Reparación 24 h",
+    "busca": "pantalla reparacion"
+   }
+  ]
+ },
+ "lista": {
+  "id": "productos",
+  "titulo": "Lo que vas a encontrar",
+  "nav": "Productos",
+  "nota": "Te lo reservamos por WhatsApp.",
+  "secciones": [
+   {
+    "seccion": "Móviles",
+    "items": [
+     {
+      "nombre": "Accesorios"
+     },
+     {
+      "nombre": "Reparación"
+     }
+    ]
+   },
+   {
+    "seccion": "Informática",
+    "items": [
+     {
+      "nombre": "Portátiles"
+     },
+     {
+      "nombre": "Periféricos"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Comprar con nosotros",
+   "nota": "",
+   "items": [
+    "Reparación en el día",
+    "Garantía",
+    "Te lo configuramos"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#7c2d12",
+  "acento": "#fb923c"
+ },
+ "nombre": "Tu negocio · Electrónica",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Electrónica. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Clark Street Mercantile, Laura Peruchi, A65 Design, Nadiia Shuran, Baby Natur e Irene Kredenets en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Electrónica · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

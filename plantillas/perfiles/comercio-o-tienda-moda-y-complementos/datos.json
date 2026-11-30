@@ -1,0 +1,96 @@
+{
+ "tema": "comercio",
+ "fotos_carpeta": "comercio",
+ "cta": {
+  "texto": "Preguntar por WhatsApp",
+  "mensaje": "Hola, quería preguntar por"
+ },
+ "cta2": "Ver novedades",
+ "meta_extra": "Novedades, horario y cómo llegar.",
+ "schema_tipo": "ClothingStore",
+ "actividad": "Moda",
+ "protagonista": {
+  "modo": "novedades",
+  "titulo": "Esta semana ha llegado",
+  "items": [
+   {
+    "texto": "Novedad 1",
+    "valor": ""
+   },
+   {
+    "texto": "Novedad 2",
+    "valor": ""
+   },
+   {
+    "texto": "Novedad 3",
+    "valor": ""
+   }
+  ]
+ },
+ "lista": {
+  "id": "productos",
+  "titulo": "Lo que vas a encontrar",
+  "nav": "Productos",
+  "nota": "Te lo reservamos por WhatsApp.",
+  "secciones": [
+   {
+    "seccion": "Ropa",
+    "items": [
+     {
+      "nombre": "Vestidos"
+     },
+     {
+      "nombre": "Abrigos"
+     },
+     {
+      "nombre": "Pantalones"
+     }
+    ]
+   },
+   {
+    "seccion": "Complementos",
+    "items": [
+     {
+      "nombre": "Bolsos"
+     },
+     {
+      "nombre": "Pañuelos"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Comprar con nosotros",
+   "nota": "",
+   "items": [
+    "Tallas S a XL",
+    "Te lo reservamos 48 h",
+    "Cambios en 30 días",
+    "Tarjeta regalo"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#7c2d12",
+  "acento": "#fb923c"
+ },
+ "nombre": "Tu negocio · Moda",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Moda. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Clark Street Mercantile, Laura Peruchi, A65 Design, Nadiia Shuran, Baby Natur e Irene Kredenets en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Moda · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

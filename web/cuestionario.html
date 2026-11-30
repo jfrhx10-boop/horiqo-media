@@ -412,7 +412,7 @@ button,input{font:inherit;color:inherit}
     if (sent) return; sent = true;
     $("next").disabled = true; $("next").textContent = "Enviando…";
     const cfg = SECTORES[a.sector] || {};
-    const payload = { ...a, precio: precio(), tipoWeb: a.objetivo === "Vender online" ? "tienda-wordpress" : esWP() ? "wordpress" : "light", extras: (a.extras || []).join(", "), secciones: cfg.secciones || "", busquedaFotos: (a.fotos || []).length ? "" : cfg.fotos || "", fotosPropias: (a.fotos || []).length, pagina: location.href, fecha: new Date().toISOString() };
+    const payload = { ...a, precio: precio(), tipoWeb: a.objetivo === "Vender online" ? "tienda-wordpress" : esWP() ? "wordpress" : "light", extras: (a.extras || []).join(", "), secciones: cfg.secciones || "", busquedaFotos: (a.fotos || []).length ? "" : cfg.fotos || "", fotosPropias: (a.fotos || []).length, colorPrincipal: (pals().find((x) => x[0] === a.colores) || [0, a.colorPropio || ""])[1], colorAcento: (pals().find((x) => x[0] === a.colores) || [0, 0, ""])[2], pagina: location.href, fecha: new Date().toISOString() };
     let ok = true;
     if (WEBHOOK) {
       try { const r = await fetch(WEBHOOK, { method: "POST", body: JSON.stringify(payload) }); ok = r.ok; } catch { ok = false; }

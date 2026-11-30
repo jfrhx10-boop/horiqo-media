@@ -1,0 +1,127 @@
+{
+ "tema": "recambios",
+ "fotos_carpeta": "recambios",
+ "cta": {
+  "texto": "Pedir por WhatsApp",
+  "mensaje": "Hola, busco esta referencia:"
+ },
+ "cta2": "Ver catálogo",
+ "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+ "schema_tipo": "Store",
+ "actividad": "Recambios industriales",
+ "protagonista": {
+  "modo": "buscador",
+  "titulo": "Búscalo por referencia",
+  "busqueda": "6205",
+  "nota": "Si no está en la lista, mándanos la referencia o una foto.",
+  "items": [
+   {
+    "texto": "Rodamiento SKF 6205-2RS1",
+    "valor": "En stock",
+    "busca": "rodamiento"
+   },
+   {
+    "texto": "Rodamiento FAG 6205-2RSR",
+    "valor": "En stock",
+    "busca": "rodamiento"
+   },
+   {
+    "texto": "Correa Gates SPZ 1250",
+    "valor": "En stock",
+    "busca": "correa"
+   },
+   {
+    "texto": "Retén 35x52x7 NBR",
+    "valor": "En stock",
+    "busca": "reten"
+   }
+  ]
+ },
+ "lista": {
+  "id": "catalogo",
+  "titulo": "Catálogo",
+  "nav": "Catálogo",
+  "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza.",
+  "secciones": [
+   {
+    "seccion": "Rodamientos",
+    "items": [
+     {
+      "nombre": "Rodamientos de bolas"
+     },
+     {
+      "nombre": "Rodamientos de rodillos"
+     }
+    ]
+   },
+   {
+    "seccion": "Transmisión",
+    "items": [
+     {
+      "nombre": "Correas"
+     },
+     {
+      "nombre": "Cadenas y piñones"
+     }
+    ]
+   },
+   {
+    "seccion": "Hidráulica",
+    "items": [
+     {
+      "nombre": "Latiguillos"
+     },
+     {
+      "nombre": "Filtros"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "marcas",
+   "titulo": "Marcas con las que trabajamos",
+   "items": [
+    "SKF",
+    "FAG",
+    "NSK",
+    "Gates",
+    "Optibelt",
+    "Parker",
+    "Donaldson"
+   ]
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Cómo te lo hacemos llegar",
+   "nota": "",
+   "items": [
+    "Recogida en mostrador",
+    "Envío 24-48 h",
+    "Pedido por WhatsApp con foto",
+    "Factura a empresa"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#0b2e59",
+  "acento": "#3b82f6"
+ },
+ "nombre": "Tu negocio · Recambios industriales",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Recambios industriales. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Lance Chang, Russ Murray, CPG.IO y Adrian Sulyok en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Recambios industriales · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

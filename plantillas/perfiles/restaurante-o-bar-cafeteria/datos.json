@@ -1,0 +1,106 @@
+{
+ "tema": "hosteleria",
+ "fotos_carpeta": "hosteleria",
+ "cta": {
+  "texto": "Encargar por WhatsApp",
+  "mensaje": "Hola, quería encargar"
+ },
+ "cta2": "Ver desayunos",
+ "meta_extra": "Carta, horario y reservas.",
+ "schema_tipo": "CafeOrCoffeeShop",
+ "actividad": "Cafetería",
+ "protagonista": {
+  "modo": "pizarra",
+  "titulo": "Desayunos de hoy",
+  "items": [
+   {
+    "texto": "Tostada con tomate y aceite",
+    "valor": ""
+   },
+   {
+    "texto": "Café y bollería",
+    "valor": ""
+   },
+   {
+    "texto": "Zumo natural",
+    "valor": ""
+   }
+  ]
+ },
+ "lista": {
+  "id": "carta",
+  "titulo": "Desayunos y meriendas",
+  "nav": "Carta",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "Desayunos",
+    "items": [
+     {
+      "nombre": "Tostadas"
+     },
+     {
+      "nombre": "Bollería"
+     }
+    ]
+   },
+   {
+    "seccion": "Cafés",
+    "items": [
+     {
+      "nombre": "Café con leche"
+     },
+     {
+      "nombre": "Cortado"
+     },
+     {
+      "nombre": "Bebidas vegetales"
+     }
+    ]
+   },
+   {
+    "seccion": "Meriendas",
+    "items": [
+     {
+      "nombre": "Tartas caseras"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Además",
+   "nota": "",
+   "items": [
+    "Tartas por encargo",
+    "Para llevar",
+    "Wifi",
+    "Leche sin lactosa y vegetal"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/cafeteria.jpg",
+ "credito_portada": "Joshua Rodriguez",
+ "colores": {
+  "principal": "#7a1f1f",
+  "acento": "#c8935b"
+ },
+ "nombre": "Tu negocio · Cafetería",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Cafetería. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Joshua Rodriguez, Jason Zeis, Paul y Christopher Jolly en Unsplash",
+ "aviso": "Propuesta para Tu negocio · Cafetería · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}

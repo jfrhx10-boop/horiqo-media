@@ -1,0 +1,84 @@
+{
+ "tema": "servicios",
+ "fotos_carpeta": "servicios",
+ "cta": {
+  "texto": "Contactar por WhatsApp",
+  "mensaje": "Hola, quería información sobre"
+ },
+ "cta2": "Ver servicios",
+ "meta_extra": "Servicios, trabajos y presupuesto gratis.",
+ "schema_tipo": "LocalBusiness",
+ "actividad": "Empresa",
+ "protagonista": {
+  "modo": "pasos",
+  "titulo": "Cómo trabajamos",
+  "items": [
+   {
+    "texto": "Nos cuentas qué necesitas"
+   },
+   {
+    "texto": "Te mandamos propuesta"
+   },
+   {
+    "texto": "Lo ponemos en marcha"
+   }
+  ]
+ },
+ "galeria_titulo": "Así trabajamos",
+ "lista": {
+  "id": "servicios",
+  "titulo": "Lo que hacemos",
+  "nav": "Servicios",
+  "nota": "",
+  "secciones": [
+   {
+    "seccion": "Servicios",
+    "items": [
+     {
+      "nombre": "Servicio 1"
+     },
+     {
+      "nombre": "Servicio 2"
+     },
+     {
+      "nombre": "Servicio 3"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Por qué nosotros",
+   "nota": "",
+   "items": [
+    "Respuesta en 24 h",
+    "Trato directo",
+    "Presupuesto sin compromiso"
+   ]
+  }
+ ],
+ "portada_banco": "perfiles-fotos/pymes.jpg",
+ "credito_portada": "Redd Francisco",
+ "colores": {
+  "principal": "#16181d",
+  "acento": "#c6f432"
+ },
+ "nombre": "Tu negocio · Empresa",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "frase": "Empresa. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Redd Francisco, Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash, Josh Sonnenberg y Suzanne Rushton",
+ "aviso": "Propuesta para Tu negocio · Empresa · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}
