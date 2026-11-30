@@ -1,0 +1,29 @@
+name: Descargar archivos pedidos
+on:
+  push:
+    paths: ["pedidos/*.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: |
+          python3 - <<'PY'
+          import json, glob, os, urllib.request
+          for f in glob.glob("pedidos/*.json"):
+              for item in json.load(open(f)):
+                  dest = item["dest"]
+                  if os.path.exists(dest): continue
+                  os.makedirs(os.path.dirname(dest), exist_ok=True)
+                  urllib.request.urlretrieve(item["url"], dest)
+                  print("ok", dest, os.path.getsize(dest))
+              os.remove(f)
+          PY
+      - name: Guardar
+        run: |
+          git config user.name "horiqo-bot"; git config user.email "info@horiqo.com"
+          git add -A; git diff --cached --quiet || git commit -m "Archivos descargados"; git push
