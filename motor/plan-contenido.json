@@ -1,0 +1,40 @@
+{
+  "voz": { "nombre": "Marta", "voice_id": "z2AdPPHI5tSLk4OA459H", "modelo": "eleven_v4" },
+  "calendario": {
+    "lunes": "noticias",
+    "martes": "tutorial",
+    "miercoles": "organico",
+    "jueves": "tutorial",
+    "viernes": "organico"
+  },
+  "formatos": {
+    "noticias": {
+      "titulo": "3 noticias de IA y gestión que afectan a tu negocio esta semana",
+      "estructura": ["gancho", "noticia 1 + qué significa para tu negocio", "noticia 2 + qué significa", "noticia 3 + qué significa", "CTA variable"],
+      "reglas": [
+        "Escribir siempre con palabras propias a partir de la fuente original; nunca reutilizar vídeos ni frases de otros creadores",
+        "Fuente visible en pantalla en cada noticia",
+        "Logo de cada empresa o herramienta que salga (OpenAI, Claude, Google, Agencia Tributaria...)",
+        "Mezclar IA con gestión de pymes (Verifactu, factura electrónica, ayudas, laboral)",
+        "Música: más rítmica, tipo informativo"
+      ],
+      "fuentes_web": [
+        "The Rundown AI (newsletter)",
+        "Google News: 'inteligencia artificial empresas', 'pymes IA', 'Verifactu', 'factura electrónica', 'ayudas digitalización'",
+        "Blogs oficiales: OpenAI, Anthropic, Google"
+      ]
+    }
+  },
+  "referentes_instagram": {
+    "automatizacion_ia": ["davidmadrazo.ia"],
+    "negocio_marketing": ["romualdfons"],
+    "noticias_ia": ["dotcsv", "jonhernandezia", "nategentile7"],
+    "por_confirmar_usuario": ["Xavier Mitjana", "Javi Manzano", "Rafa Torrijos", "Javadex"]
+  },
+  "apify": {
+    "actor": "apify~instagram-reel-scraper",
+    "resultsLimit": 6,
+    "onlyPostsNewerThan": "hace 7 días",
+    "criterio_viral": "visitas >= 3x la media de la cuenta"
+  }
+}
