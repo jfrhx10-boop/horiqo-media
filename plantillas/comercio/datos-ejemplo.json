@@ -8,7 +8,7 @@
    "fotos/g3.jpg"
   ]
  },
- "creditos_fotos": "Fotos: Clark Street Mercantile, Laura Peruchi y A65 Design en Unsplash",
+ "creditos_fotos": "Fotos: Clark Street Mercantile, Laura Peruchi, A65 Design, Nadiia Shuran, Baby Natur e Irene Kredenets en Unsplash",
  "telefono": "+34600123456",
  "whatsapp": "34600123456",
  "horario": {
@@ -45,20 +45,23 @@
  "galeria_titulo": "Visítanos",
  "portada_alt": "Interior de la tienda",
  "protagonista": {
-  "estilo": "tarjeta",
+  "modo": "novedades",
   "titulo": "Esta semana ha llegado",
   "items": [
    {
-    "texto": "Vestidos de punto",
-    "valor": "39,90 €"
+    "texto": "Jersey de punto",
+    "valor": "39,90 €",
+    "foto": "fotos/p1.jpg"
    },
    {
-    "texto": "Abrigos de paño",
-    "valor": "79,00 €"
+    "texto": "Abrigo de paño",
+    "valor": "79,00 €",
+    "foto": "fotos/p2.jpg"
    },
    {
-    "texto": "Bolsos de piel",
-    "valor": "55,00 €"
+    "texto": "Bolso de piel",
+    "valor": "55,00 €",
+    "foto": "fotos/p3.jpg"
    }
   ]
  },
@@ -72,7 +75,7 @@
     "seccion": "Ropa",
     "items": [
      {
-      "nombre": "Vestidos de punto",
+      "nombre": "Jersey de punto",
       "desc": "Tallas S a XL · 4 colores",
       "precio": "39,90"
      },
@@ -104,5 +107,22 @@
     ]
    }
   ]
- }
+ },
+ "tema": "comercio",
+ "actividad": "Moda de mujer",
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Comprar con nosotras",
+   "nota": "Lo que tienes que saber antes de venir.",
+   "items": [
+    "Tallas S a XL",
+    "Te lo reservamos 48 h",
+    "Cambios en 30 días",
+    "Envío en Córdoba",
+    "Bizum y tarjeta",
+    "Tarjeta regalo"
+   ]
+  }
+ ]
 }

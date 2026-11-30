@@ -45,20 +45,21 @@
  "galeria_titulo": "Nuestras instalaciones",
  "portada_alt": "Gabinete de la clínica",
  "protagonista": {
-  "estilo": "tarjeta",
+  "modo": "citas",
   "titulo": "Próximas citas libres",
+  "nota": "Elige una hora y te la confirmamos por WhatsApp.",
   "items": [
    {
-    "texto": "Mañana · 10:30",
-    "valor": "Libre"
+    "texto": "Mañana · 10:30"
    },
    {
-    "texto": "Jueves · 17:00",
-    "valor": "Libre"
+    "texto": "Jueves · 17:00"
    },
    {
-    "texto": "Viernes · 9:15",
-    "valor": "Libre"
+    "texto": "Viernes · 9:15"
+   },
+   {
+    "texto": "Lunes · 12:00"
    }
   ]
  },
@@ -124,5 +125,45 @@
     ]
    }
   ]
- }
+ },
+ "tema": "clinicas",
+ "actividad": "Clínica dental",
+ "bloques": [
+  {
+   "tipo": "equipo",
+   "titulo": "Quién te atiende",
+   "nota": "Siempre el mismo equipo, desde la primera visita.",
+   "personas": [
+    {
+     "nombre": "Dra. Lucía Ortega",
+     "cargo": "Odontóloga general e implantes",
+     "dato": "Colegiada nº 14-0000"
+    },
+    {
+     "nombre": "Dr. Pablo Ruiz",
+     "cargo": "Ortodoncia",
+     "dato": "Colegiado nº 14-0000"
+    },
+    {
+     "nombre": "Marta Gil",
+     "cargo": "Higienista dental",
+     "dato": ""
+    }
+   ]
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Aseguradoras y facilidades",
+   "nota": "Pregúntanos por la tuya si no la ves.",
+   "items": [
+    "Sanitas",
+    "Adeslas",
+    "DKV",
+    "Asisa",
+    "Financiación sin intereses",
+    "Parking cercano",
+    "Accesible en silla de ruedas"
+   ]
+  }
+ ]
 }

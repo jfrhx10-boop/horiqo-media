@@ -45,21 +45,45 @@
  "galeria_titulo": "Nuestro almacén",
  "portada_alt": "Almacén de recambios",
  "protagonista": {
-  "estilo": "tarjeta",
+  "modo": "buscador",
   "titulo": "Búscalo por referencia",
-  "busqueda": "Rodamiento 6205-2RS",
+  "busqueda": "6205",
+  "nota": "Si no está en la lista, mándanos la referencia o una foto.",
   "items": [
    {
-    "texto": "SKF 6205-2RS1",
-    "valor": "En stock"
+    "texto": "Rodamiento SKF 6205-2RS1",
+    "valor": "En stock",
+    "busca": "rodamiento bolas"
    },
    {
-    "texto": "FAG 6205-2RSR",
-    "valor": "En stock"
+    "texto": "Rodamiento FAG 6205-2RSR",
+    "valor": "En stock",
+    "busca": "rodamiento bolas"
    },
    {
-    "texto": "Envío a toda España",
-    "valor": "24-48 h"
+    "texto": "Rodamiento NSK 6205DDU",
+    "valor": "24-48 h",
+    "busca": "rodamiento bolas"
+   },
+   {
+    "texto": "Correa Gates SPZ 1250",
+    "valor": "En stock",
+    "busca": "correa trapezoidal"
+   },
+   {
+    "texto": "Filtro hidráulico HF6177",
+    "valor": "En stock",
+    "busca": "filtro aceite"
+   },
+   {
+    "texto": "Cadena 08B-1 simple",
+    "valor": "En stock",
+    "busca": "cadena pinon"
+   },
+   {
+    "texto": "Retén 35x52x7 NBR",
+    "valor": "En stock",
+    "busca": "reten junta"
    }
   ]
  },
@@ -115,5 +139,36 @@
     ]
    }
   ]
- }
+ },
+ "tema": "recambios",
+ "actividad": "Recambios industriales y agrícolas",
+ "bloques": [
+  {
+   "tipo": "marcas",
+   "titulo": "Marcas con las que trabajamos",
+   "items": [
+    "SKF",
+    "FAG",
+    "NSK",
+    "NTN",
+    "Timken",
+    "Gates",
+    "Optibelt",
+    "Parker",
+    "Donaldson",
+    "Hiflofiltro"
+   ]
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Cómo te lo hacemos llegar",
+   "items": [
+    "Recogida en mostrador",
+    "Envío 24-48 h a toda España",
+    "Reparto propio en Córdoba",
+    "Pedido por WhatsApp con foto de la pieza",
+    "Factura a empresa"
+   ]
+  }
+ ]
 }

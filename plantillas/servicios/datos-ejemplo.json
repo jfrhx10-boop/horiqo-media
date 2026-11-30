@@ -8,7 +8,7 @@
    "fotos/g3.jpg"
   ]
  },
- "creditos_fotos": "Fotos: Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash",
+ "creditos_fotos": "Fotos: Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash, Josh Sonnenberg y Suzanne Rushton",
  "telefono": "+34600123456",
  "whatsapp": "34600123456",
  "horario": {
@@ -38,28 +38,32 @@
  },
  "cta": {
   "texto": "Pedir presupuesto",
-  "mensaje": "Hola, quería un presupuesto para"
+  "mensaje": "Hola, quería un presupuesto para reformar:"
  },
  "cta2": "Ver servicios",
  "meta_extra": "Servicios, trabajos realizados y presupuesto gratis.",
  "galeria_titulo": "Trabajos realizados",
  "portada_alt": "Profesional trabajando en una reforma",
  "protagonista": {
-  "estilo": "tarjeta",
+  "modo": "pasos",
   "titulo": "Tu presupuesto en 24 h",
   "items": [
    {
-    "texto": "Nos cuentas qué necesitas",
-    "valor": "✓"
+    "texto": "Nos cuentas qué necesitas"
    },
    {
-    "texto": "Vamos a verlo sin compromiso",
-    "valor": "✓"
+    "texto": "Vamos a verlo sin compromiso"
    },
    {
-    "texto": "Precio cerrado por escrito",
-    "valor": "✓"
+    "texto": "Precio cerrado por escrito"
    }
+  ],
+  "pregunta": "¿Qué quieres reformar?",
+  "opciones": [
+   "Baño",
+   "Cocina",
+   "Piso completo",
+   "Otra cosa"
   ]
  },
  "valoracion": {
@@ -109,5 +113,37 @@
     ]
    }
   ]
- }
+ },
+ "tema": "servicios",
+ "actividad": "Reformas",
+ "zonas": [
+  "Córdoba",
+  "Montilla",
+  "Lucena",
+  "Palma del Río",
+  "Puente Genil"
+ ],
+ "bloques": [
+  {
+   "tipo": "antes_despues",
+   "titulo": "Antes y después",
+   "nota": "Desliza para comparar. Reforma de baño completa en 9 días.",
+   "antes": "fotos/antes.jpg",
+   "despues": "fotos/despues.jpg",
+   "pie": "reforma de baño"
+  },
+  {
+   "tipo": "chips",
+   "titulo": "Dónde trabajamos",
+   "nota": "Córdoba capital y provincia, sin coste de desplazamiento para el presupuesto.",
+   "items": [
+    "Córdoba",
+    "Montilla",
+    "Lucena",
+    "Palma del Río",
+    "Puente Genil",
+    "y alrededores"
+   ]
+  }
+ ]
 }

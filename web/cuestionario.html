@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>horiqo · Tu web desde 249 €</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, cercano y premium, como una agencia que te resuelve la web en un minuto
+   IDEA: un asistente que pregunta como una persona y va construyendo tu propuesta a la vista
+   PICTURE: la tarjeta del cuestionario, grande, con la propuesta que se rellena al lado
+   COLOUR and TYPE: grafito #16181D, blanco, lima #C6F432 de acento, azul #3B82F6 en enlaces; Sora
+   LAYOUT: banner lima arriba; cuestionario a la izquierda, resumen vivo a la derecha; una columna en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--card:light-dark(#f5f6f8,#1b1e24);--ink:light-dark(#16181d,#f3f4f6);--muted:light-dark(#5d636e,#a3a9b4);--line:light-dark(#e3e6eb,#2b2f37);--lime:#c6f432;--blue:#3b82f6;--dark:#16181d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.hq-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;background:var(--lime);color:var(--dark);padding:12px 16px;text-align:center}
+.hq-banner b{font-weight:800}
+.hq-banner a{background:var(--dark);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:8px 18px;white-space:nowrap}
+.hq-banner a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hq{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hq h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;text-wrap:balance;margin:0 0 10px;font-weight:800}
+.hq .lead{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:4px;transition:width .4s}
+.step-n{font-size:14px;color:var(--muted);margin-bottom:6px}
+.q:focus{outline:none}
+.q{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:700;margin:0 0 20px;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opt{min-height:56px;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:14px 18px;cursor:pointer;font-weight:600;transition:border-color .15s,transform .15s}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--dark);background:var(--lime);color:var(--dark)}
+.opt[aria-pressed=true] small{color:#3a3f17}
+.opt:focus-visible,.btn:focus-visible,.fld input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.fld input{width:100%;min-height:48px;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:6px 0 4px}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--dark)}
+.chk a{color:var(--blue)}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:24px}
+.btn{min-height:48px;border-radius:999px;border:0;padding:12px 26px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--dark);color:#fff}
+:root[data-theme=dark] .btn.pri{background:var(--lime);color:var(--dark)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--lime);color:var(--dark)}}
+.btn.sec{background:transparent;border:2px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.err{color:#d93636;font-size:14px;min-height:20px;margin-top:8px}
+.sum h2{font-size:20px;margin:0 0 4px}
+.price{font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1;margin:14px 0 4px}
+.price small{font-size:18px;font-weight:600;color:var(--muted)}
+.sum ul{list-style:none;padding:0;margin:18px 0 0}
+.sum li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.sum li b{flex:none;width:7.5em;color:var(--muted);font-weight:600}
+.sum .empty{color:var(--muted);font-size:15px;margin-top:16px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.drop{display:grid;place-items:center;min-height:170px;border:2px dashed var(--line);border-radius:22px;background:var(--bg);cursor:pointer;text-align:center;padding:20px;color:var(--muted)}
+.drop:hover{border-color:var(--ink)}.drop img{max-height:130px;max-width:80%;object-fit:contain}
+.vh{position:absolute;width:1px;height:1px;opacity:0}
+.vh:focus-visible+*,.drop:focus-within{outline:3px solid var(--blue)}
+.sw{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:6px;vertical-align:-5px;border:2px solid rgba(255,255,255,.6)}
+.files{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+.done{text-align:center;padding:10px 0}
+.done .tick{width:84px;height:84px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s ease-out}
+.done .tick svg{width:44px;height:44px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pide{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 14px;padding:0}
+.pide li{font-size:14px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.thumbs li{position:relative}
+.tb{display:block;width:100%;aspect-ratio:1;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none}
+.tb img{width:100%;height:100%;object-fit:cover;display:block}
+.port .tb{border-color:var(--ink,#111)}
+.tag{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:#111;color:#fff;border-radius:6px;padding:2px 6px;pointer-events:none}
+.qx{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:#111;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="hq-banner" role="region" aria-label="Oferta">
+  <span><b>Tu web desde 249 €</b> · Descubre la tuya en 1 minuto</span>
+  <a href="#cuestionario">Empezar →</a>
+</div>
+
+<section class="hq" id="cuestionario">
+  <h1>Cuéntanos tu negocio y te enviamos tu propuesta</h1>
+  <p class="lead">Confirma tu email y responde unas preguntas rápidas. Si ya tienes web, la analizamos gratis y te mandamos una maqueta de cómo quedaría la nueva.</p>
+
+  <div class="grid">
+    <div class="box" id="wiz" aria-live="polite">
+      <div class="bar"><i id="barFill"></i></div>
+      <div id="stage"></div>
+      <div class="err" id="err" role="alert"></div>
+      <div class="nav" id="nav">
+        <button class="btn sec" id="back" type="button">← Atrás</button>
+        <button class="btn pri" id="next" type="button">Siguiente →</button>
+      </div>
+    </div>
+
+    <aside class="box sum" aria-label="Tu propuesta">
+      <h2>Tu propuesta</h2>
+      <div class="price"><span id="precio">249 €</span> <small id="precioTxt">desde · IVA aparte</small></div>
+      <div id="sumList"></div>
+      <p class="note">Incluye web adaptada al móvil con tus secciones, botón de WhatsApp, formulario, mapa, SEO básico para Google y Bing y una ronda de cambios. Cada extra suma 100 € (GEO, 50 €). Logo y anuncios se presupuestan aparte.</p>
+    </aside>
+  </div>
+</section>
+
+<script>
+{
+  /* ── Configuración ── */
+  const WEBHOOK = ""; // URL del Zapier "Catch Hook" (se rellena al conectar)
+  const API = "";     // endpoint de horiqo.com que envía y comprueba el código (wp-json/horiqo/v1)
+  const SECTOR = document.currentScript?.dataset?.sector || ""; // cada página de sector puede fijarlo
+
+  /* Parámetros por sector: pregunta propia, secciones recomendadas y búsqueda de fotos (Unsplash) */
+  /* Árbol por sector, siguiendo el modelo de hostelería (Webstaurantes).
+     objetivo: la 1.ª opción es Web Light (249 €); las marcadas «WordPress» suman 50 €; «Vender online» es tienda a presupuestar.
+     extras: +100 € cada uno salvo GEO (+50 €). subida: archivo obligatorio cuando eligen ese extra. */
+  const GEO = ["Que la IA me recomiende (GEO)", "ChatGPT, Gemini, Copilot… · +50 €"];
+  const MAPS = ["Google Maps a tope", "Aparece el primero en tu zona · +100 €"];
+  const SECTORES = {
+    "Restaurante o bar": { q: "¿Qué tipo de local es?", opts: [["Restaurante",""],["Bar o taberna",""],["Cafetería",""],["Varios locales",""]],
+      secciones: "Inicio, Carta, Reservas, Galería, Horario y cómo llegar", fotos: "tapas restaurante mesa",
+      objetivo: [["Que me encuentren, vean mi carta, horario y cómo llegar", "Web Light"], ["Reservas, pedidos o cambiar yo la carta", "WordPress · +50 €"]],
+      extras: [["Carta digital + QR de mesa", "Carta para el móvil y QR impresos · +100 €"], MAPS, ["Multidioma", "Inglés y francés para turistas · +100 €"], GEO],
+      fotosPide: ["La fachada o la entrada", "El local por dentro", "Tus platos estrella", "La barra o la terraza"],
+      subida: { extra: "Carta digital + QR de mesa", q: "Pásanos tu carta", txt: "Sube tu carta en PDF o fotos. La pasamos a limpio en tu web.", msg: "Necesitamos tu carta para montar la carta digital." },
+      estilos: [["Rústico y tradicional",""], ["Moderno y minimalista",""], ["Urbano e industrial",""], ["Elegante",""]],
+      paletas: [["Rojo pasión y madera", "#7a1f1f", "#c8935b"], ["Azul mediterráneo", "#123c69", "#e8d9b5"], ["Negro y dorado", "#111111", "#d4a84f"], ["Verde aceituna", "#3d4a1f", "#e6dcc3"], ["Terracota", "#7c2d12", "#fb923c"], ["Blanco y negro", "#1a1a1a", "#f2f2f2"]] },
+
+    "Clínica o salud": { q: "¿Qué especialidad tiene la clínica?", opts: [["Fisioterapia",""],["Dental",""],["Podología",""],["Estética o dermatología",""],["Psicología",""],["Otra",""]],
+      secciones: "Inicio, Tratamientos, Equipo, Opiniones, Pide cita, Contacto", fotos: "clínica consulta moderna",
+      objetivo: [["Que me encuentren, vean mis tratamientos y me llamen", "Web Light"], ["Cita online o gestionar yo la web", "WordPress · +50 €"]],
+      extras: [["Tratamientos y tarifas", "Una ficha por tratamiento con precios · +100 €"], ["Opiniones de pacientes", "Tus reseñas de Google en la web · +100 €"], MAPS, ["Multidioma", "Para pacientes extranjeros · +100 €"], GEO],
+      fotosPide: ["La fachada o la recepción", "Las consultas o gabinetes", "El equipo", "Aparatos o instalaciones"],
+      subida: { extra: "Tratamientos y tarifas", q: "Pásanos tus tratamientos y precios", txt: "Sube tu lista de tratamientos y tarifas (PDF, Excel o fotos).", msg: "Necesitamos tu lista de tratamientos para montar las fichas." },
+      estilos: [["Limpio y sanitario",""], ["Cercano y familiar",""], ["Premium",""], ["Moderno",""]],
+      paletas: [["Azul clínico", "#0b4f8a", "#dbeafe"], ["Verde salud", "#0f5e4c", "#d1fae5"], ["Turquesa", "#0e7490", "#ccfbf1"], ["Rosa empolvado", "#7a3e57", "#f6e1e8"], ["Arena", "#6b4f3a", "#efe4d6"], ["Gris y blanco", "#1f2937", "#f3f4f6"]] },
+
+    "Distribución o recambios": { q: "¿Qué tipo de recambios o productos vendes?", opts: [["Maquinaria industrial",""],["Agrícola",""],["Automóvil",""],["Electrodomésticos",""],["Otro",""]],
+      secciones: "Inicio, Catálogo, Marcas, Pide por WhatsApp, Envíos, Contacto", fotos: "almacén recambios industrial",
+      objetivo: [["Que me encuentren y me pidan por WhatsApp", "Web Light"], ["Catálogo con buscador por referencia", "WordPress · +50 €"], ["Vender online", "Tienda en WordPress · +50 €"]],
+      extras: [["Catálogo de productos", "Subimos tu listado o tarifa · +100 €"], ["Zona de profesionales", "Precios y pedidos para talleres · +100 €"], MAPS, ["Multidioma", "Para clientes de fuera · +100 €"], GEO],
+      fotosPide: ["El almacén", "El mostrador o la nave", "Productos o piezas", "Tu furgoneta o el reparto"],
+      subida: { extra: "Catálogo de productos", q: "Pásanos tu listado de productos", txt: "Sube tu tarifa o listado (Excel, CSV, PDF o fotos).", msg: "Necesitamos tu listado para montar el catálogo." },
+      estilos: [["Industrial y robusto",""], ["Técnico y limpio",""], ["Moderno",""], ["Clásico de confianza",""]],
+      paletas: [["Amarillo industrial", "#1c1c1c", "#f5c400"], ["Azul técnico", "#0b2e59", "#3b82f6"], ["Rojo taller", "#1f1f1f", "#d62828"], ["Naranja", "#222222", "#f77f00"], ["Verde agrícola", "#1f3d1f", "#8bc34a"], ["Gris acero", "#2b2d31", "#c7ccd1"]] },
+
+    "Autónomo o servicios": { q: "¿A qué te dedicas?", opts: [["Reformas y oficios",""],["Asesoría o gestoría",""],["Abogados",""],["Formación o coaching",""],["Otro",""]],
+      secciones: "Inicio, Servicios, Trabajos realizados, Opiniones, Pide presupuesto", fotos: "profesional trabajando",
+      objetivo: [["Que me encuentren y me pidan presupuesto", "Web Light"], ["Reserva de citas o gestionar yo la web", "WordPress · +50 €"]],
+      extras: [["Galería de trabajos", "Antes y después de tus trabajos · +100 €"], ["Presupuesto online", "Formulario que calcula un precio orientativo · +100 €"], MAPS, ["Blog", "Para salir más en Google · +100 €"], GEO],
+      fotosPide: ["Trabajos terminados", "Antes y después", "Tu equipo trabajando", "Tu furgoneta o tu taller"],
+      subida: { extra: "Galería de trabajos", q: "Pásanos fotos de tus trabajos", txt: "Sube fotos de trabajos que hayas hecho (mejor si hay antes y después).", msg: "Necesitamos algunas fotos para montar la galería." },
+      estilos: [["Profesional y serio",""], ["Cercano",""], ["Moderno",""], ["Artesano",""]],
+      paletas: [["Azul confianza", "#1e3a8a", "#38bdf8"], ["Grafito y lima", "#16181d", "#c6f432"], ["Verde", "#14532d", "#a3e635"], ["Terracota", "#7c2d12", "#fb923c"], ["Granate y crema", "#5b1a1a", "#e8c9a0"], ["Negro y dorado", "#111111", "#d4a84f"]] },
+
+    "Comercio o tienda": { q: "¿Qué vendes en tu tienda?", opts: [["Moda y complementos",""],["Hogar y decoración",""],["Alimentación",""],["Electrónica",""],["Otro",""]],
+      secciones: "Inicio, Productos, Quiénes somos, Dónde estamos, Contacto", fotos: "tienda local interior",
+      objetivo: [["Que me encuentren y vengan a la tienda", "Web Light"], ["Enseñar mi catálogo o gestionarla yo", "WordPress · +50 €"], ["Vender online", "Tienda en WordPress · +50 €"]],
+      extras: [["Catálogo de productos", "Tus productos destacados con fotos · +100 €"], MAPS, ["Multidioma", "Para turistas · +100 €"], ["Blog", "Novedades y ofertas · +100 €"], GEO],
+      fotosPide: ["El escaparate", "La tienda por dentro", "Tus productos", "Tú o tu equipo"],
+      subida: { extra: "Catálogo de productos", q: "Pásanos tus productos", txt: "Sube fotos y precios de tus productos (o un Excel).", msg: "Necesitamos tus productos para montar el catálogo." },
+      estilos: [["Moderno y limpio",""], ["Boutique elegante",""], ["Alegre y colorido",""], ["Natural",""]],
+      paletas: [["Blanco y negro", "#1a1a1a", "#f2f2f2"], ["Rosa suave", "#831843", "#f9a8d4"], ["Verde natural", "#14532d", "#a3e635"], ["Terracota", "#7c2d12", "#fb923c"], ["Azul", "#1e3a8a", "#38bdf8"], ["Negro y dorado", "#111111", "#d4a84f"]] },
+
+    "Otro": { q: "", opts: [], secciones: "Inicio, Servicios, Quiénes somos, Contacto", fotos: "pequeña empresa" },
+  };
+
+  const pals = () => (SECTORES[a.sector] && SECTORES[a.sector].paletas) || PALETAS;
+  const DESECHABLES = ["mailinator.com","10minutemail.com","guerrillamail.com","yopmail.com","tempmail.com","temp-mail.org","trashmail.com","getnada.com","sharklasers.com","dispostable.com","maildrop.cc","fakeinbox.com","throwawaymail.com","mohmal.com","emailondeck.com"];
+  const PALETAS = [["Grafito y lima", "#16181d", "#c6f432"], ["Azul confianza", "#1e3a8a", "#38bdf8"], ["Verde natural", "#14532d", "#a3e635"], ["Terracota", "#7c2d12", "#fb923c"], ["Negro y dorado", "#111111", "#d4a84f"], ["Rosa suave", "#831843", "#f9a8d4"]];
+
+  const STEPS = [
+    { id: "contacto", q: "Primero, ¿quién eres?", type: "form" },
+    { id: "codigo", q: "Te hemos enviado un código por email", type: "otp", skipIf: (a) => a.verificado },
+    { id: "sector", q: "¿A qué se dedica tu negocio?", type: "one", skipIf: () => !!SECTOR, opts: [
+      ["Autónomo o servicios", "Reformas, asesoría, abogados…"], ["Comercio o tienda", "Local, boutique, ferretería…"],
+      ["Distribución o recambios", "Mayoristas, repuestos, industrial"], ["Clínica o salud", "Fisio, dental, podología…"],
+      ["Restaurante o bar", "Hostelería"], ["Otro", "Cuéntanoslo luego"] ] },
+    { id: "detalle", q: "", type: "one", dyn: true, skipIf: (a) => !SECTORES[a.sector] || !SECTORES[a.sector].q },
+    { id: "tieneWeb", q: "¿Tienes web ahora?", type: "one", opts: [["Sí, ya tengo web", "La analizamos gratis"], ["No, empiezo de cero", ""]] },
+    { id: "url", q: "¿Cuál es tu web?", type: "url", skipIf: (a) => a.tieneWeb !== "Sí, ya tengo web" },
+    { id: "objetivo", sk: "objetivo", q: "¿Qué quieres que haga tu web?", type: "one", opts: [
+      ["Que me encuentren y me llamen", "Web de presentación"], ["Vender online", "Tienda en WordPress · +50 €"],
+      ["Reservas o citas", "Agenda online"], ["Enseñar mi catálogo", "Productos sin venta online"] ] },
+    { id: "editar", q: "¿Quieres poder cambiar tú los textos y las fotos?", type: "one", skipIf: (a) => !!(SECTORES[a.sector] || {}).objetivo || a.objetivo !== "Que me encuentren y me llamen",
+      opts: [["No, que me la llevéis vosotros", "Web Light"], ["Sí, quiero gestionarla yo", "WordPress · +50 €"]] },
+    { id: "productos", q: "¿Cuántos productos vas a vender?", type: "one", skipIf: (a) => a.objetivo !== "Vender online",
+      opts: [["Menos de 50", ""], ["Entre 50 y 500", ""], ["Más de 500", "Importamos tu catálogo"]] },
+    { id: "extras", sk: "extras", q: "¿Qué más te gustaría? (puedes elegir varias)", type: "many", opts: [
+      ["Google Maps a tope", "Ficha optimizada para salir arriba · +100 €"], ["Varios idiomas", "+100 €"], ["Blog", "+100 €"],
+      ["SEO avanzado", "El básico ya va incluido · +100 €"], ["Que la IA me recomiende (GEO)", "ChatGPT, Gemini, Copilot… · +50 €"], ["Anuncios en Google", "Gestión aparte, te la presupuestamos"] ] },
+    { id: "identidad", q: "¿Cómo está tu imagen de marca?", type: "one", opts: [
+      ["Tengo mi logo", "Lo subes y lo usamos tal cual"], ["No tengo logo", "Ponemos tu nombre con una tipografía cuidada"] ] },
+    { id: "logo", q: "Sube tu logo", type: "logo", skipIf: (a) => a.identidad !== "Tengo mi logo" },
+    { id: "colores", q: "¿Qué colores van con tu marca?", type: "colors" },
+    { id: "frase", q: "Descríbenos tu negocio en una frase", type: "text", skipIf: (a) => a.identidad !== "No tengo logo",
+      ph: "Ej.: Somos una clínica dental familiar en el centro de Córdoba" },
+    { id: "estilo", sk: "estilos", q: "¿Qué estilo quieres transmitir?", type: "one", opts: [["Moderno y limpio",""],["Elegante y premium",""],["Cercano y familiar",""],["Tecnológico",""]] },
+    { id: "subida", q: "", type: "files", skipIf: (a) => { const u = (SECTORES[a.sector] || {}).subida; return !u || !(a.extras || []).includes(u.extra); } },
+    { id: "fotos", q: "Sube fotos de tu negocio", type: "photos" },
+    { id: "plazo", q: "¿Para cuándo la necesitas?", type: "one", opts: [["Lo antes posible", ""], ["Este mes", ""], ["Sin prisa", ""]] },
+    { id: "dominio", q: "Por último, ¿tienes dominio comprado?", type: "one", opts: [["Sí, ya tengo dominio", "Ej.: tunegocio.com"], ["No, gestionadlo vosotros", "Te ayudamos a elegirlo y comprarlo"], ["No lo sé", "Lo miramos contigo"]] },
+    { id: "dominioNombre", q: "¿Cuál es tu dominio?", type: "text", ph: "tunegocio.com", skipIf: (a) => a.dominio !== "Sí, ya tengo dominio" },
+  ];
+  const LABELS = { sector: "Negocio", detalle: "Detalle", identidad: "Imagen", estilo: "Estilo", editar: "Gestión", dominio: "Dominio", dominioNombre: "Tu dominio", tieneWeb: "Web actual", url: "Tu web", objetivo: "Objetivo", productos: "Productos", extras: "Extras", plazo: "Plazo" };
+
+  const a = SECTOR ? { sector: SECTOR } : {};
+  let i = 0, sent = false;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const visible = () => STEPS.filter((s) => !(s.skipIf && s.skipIf(a)));
+
+  const objOpts = () => ((SECTORES[a.sector] || {}).objetivo) || STEPS.find((x) => x.id === "objetivo").opts;
+  const esWP = () => { const o = objOpts().find((x) => x[0] === a.objetivo); return (!!o && /WordPress|Agenda|Productos sin venta/.test(o[1])) || a.editar === "Sí, quiero gestionarla yo"; };
+  const esTienda = () => false;
+  function precio() {
+    let p = 249 + (esWP() ? 50 : 0);
+    for (const x of a.extras || []) p += x === "Que la IA me recomiende (GEO)" ? 50 : x === "Anuncios en Google" ? 0 : 100;
+    return p;
+  }
+  function renderSummary() {
+    $("precio").textContent = precio() + " €";
+    $("precioTxt").textContent = "IVA aparte";
+    const rows = Object.keys(LABELS).filter((k) => a[k] && (!Array.isArray(a[k]) || a[k].length))
+      .map((k) => `<li><b>${LABELS[k]}</b><span>${esc(Array.isArray(a[k]) ? a[k].join(", ") : a[k])}</span></li>`);
+    if (a.logo) rows.unshift(`<li><b>Logo</b><span><img src="${a.logo}" alt="" style="max-height:44px;max-width:140px"></span></li>`);
+    if (a.colores) { const p = pals().find((x) => x[0] === a.colores); const sw = p ? `<span class="sw" style="background:${p[1]}"></span><span class="sw" style="background:${p[2]}"></span>` : `<span class="sw" style="background:${esc(a.colorPropio)}"></span>`; rows.push(`<li><b>Colores</b><span>${sw} ${esc(a.colores)}</span></li>`); }
+    if (a.objetivo) rows.unshift(`<li><b>Tipo de web</b><span>${a.objetivo === "Vender online" ? "Tienda en WordPress (+50 €)" : esWP() ? "WordPress: la gestionas tú (+50 €)" : "Web Light: rápida y sencilla"}</span></li>`);
+    if ((a.fotos || []).length) rows.push(`<li><b>Fotos</b><span>${a.fotos.length} de tu negocio</span></li>`);
+    if ((a.cartaArchivos || []).length) rows.push(`<li><b>Archivos</b><span>${a.cartaArchivos.length} subido(s)</span></li>`);
+    if (SECTORES[a.sector]) rows.push(`<li><b>Tu web tendrá</b><span>${esc(SECTORES[a.sector].secciones)}</span></li>`);
+    $("sumList").innerHTML = rows.length ? `<ul>${rows.join("")}</ul>` : `<p class="empty">Aquí irá apareciendo lo que elijas.</p>`;
+  }
+
+  function render() {
+    const vs = visible(); if (i >= vs.length) i = vs.length - 1;
+    let s = vs[i];
+    if (s.dyn) { const c = SECTORES[a.sector]; s = { ...s, q: c.q, opts: c.opts }; }
+    const cs = SECTORES[a.sector] || {};
+    if (s.sk && cs[s.sk]) s = { ...s, opts: cs[s.sk] };
+    if (s.type === "files" && cs.subida) s = { ...s, q: cs.subida.q, txt: cs.subida.txt };
+    $("barFill").style.width = `${Math.round((i / vs.length) * 100)}%`;
+    $("err").textContent = "";
+    $("back").style.visibility = i === 0 ? "hidden" : "visible";
+    $("next").textContent = i === vs.length - 1 ? "Recibir mi propuesta" : s.type === "form" ? "Enviarme el código →" : "Siguiente →";
+    let h = `<div class="step-n">Pregunta ${i + 1} de ${vs.length}</div><h3 class="q" tabindex="-1" id="qh">${esc(s.q)}</h3>`;
+    if (s.type === "one" || s.type === "many") {
+      const cur = a[s.id];
+      h += `<div class="opts" role="group" aria-label="${esc(s.q)}">` + s.opts.map(([t, sub]) => {
+        const on = s.type === "many" ? (cur || []).includes(t) : cur === t;
+        return `<button type="button" class="opt" aria-pressed="${on}" data-v="${esc(t)}">${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
+      }).join("") + `</div>`;
+    } else if (s.type === "logo") {
+      h += `<label class="drop" for="f_logo">${a.logo ? `<img src="${a.logo}" alt="Tu logo">` : `<span><b>Sube tu logo</b><br>PNG, JPG o SVG · máx. 5 MB</span>`}</label>
+        <input id="f_logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="vh">
+        `;
+    } else if (s.type === "colors") {
+      h += `<div class="opts">` + pals().map(([n, c1, c2]) => `<button type="button" class="opt pal" aria-pressed="${a.colores === n}" data-v="${esc(n)}"><span class="sw" style="background:${c1}"></span><span class="sw" style="background:${c2}"></span>${esc(n)}</button>`).join("") + `</div>
+        <label class="fld" style="margin-top:14px"><span>O elige tu color exacto</span><input id="f_col" type="color" value="${a.colorPropio || "#3b82f6"}" style="height:52px;padding:4px"></label>`;
+    } else if (s.type === "files") {
+      const lista = (a.cartaArchivos || []).map((f) => `<li>${esc(f.nombre)}</li>`).join("");
+      h += `<p style="margin:-8px 0 16px;color:var(--muted)">${esc(s.txt || "")} Puedes subir varios archivos.</p>
+        <label class="drop" for="f_carta"><span><b>Subir archivos</b><br>PDF, Excel, CSV o fotos · máx. 10 MB cada uno</span></label>
+        <input id="f_carta" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp,.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" class="vh">
+        ${lista ? `<ul class="files">${lista}</ul>` : ""}`;
+    } else if (s.type === "photos") {
+      const pide = (SECTORES[a.sector] || {}).fotosPide || ["Tu local o tu lugar de trabajo", "Lo que haces o vendes", "Tú o tu equipo"];
+      const fs = a.fotos || [], pi = a.fotoPortada || 0;
+      h += `<p style="margin:-8px 0 12px;color:var(--muted)">Con fotos reales tu propuesta sale mucho mejor. Nos sirven las del móvil. Si no tienes ahora, sigue y usamos fotos de banco.</p>
+        <ul class="pide">${pide.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <label class="drop" for="f_fotos"><span><b>Añadir fotos</b><br>Las fotos del móvil valen · hasta 12</span></label>
+        <input id="f_fotos" type="file" multiple accept="image/*" class="vh">
+        ${fs.length ? `<p class="note" style="margin:12px 0 6px">Toca una foto para ponerla de portada.</p><ul class="thumbs">${fs.map((f, k) => `<li class="${k === pi ? "port" : ""}"><button type="button" class="tb" data-k="${k}" aria-pressed="${k === pi}" aria-label="Usar ${esc(f.nombre)} de portada"><img src="${f.datos}" alt=""></button>${k === pi ? `<span class="tag">Portada</span>` : ""}<button type="button" class="qx" data-k="${k}" aria-label="Quitar ${esc(f.nombre)}">×</button></li>`).join("")}</ul>` : ""}
+        <p class="note" id="fotoEstado" aria-live="polite"></p>`;
+    } else if (s.type === "text") {
+      h += `<label class="fld"><span>Tu frase</span><input id="f_txt" maxlength="160" placeholder="${esc(s.ph || "")}" value="${esc(a[s.id] || "")}"></label>`;
+    } else if (s.type === "otp") {
+      h += `<p style="margin:-8px 0 16px;color:var(--muted)">Escribe el código de 6 cifras que te hemos mandado a <b>${esc(a.email)}</b>. Mira también en spam.</p>
+        <label class="fld"><span>Código</span><input id="f_otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" style="font-size:28px;letter-spacing:.4em;text-align:center"></label>
+        <button type="button" class="btn sec" id="reenviar">Reenviar código</button>
+        ${API ? "" : `<p class="note">Vista previa: el código es 123456.</p>`}`;
+    } else if (s.type === "url") {
+      h += `<label class="fld"><span>Dirección de tu web</span><input id="f_url" type="url" inputmode="url" placeholder="www.tunegocio.com" value="${esc(a.url || "")}"></label>`;
+    } else {
+      h += `<label class="fld"><span>Nombre del negocio *</span><input id="f_neg" autocomplete="organization" value="${esc(a.negocio || "")}"></label>
+        <label class="fld"><span>Nombre y apellidos *</span><input id="f_nom" autocomplete="name" value="${esc(a.nombre || "")}"></label>
+        <label class="fld"><span>Email *</span><input id="f_mail" type="email" autocomplete="email" value="${esc(a.email || "")}"></label>
+        <label class="fld"><span>Teléfono *</span><input id="f_tel" type="tel" autocomplete="tel" value="${esc(a.telefono || "")}"></label>
+        <p class="note" style="margin:0 0 10px">* Obligatorio. Te mandamos un código por email para comprobar que es tuyo.</p>
+        <label class="chk"><input id="f_ok" type="checkbox" ${a.acepta ? "checked" : ""}><span>Acepto la <a href="/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a> y que horiqo me contacte con mi propuesta.</span></label>
+        <input id="f_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">`;
+    }
+    $("stage").innerHTML = h;
+    $("qh").focus({ preventScroll: true });
+    $("stage").querySelectorAll(".opt:not(.pal):not(#noLogo)").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.v;
+      if (s.type === "many") { const set = new Set(a[s.id] || []); set.has(v) ? set.delete(v) : set.add(v); a[s.id] = [...set]; render(); }
+      else { a[s.id] = v; renderSummary(); go(1); }
+    }));
+    if (s.type === "files") {
+      $("f_carta").addEventListener("change", (e) => {
+        const fs = [...e.target.files].slice(0, 6);
+        if (fs.some((f) => f.size > 10e6)) { $("err").textContent = "Algún archivo pesa más de 10 MB."; return; }
+        Promise.all(fs.map((f) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok({ nombre: f.name, datos: r.result }); r.readAsDataURL(f); })))
+          .then((arr) => { a.cartaArchivos = [...(a.cartaArchivos || []), ...arr].slice(0, 6); render(); });
+      });
+    }
+    if (s.type === "photos") {
+      $("f_fotos").addEventListener("change", async (e) => {
+        const nuevos = [...e.target.files].slice(0, 12 - (a.fotos || []).length);
+        if (!nuevos.length) { $("err").textContent = "Ya tienes 12 fotos. Quita alguna para añadir otras."; return; }
+        $("fotoEstado").textContent = `Preparando ${nuevos.length} foto(s)…`;
+        const hechas = [];
+        for (const f of nuevos) { const d = await comprimir(f); if (d) hechas.push({ nombre: f.name, datos: d }); }
+        const fallan = nuevos.length - hechas.length;
+        a.fotos = [...(a.fotos || []), ...hechas]; render();
+        if (fallan) $("err").textContent = `${fallan} foto(s) no se han podido leer. Prueba a hacerles captura o mandarlas en JPG.`;
+      });
+      $("stage").querySelectorAll(".tb").forEach((b) => b.addEventListener("click", () => { a.fotoPortada = +b.dataset.k; render(); }));
+      $("stage").querySelectorAll(".qx").forEach((b) => b.addEventListener("click", () => {
+        const k = +b.dataset.k; a.fotos.splice(k, 1);
+        if ((a.fotoPortada || 0) >= a.fotos.length || (a.fotoPortada || 0) === k) a.fotoPortada = 0; else if (k < a.fotoPortada) a.fotoPortada--;
+        render();
+      }));
+    }
+    if (s.type === "otp") {
+      $("reenviar").addEventListener("click", async () => { $("reenviar").disabled = true; await pedirCodigo(); $("err").textContent = "Te hemos enviado un código nuevo."; setTimeout(() => { const b = $("reenviar"); if (b) b.disabled = false; }, 30000); });
+    }
+    if (s.type === "logo") {
+      $("f_logo").addEventListener("change", (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        if (f.size > 5e6) { $("err").textContent = "El logo pesa demasiado (máx. 5 MB)."; return; }
+        const r = new FileReader(); r.onload = () => { a.logo = r.result; a.logoNombre = f.name; a.sinLogo = false; render(); }; r.readAsDataURL(f);
+      });
+
+    }
+    if (s.type === "colors") {
+      $("stage").querySelectorAll(".pal").forEach((b) => b.addEventListener("click", () => { a.colores = b.dataset.v; a.colorPropio = ""; render(); }));
+      $("f_col").addEventListener("input", (e) => { a.colorPropio = e.target.value; a.colores = "Color propio " + e.target.value; renderSummary(); });
+    }
+    renderSummary();
+  }
+
+  // Reduce cada foto a 1600 px en JPG antes de enviarla (las del móvil pesan 4-8 MB)
+  function comprimir(f) {
+    return new Promise((ok) => {
+      const url = URL.createObjectURL(f), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); ok(null); };
+      img.src = url;
+    });
+  }
+
+  function collect(s) {
+    if (s.type === "url") {
+      let u = $("f_url").value.trim();
+      if (!u) return "Escribe tu web o vuelve atrás y elige «No».";
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      try { new URL(u); if (!/\.[a-z]{2,}/i.test(u)) throw 0; } catch { return "Esa dirección no parece válida."; }
+      a.url = u;
+    }
+    if (s.type === "otp") { a.codigo = ($("f_otp").value || "").replace(/\D/g, ""); if (a.codigo.length !== 6) return "El código tiene 6 cifras."; }
+    if (s.type === "one" && !a[s.id]) return "Elige una opción.";
+    if (s.type === "logo" && !a.logo) return "Sube el archivo para seguir.";
+    if (s.type === "files" && !(a.cartaArchivos || []).length) return ((SECTORES[a.sector] || {}).subida || {}).msg || "Sube al menos un archivo.";
+    if (s.type === "text") {
+      a[s.id] = $("f_txt").value.trim();
+      if (s.id === "dominioNombre") { a[s.id] = a[s.id].replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/.*$/, "").toLowerCase(); if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(a[s.id])) return "Escribe el dominio, por ejemplo tunegocio.com"; }
+      else if (a[s.id].length < 10) return "Cuéntanoslo en una frase corta.";
+    }
+    if (s.type === "colors" && !a.colores) return "Elige unos colores.";
+    if (s.type === "form") {
+      a.negocio = $("f_neg").value.trim(); a.nombre = $("f_nom").value.trim();
+      a.email = $("f_mail").value.trim(); a.telefono = $("f_tel").value.trim(); a.acepta = $("f_ok").checked;
+      if (a.nombre.length < 3 || !/\s/.test(a.nombre)) return "Escribe tu nombre y apellidos.";
+      if (a.negocio.length < 2) return "Escribe el nombre de tu negocio.";
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(a.email)) return "Revisa el email.";
+      const dom = a.email.split("@")[1].toLowerCase();
+      if (DESECHABLES.some((d) => dom === d || dom.endsWith("." + d))) return "Usa un email que consultes habitualmente.";
+      const tel = a.telefono.replace(/[\s.\-()]/g, "").replace(/^(\+34|0034)/, "");
+      if (!/^[6789]\d{8}$/.test(tel)) return "Escribe un teléfono español válido (9 cifras).";
+      a.telefono = "+34" + tel;
+      if (!a.acepta) return "Necesitamos que aceptes la política de privacidad.";
+      if ($("f_hp").value) return "No se ha podido enviar.";
+    }
+    return "";
+  }
+
+  async function llamar(ruta, datos) {
+    if (!API) return ruta === "verificar" ? { ok: datos.codigo === "123456", motivo: "codigo" } : { ok: true };
+    try { const r = await fetch(API + "/" + ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) }); return await r.json(); }
+    catch { return { ok: false, motivo: "red" }; }
+  }
+  const pedirCodigo = () => llamar("codigo", { nombre: a.nombre, negocio: a.negocio, email: a.email, telefono: a.telefono });
+
+  async function submit() {
+    if (sent) return; sent = true;
+    $("next").disabled = true; $("next").textContent = "Enviando…";
+    const cfg = SECTORES[a.sector] || {};
+    const payload = { ...a, precio: precio(), tipoWeb: a.objetivo === "Vender online" ? "tienda-wordpress" : esWP() ? "wordpress" : "light", extras: (a.extras || []).join(", "), secciones: cfg.secciones || "", busquedaFotos: (a.fotos || []).length ? "" : cfg.fotos || "", fotosPropias: (a.fotos || []).length, pagina: location.href, fecha: new Date().toISOString() };
+    let ok = true;
+    if (WEBHOOK) {
+      try { const r = await fetch(WEBHOOK, { method: "POST", body: JSON.stringify(payload) }); ok = r.ok; } catch { ok = false; }
+    }
+    if (!ok) { sent = false; $("next").disabled = false; $("next").textContent = "Recibir mi propuesta"; $("err").textContent = "No se ha podido enviar. Inténtalo de nuevo o escríbenos a info@horiqo.com."; return; }
+    $("barFill").style.width = "100%";
+    $("nav").style.display = "none";
+    $("stage").innerHTML = `<div class="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#16181d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <h3 class="q">¡Hecho, ${esc(a.nombre.split(" ")[0])}!</h3>
+      <p>En menos de 24 horas te llega a <b>${esc(a.email)}</b> tu propuesta para <b>${esc(a.negocio)}</b>${a.url ? ", con el análisis de tu web actual y una maqueta de la nueva" : ", con una maqueta de cómo quedaría tu web"}.</p>
+      ${WEBHOOK ? "" : `<p class="note">Vista previa: en esta versión de prueba no se envía nada.</p>`}</div>`;
+  }
+
+  let busy = false;
+  async function go(d) {
+    if (busy) return;
+    const vs = visible(), s = vs[i];
+    if (d > 0) { const e = collect(s); if (e) { $("err").textContent = e; return; } }
+    if (d < 0 && vs[i - 1] && vs[i - 1].type === "otp") { i = 0; render(); return; } // volver al formulario si quiere cambiar el email
+    if (d > 0 && s.type === "form" && !a.verificado) {
+      busy = true; $("next").disabled = true; $("next").textContent = "Enviando código…";
+      const r = await pedirCodigo(); busy = false; $("next").disabled = false;
+      if (!r.ok) { render(); $("err").textContent = r.motivo === "duplicado" ? "Ya tienes una propuesta con estos datos: te la hemos reenviado por email." : r.motivo === "limite" ? "Demasiados intentos. Prueba más tarde." : "No hemos podido enviar el código. Revisa el email."; return; }
+    }
+    if (d > 0 && s.type === "otp") {
+      busy = true; $("next").disabled = true;
+      const r = await llamar("verificar", { email: a.email, codigo: a.codigo }); busy = false; $("next").disabled = false;
+      if (!r.ok) { $("err").textContent = r.motivo === "limite" ? "Demasiados intentos. Pide un código nuevo." : "Ese código no es correcto."; return; }
+      a.verificado = true; a.token = r.token || "";
+      i = visible().findIndex((x) => x.type !== "form"); render(); return;
+    }
+    if (d > 0 && i === vs.length - 1) return submit();
+    i = Math.max(0, Math.min(visible().length - 1, i + d));
+    render();
+  }
+
+  $("next").addEventListener("click", () => go(1));
+  $("back").addEventListener("click", () => go(-1));
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox") go(1); });
+  render();
+}
+</script>
+</body>
+</html>
