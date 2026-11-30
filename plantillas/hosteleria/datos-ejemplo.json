@@ -1,0 +1,55 @@
+{
+  "demo": true,
+  "nombre": "Taberna La Parra",
+  "frase": "Tapas caseras, vino de la tierra y la barra de siempre en el centro de Córdoba.",
+  "tipo": "Bar o taberna",
+  "cocina": ["Tapas", "Cocina andaluza"],
+  "precio": "€€",
+  "url": "https://tabernalaparra.es",
+  "telefono": "+34600123456",
+  "whatsapp": "34600123456",
+  "email": "hola@tabernalaparra.es",
+  "direccion": { "calle": "Calle de Ejemplo, 12", "cp": "14001", "ciudad": "Córdoba", "provincia": "Córdoba" },
+  "redes": { "instagram": "https://instagram.com/tabernalaparra" },
+  "colores": { "principal": "#7a1f1f", "acento": "#c8935b" },
+  "estilo": "Rústico y tradicional",
+  "logo": "",
+  "reservas": "whatsapp",
+  "valoracion": { "nota": 4.7, "resenas": 312, "fuente": "Google" },
+  "pizarra": [
+    { "plato": "Salmorejo cordobés", "precio": "4,50" },
+    { "plato": "Flamenquín de la casa", "precio": "9,00" },
+    { "plato": "Berenjenas con miel de caña", "precio": "7,50" }
+  ],
+  "carta": [
+    { "seccion": "Tapas", "platos": [
+      { "nombre": "Salmorejo cordobés", "desc": "Con huevo duro y jamón", "precio": "4,50" },
+      { "nombre": "Croquetas de puchero", "desc": "Seis unidades", "precio": "7,00" },
+      { "nombre": "Montadito de pringá", "desc": "", "precio": "3,00" },
+      { "nombre": "Aceitunas aliñadas", "desc": "De la casa", "precio": "2,50" }
+    ]},
+    { "seccion": "Raciones", "platos": [
+      { "nombre": "Flamenquín de la casa", "desc": "Con patatas fritas", "precio": "9,00" },
+      { "nombre": "Berenjenas con miel de caña", "desc": "", "precio": "7,50" },
+      { "nombre": "Rabo de toro", "desc": "Guisado a fuego lento", "precio": "14,00" },
+      { "nombre": "Tabla de ibéricos", "desc": "Jamón, caña de lomo y queso", "precio": "16,00" }
+    ]},
+    { "seccion": "Bebidas", "platos": [
+      { "nombre": "Caña", "desc": "", "precio": "1,80" },
+      { "nombre": "Copa de Montilla-Moriles", "desc": "Fino o amontillado", "precio": "2,50" },
+      { "nombre": "Copa de vino tinto", "desc": "Selección de la casa", "precio": "2,80" },
+      { "nombre": "Refrescos", "desc": "", "precio": "2,20" }
+    ]}
+  ],
+  "horario": {
+    "lunes": "",
+    "martes": "12:30-16:30,20:00-24:00",
+    "miercoles": "12:30-16:30,20:00-24:00",
+    "jueves": "12:30-16:30,20:00-24:00",
+    "viernes": "12:30-16:30,20:00-01:00",
+    "sabado": "12:30-01:00",
+    "domingo": "12:30-17:00"
+  },
+  "fotos": { "portada": "fotos/hero.jpg", "galeria": ["fotos/g1.jpg", "fotos/g2.jpg", "fotos/g3.jpg", "fotos/g4.jpg"] },
+  "creditos_fotos": "Fotos: Jason Zeis, Paul y Christopher Jolly en Unsplash"
+}
