@@ -1,0 +1,108 @@
+{
+ "demo": true,
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Clark Street Mercantile, Laura Peruchi y A65 Design en Unsplash",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "horario": {
+  "lunes": "10:00-14:00,17:30-20:30",
+  "martes": "10:00-14:00,17:30-20:30",
+  "miercoles": "10:00-14:00,17:30-20:30",
+  "jueves": "10:00-14:00,17:30-20:30",
+  "viernes": "10:00-14:00,17:30-20:30",
+  "sabado": "10:30-14:00",
+  "domingo": ""
+ },
+ "nombre": "Boutique Azahar",
+ "frase": "Moda de mujer y complementos en el centro de Córdoba. Nuevas colecciones cada semana.",
+ "schema_tipo": "ClothingStore",
+ "cocina": [],
+ "url": "https://boutiqueazahar.es",
+ "email": "hola@boutiqueazahar.es",
+ "direccion": {
+  "calle": "Calle de Ejemplo, 21",
+  "cp": "14002",
+  "ciudad": "Córdoba",
+  "provincia": "Córdoba"
+ },
+ "colores": {
+  "principal": "#831843",
+  "acento": "#f9a8d4"
+ },
+ "cta": {
+  "texto": "Preguntar por WhatsApp",
+  "mensaje": "Hola, quería preguntar por"
+ },
+ "cta2": "Ver novedades",
+ "meta_extra": "Novedades, horario y cómo llegar.",
+ "galeria_titulo": "Visítanos",
+ "portada_alt": "Interior de la tienda",
+ "protagonista": {
+  "estilo": "tarjeta",
+  "titulo": "Esta semana ha llegado",
+  "items": [
+   {
+    "texto": "Vestidos de punto",
+    "valor": "39,90 €"
+   },
+   {
+    "texto": "Abrigos de paño",
+    "valor": "79,00 €"
+   },
+   {
+    "texto": "Bolsos de piel",
+    "valor": "55,00 €"
+   }
+  ]
+ },
+ "lista": {
+  "id": "novedades",
+  "titulo": "Novedades",
+  "nav": "Novedades",
+  "nota": "Te lo reservamos por WhatsApp para que vengas a probártelo.",
+  "secciones": [
+   {
+    "seccion": "Ropa",
+    "items": [
+     {
+      "nombre": "Vestidos de punto",
+      "desc": "Tallas S a XL · 4 colores",
+      "precio": "39,90"
+     },
+     {
+      "nombre": "Abrigos de paño",
+      "desc": "Lana y poliéster",
+      "precio": "79,00"
+     },
+     {
+      "nombre": "Pantalón ancho",
+      "desc": "",
+      "precio": "34,90"
+     }
+    ]
+   },
+   {
+    "seccion": "Complementos",
+    "items": [
+     {
+      "nombre": "Bolsos de piel",
+      "desc": "Hechos en Ubrique",
+      "precio": "55,00"
+     },
+     {
+      "nombre": "Pañuelos",
+      "desc": "",
+      "precio": "14,90"
+     }
+    ]
+   }
+  ]
+ }
+}

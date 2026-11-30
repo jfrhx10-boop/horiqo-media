@@ -1,0 +1,128 @@
+{
+ "demo": true,
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Benyamin Bohlouli, Atikah Akhtar y Ozkan Guner en Unsplash",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "horario": {
+  "lunes": "9:00-14:00,16:00-20:00",
+  "martes": "9:00-14:00,16:00-20:00",
+  "miercoles": "9:00-14:00,16:00-20:00",
+  "jueves": "9:00-14:00,16:00-20:00",
+  "viernes": "9:00-14:00",
+  "sabado": "",
+  "domingo": ""
+ },
+ "nombre": "Clínica Dental Sonríe",
+ "frase": "Odontología familiar en Córdoba: revisiones, implantes y ortodoncia invisible con primera visita gratuita.",
+ "schema_tipo": "Dentist",
+ "cocina": [],
+ "url": "https://clinicasonrie.es",
+ "email": "citas@clinicasonrie.es",
+ "direccion": {
+  "calle": "Avenida de Ejemplo, 8",
+  "cp": "14005",
+  "ciudad": "Córdoba",
+  "provincia": "Córdoba"
+ },
+ "colores": {
+  "principal": "#0b4f8a",
+  "acento": "#38bdf8"
+ },
+ "cta": {
+  "texto": "Pedir cita por WhatsApp",
+  "mensaje": "Hola, quería pedir cita"
+ },
+ "cta2": "Ver tratamientos",
+ "meta_extra": "Tratamientos, precios y cita online.",
+ "galeria_titulo": "Nuestras instalaciones",
+ "portada_alt": "Gabinete de la clínica",
+ "protagonista": {
+  "estilo": "tarjeta",
+  "titulo": "Próximas citas libres",
+  "items": [
+   {
+    "texto": "Mañana · 10:30",
+    "valor": "Libre"
+   },
+   {
+    "texto": "Jueves · 17:00",
+    "valor": "Libre"
+   },
+   {
+    "texto": "Viernes · 9:15",
+    "valor": "Libre"
+   }
+  ]
+ },
+ "valoracion": {
+  "nota": 4.9,
+  "resenas": 184,
+  "fuente": "Google"
+ },
+ "lista": {
+  "id": "tratamientos",
+  "titulo": "Tratamientos y precios",
+  "nav": "Tratamientos",
+  "nota": "Primera visita y diagnóstico gratis. Financiación sin intereses.",
+  "secciones": [
+   {
+    "seccion": "General",
+    "items": [
+     {
+      "nombre": "Primera visita y diagnóstico",
+      "desc": "Con radiografía panorámica",
+      "precio": "Gratis"
+     },
+     {
+      "nombre": "Limpieza dental",
+      "desc": "",
+      "precio": "45"
+     },
+     {
+      "nombre": "Empaste",
+      "desc": "Composite estético",
+      "precio": "desde 50"
+     }
+    ]
+   },
+   {
+    "seccion": "Estética",
+    "items": [
+     {
+      "nombre": "Blanqueamiento",
+      "desc": "En clínica, una sesión",
+      "precio": "250"
+     },
+     {
+      "nombre": "Carillas de composite",
+      "desc": "Por pieza",
+      "precio": "desde 120"
+     }
+    ]
+   },
+   {
+    "seccion": "Ortodoncia e implantes",
+    "items": [
+     {
+      "nombre": "Ortodoncia invisible",
+      "desc": "Estudio incluido",
+      "precio": "desde 2.400"
+     },
+     {
+      "nombre": "Implante dental",
+      "desc": "Con corona",
+      "precio": "desde 990"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -57,8 +57,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--c2);outline-offset:
 .pizarra h3{font-family:Caveat,cursive;font-size:34px;margin:0 0 6px;font-weight:600;color:var(--c2)}
 .pizarra ul{list-style:none;margin:0;padding:0}
 .pizarra li b{white-space:nowrap}
+.pizarra.tarjeta li{animation-delay:calc(1.2s + var(--i)*.4s)}
 .pizarra li{display:flex;justify-content:space-between;gap:16px;font-family:Caveat,cursive;font-size:27px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.18);clip-path:inset(0 100% 0 0);animation:tiza .9s ease-out forwards;animation-delay:calc(.6s + var(--i)*.55s)}
 @keyframes tiza{to{clip-path:inset(0 0 0 0)}}
+.pizarra.tarjeta{background:#fff;color:var(--ink);border:0;border-radius:22px;transform:none;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.pizarra.tarjeta h3{font-family:Figtree,sans-serif;font-size:20px;font-weight:700;color:var(--c1)}
+.pizarra.tarjeta li{font-family:Figtree,sans-serif;font-size:18px;border-bottom:1px solid #eee;padding:12px 0}
+.pizarra.tarjeta li b{color:var(--c1)}
+.caja{display:flex;align-items:center;gap:10px;border:2px solid var(--c1);border-radius:14px;padding:12px 14px;margin:4px 0 12px;font-size:18px;min-height:52px}
+.caja svg{width:20px;height:20px;flex:none;stroke:var(--c1)}
+.caja span::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--c1);margin-left:2px;vertical-align:-3px;animation:cursor 1s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
 /* Valoración */
 .nota{background:var(--c1);color:#fff}
 .nota .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:center;padding-block:22px;font-size:18px}
@@ -129,15 +138,15 @@ footer a{color:#fff}
       <p>Tapas caseras, vino de la tierra y la barra de siempre en el centro de Córdoba.</p>
       <div class="acciones"><a class="btn" href="https://wa.me/34600123456?text=Hola,%20quería%20reservar%20mesa" target="_blank" rel="noopener">Reservar por WhatsApp</a><a class="btn alt" href="#carta">Ver la carta</a></div>
     </div>
-    <aside class="pizarra" aria-label="Recomendaciones de hoy"><h3>Hoy te recomendamos</h3><ul><li style="--i:0"><span>Salmorejo cordobés</span><b>4,50</b></li><li style="--i:1"><span>Flamenquín de la casa</span><b>9,00</b></li><li style="--i:2"><span>Berenjenas con miel de caña</span><b>7,50</b></li></ul></aside>
+    <aside class="pizarra" aria-label="Hoy te recomendamos"><h3>Hoy te recomendamos</h3><ul><li style="--i:0"><span>Salmorejo cordobés</span><b>4,50</b></li><li style="--i:1"><span>Flamenquín de la casa</span><b>9,00</b></li><li style="--i:2"><span>Berenjenas con miel de caña</span><b>7,50</b></li></ul></aside>
   </div>
 </section>
 
 <div class="nota"><div class="wrap"><span><b>4,7</b> de 5 en Google</span><span><b data-contar="312">312</b> opiniones</span></div></div>
 
 <section class="band" id="carta"><div class="wrap rev">
-  <div class="cab"><h2>Nuestra carta</h2><p>Precios con IVA incluido. Pregunta por los platos fuera de carta.</p></div>
-  <div role="tablist" aria-label="Secciones de la carta"><button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Tapas</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Raciones</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Bebidas</button></div>
+  <div class="cab"><h2>Nuestra carta</h2></div>
+  <div role="tablist" aria-label="Nuestra carta"><button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Tapas</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Raciones</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Bebidas</button></div>
   <div role="tabpanel" id="p0" aria-labelledby="t0" ><ul class="menu"><li><div class="pl"><span class="n">Salmorejo cordobés</span><span class="dots" aria-hidden="true"></span><span class="pr">4,50 €</span></div><p>Con huevo duro y jamón</p></li><li><div class="pl"><span class="n">Croquetas de puchero</span><span class="dots" aria-hidden="true"></span><span class="pr">7,00 €</span></div><p>Seis unidades</p></li><li><div class="pl"><span class="n">Montadito de pringá</span><span class="dots" aria-hidden="true"></span><span class="pr">3,00 €</span></div></li><li><div class="pl"><span class="n">Aceitunas aliñadas</span><span class="dots" aria-hidden="true"></span><span class="pr">2,50 €</span></div><p>De la casa</p></li></ul></div><div role="tabpanel" id="p1" aria-labelledby="t1" hidden><ul class="menu"><li><div class="pl"><span class="n">Flamenquín de la casa</span><span class="dots" aria-hidden="true"></span><span class="pr">9,00 €</span></div><p>Con patatas fritas</p></li><li><div class="pl"><span class="n">Berenjenas con miel de caña</span><span class="dots" aria-hidden="true"></span><span class="pr">7,50 €</span></div></li><li><div class="pl"><span class="n">Rabo de toro</span><span class="dots" aria-hidden="true"></span><span class="pr">14,00 €</span></div><p>Guisado a fuego lento</p></li><li><div class="pl"><span class="n">Tabla de ibéricos</span><span class="dots" aria-hidden="true"></span><span class="pr">16,00 €</span></div><p>Jamón, caña de lomo y queso</p></li></ul></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><ul class="menu"><li><div class="pl"><span class="n">Caña</span><span class="dots" aria-hidden="true"></span><span class="pr">1,80 €</span></div></li><li><div class="pl"><span class="n">Copa de Montilla-Moriles</span><span class="dots" aria-hidden="true"></span><span class="pr">2,50 €</span></div><p>Fino o amontillado</p></li><li><div class="pl"><span class="n">Copa de vino tinto</span><span class="dots" aria-hidden="true"></span><span class="pr">2,80 €</span></div><p>Selección de la casa</p></li><li><div class="pl"><span class="n">Refrescos</span><span class="dots" aria-hidden="true"></span><span class="pr">2,20 €</span></div></li></ul></div>
 </div></section>
 
@@ -177,6 +186,10 @@ footer a{color:#fff}
   if (abierto !== null) { est.classList.add("on"); est.lastElementChild.textContent = `Abierto ahora · cierra a las ${fmt(abierto)}`; }
   else { const sig = tramos(hoy).find(([a]) => a > m); est.lastElementChild.textContent = sig ? `Cerrado · abrimos a las ${fmt(sig[0])}` : "Cerrado ahora"; }
   const fila = document.querySelector(`tr[data-dia="${(ahora.getDay() + 6) % 7}"]`); if (fila) fila.classList.add("hoy");
+
+  // Buscador que se escribe solo (recambios)
+  const bu = document.getElementById("busca");
+  if (bu) { const t = bu.dataset.t; if (matchMedia("(prefers-reduced-motion: reduce)").matches) bu.textContent = t; else { let k = 0; const w = () => { bu.textContent = t.slice(0, ++k); if (k < t.length) setTimeout(w, 90); }; setTimeout(w, 500); } }
 
   // Carta por pestañas (con teclado)
   const tabs = [...document.querySelectorAll("[role=tab]")];

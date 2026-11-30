@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>horiqo · Plantillas por sector</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: catálogo interno de trabajo, sobrio
+   IDEA: un muestrario de cinco webs, cada una con su color de sector
+   PICTURE: las cinco portadas en tarjetas grandes
+   COLOUR and TYPE: blanco, grafito #16181d y lima #c6f432 de horiqo; Sora
+   LAYOUT: rejilla de tarjetas que pasa a una columna en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121418);--ink:light-dark(#16181d,#f3f4f6);--muted:light-dark(#5d636e,#a3a9b4);--card:light-dark(#f5f6f8,#1b1e24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 8px}
+p.lead{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:22px;overflow:hidden;transition:transform .2s}
+a.card:hover{transform:translateY(-4px)}
+a.card:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card div{padding:16px 20px 20px}
+.card b{font-size:19px;display:block}
+.card span{color:var(--muted);font-size:15px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Plantillas maestras por sector</h1>
+  <p class="lead">Base estándar de la Web Light de 249 €. Cada maqueta se genera sola con los datos del cuestionario: nombre, colores, fotos, lista principal, horario y WhatsApp. Negocios y datos de ejemplo.</p>
+  <div class="grid">
+    <a class="card" href="hosteleria/index.html"><img src="hosteleria/fotos/hero.jpg" alt=""><div><b>Hostelería</b><span><i class="sw" style="background:#7a1f1f"></i>Pizarra de recomendaciones que se escribe sola, carta por pestañas</span></div></a>
+    <a class="card" href="clinicas/index.html"><img src="clinicas/fotos/hero.jpg" alt=""><div><b>Clínicas</b><span><i class="sw" style="background:#0b4f8a"></i>Próximas citas libres, tratamientos con precios</span></div></a>
+    <a class="card" href="recambios/index.html"><img src="recambios/fotos/hero.jpg" alt=""><div><b>Recambios y distribución</b><span><i class="sw" style="background:#f5c400"></i>Buscador que escribe una referencia, catálogo por familias</span></div></a>
+    <a class="card" href="servicios/index.html"><img src="servicios/fotos/hero.jpg" alt=""><div><b>Autónomos y servicios</b><span><i class="sw" style="background:#7c2d12"></i>Presupuesto en 24 h paso a paso, servicios con precios</span></div></a>
+    <a class="card" href="comercio/index.html"><img src="comercio/fotos/hero.jpg" alt=""><div><b>Comercio</b><span><i class="sw" style="background:#831843"></i>Novedades de la semana, horario de tienda</span></div></a>
+  </div>
+</main>
+</body>
+</html>

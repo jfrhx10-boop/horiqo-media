@@ -1,0 +1,119 @@
+{
+ "demo": true,
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Lance Chang, Russ Murray, CPG.IO y Adrian Sulyok en Unsplash",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "horario": {
+  "lunes": "9:00-14:00,16:00-20:00",
+  "martes": "9:00-14:00,16:00-20:00",
+  "miercoles": "9:00-14:00,16:00-20:00",
+  "jueves": "9:00-14:00,16:00-20:00",
+  "viernes": "9:00-14:00",
+  "sabado": "",
+  "domingo": ""
+ },
+ "nombre": "Recambios Guadalquivir",
+ "frase": "Repuestos para maquinaria industrial y agrícola. Te lo buscamos por referencia y te lo enviamos en 24-48 h.",
+ "schema_tipo": "Store",
+ "cocina": [],
+ "url": "https://recambiosguadalquivir.es",
+ "email": "pedidos@recambiosguadalquivir.es",
+ "direccion": {
+  "calle": "Polígono de Ejemplo, nave 3",
+  "cp": "14014",
+  "ciudad": "Córdoba",
+  "provincia": "Córdoba"
+ },
+ "colores": {
+  "principal": "#1c1c1c",
+  "acento": "#f5c400"
+ },
+ "cta": {
+  "texto": "Pedir por WhatsApp",
+  "mensaje": "Hola, busco esta referencia:"
+ },
+ "cta2": "Ver catálogo",
+ "meta_extra": "Catálogo, marcas y pedidos por WhatsApp.",
+ "galeria_titulo": "Nuestro almacén",
+ "portada_alt": "Almacén de recambios",
+ "protagonista": {
+  "estilo": "tarjeta",
+  "titulo": "Búscalo por referencia",
+  "busqueda": "Rodamiento 6205-2RS",
+  "items": [
+   {
+    "texto": "SKF 6205-2RS1",
+    "valor": "En stock"
+   },
+   {
+    "texto": "FAG 6205-2RSR",
+    "valor": "En stock"
+   },
+   {
+    "texto": "Envío a toda España",
+    "valor": "24-48 h"
+   }
+  ]
+ },
+ "lista": {
+  "id": "catalogo",
+  "titulo": "Catálogo",
+  "nav": "Catálogo",
+  "nota": "¿No lo ves? Mándanos la referencia o una foto de la pieza y te lo buscamos.",
+  "secciones": [
+   {
+    "seccion": "Rodamientos",
+    "items": [
+     {
+      "nombre": "Rodamientos de bolas",
+      "desc": "SKF, FAG, NSK, NTN",
+      "precio": ""
+     },
+     {
+      "nombre": "Rodamientos de rodillos",
+      "desc": "Cónicos y cilíndricos",
+      "precio": ""
+     }
+    ]
+   },
+   {
+    "seccion": "Transmisión",
+    "items": [
+     {
+      "nombre": "Correas trapezoidales",
+      "desc": "Gates, Optibelt",
+      "precio": ""
+     },
+     {
+      "nombre": "Cadenas y piñones",
+      "desc": "Para maquinaria agrícola",
+      "precio": ""
+     }
+    ]
+   },
+   {
+    "seccion": "Hidráulica",
+    "items": [
+     {
+      "nombre": "Latiguillos a medida",
+      "desc": "Prensado en el momento",
+      "precio": ""
+     },
+     {
+      "nombre": "Filtros",
+      "desc": "Hidráulicos, aceite y aire",
+      "precio": ""
+     }
+    ]
+   }
+  ]
+ }
+}

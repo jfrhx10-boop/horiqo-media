@@ -1,0 +1,113 @@
+{
+ "demo": true,
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Annie Gray, H&CO, RKTW extend y Sasun Bughdaryan en Unsplash",
+ "telefono": "+34600123456",
+ "whatsapp": "34600123456",
+ "horario": {
+  "lunes": "9:00-14:00,16:00-20:00",
+  "martes": "9:00-14:00,16:00-20:00",
+  "miercoles": "9:00-14:00,16:00-20:00",
+  "jueves": "9:00-14:00,16:00-20:00",
+  "viernes": "9:00-14:00",
+  "sabado": "",
+  "domingo": ""
+ },
+ "nombre": "Reformas Medina",
+ "frase": "Reformas de cocinas, baños y pisos completos en Córdoba y provincia. Presupuesto sin compromiso en 24 horas.",
+ "schema_tipo": "HomeAndConstructionBusiness",
+ "cocina": [],
+ "url": "https://reformasmedina.es",
+ "email": "presupuestos@reformasmedina.es",
+ "direccion": {
+  "calle": "Calle de Ejemplo, 3",
+  "cp": "14010",
+  "ciudad": "Córdoba",
+  "provincia": "Córdoba"
+ },
+ "colores": {
+  "principal": "#7c2d12",
+  "acento": "#fb923c"
+ },
+ "cta": {
+  "texto": "Pedir presupuesto",
+  "mensaje": "Hola, quería un presupuesto para"
+ },
+ "cta2": "Ver servicios",
+ "meta_extra": "Servicios, trabajos realizados y presupuesto gratis.",
+ "galeria_titulo": "Trabajos realizados",
+ "portada_alt": "Profesional trabajando en una reforma",
+ "protagonista": {
+  "estilo": "tarjeta",
+  "titulo": "Tu presupuesto en 24 h",
+  "items": [
+   {
+    "texto": "Nos cuentas qué necesitas",
+    "valor": "✓"
+   },
+   {
+    "texto": "Vamos a verlo sin compromiso",
+    "valor": "✓"
+   },
+   {
+    "texto": "Precio cerrado por escrito",
+    "valor": "✓"
+   }
+  ]
+ },
+ "valoracion": {
+  "nota": 4.8,
+  "resenas": 96,
+  "fuente": "Google"
+ },
+ "lista": {
+  "id": "servicios",
+  "titulo": "Lo que hacemos",
+  "nav": "Servicios",
+  "nota": "Trabajamos en Córdoba capital y provincia.",
+  "secciones": [
+   {
+    "seccion": "Reformas",
+    "items": [
+     {
+      "nombre": "Reforma de baño",
+      "desc": "Cambio de bañera por plato de ducha incluido",
+      "precio": "desde 3.500"
+     },
+     {
+      "nombre": "Reforma de cocina",
+      "desc": "Muebles, encimera y alicatado",
+      "precio": "desde 6.000"
+     },
+     {
+      "nombre": "Reforma integral",
+      "desc": "Pisos y casas completas",
+      "precio": "a consultar"
+     }
+    ]
+   },
+   {
+    "seccion": "Pequeños trabajos",
+    "items": [
+     {
+      "nombre": "Pintura",
+      "desc": "Pisos completos o estancias",
+      "precio": "desde 8 €/m²"
+     },
+     {
+      "nombre": "Pladur y techos",
+      "desc": "",
+      "precio": "a consultar"
+     }
+    ]
+   }
+  ]
+ }
+}
