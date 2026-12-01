@@ -19,6 +19,8 @@ def tipo(b):
     return None
 
 def bajar(url, nombre):
+    # Ya subida por el Zap junto a la maqueta: se usa tal cual
+    if re.fullmatch(r"fotos/(c\d+|logo)\.(jpg|png|webp)", str(url or "")) and os.path.exists(os.path.join(OUT, url)): return url
     m = re.match(r"^https://([^/]+)/wp-content/uploads/[\w./-]+$", str(url or ""))
     if not m or m.group(1) not in HOSTS: return None
     for intento in range(4):
