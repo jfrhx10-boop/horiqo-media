@@ -2,7 +2,7 @@
 /**
  * Plugin Name: horiqo · Propuestas automáticas
  * Description: Verificación por código de email, control de duplicados y límites para el cuestionario «Tu web desde 249 €». Envía las solicitudes verificadas a Zapier.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: horiqo
  */
 
@@ -45,7 +45,7 @@ add_action('admin_menu', function () {
     add_options_page('Propuestas horiqo', 'Propuestas horiqo', 'manage_options', 'hqp', 'hqp_ajustes');
 });
 add_action('admin_init', function () {
-    foreach (['hqp_webhook', 'hqp_turnstile_secret', 'hqp_origen'] as $o) register_setting('hqp', $o, ['sanitize_callback' => 'sanitize_text_field']);
+    foreach (['hqp_webhook', 'hqp_turnstile_secret', 'hqp_origen', 'hqp_resend_key'] as $o) register_setting('hqp', $o, ['sanitize_callback' => 'sanitize_text_field']);
 });
 function hqp_ajustes() {
     global $wpdb;
@@ -56,6 +56,7 @@ function hqp_ajustes() {
       <table class="form-table">
         <tr><th>Webhook de Zapier</th><td><input class="regular-text" name="hqp_webhook" value="<?php echo esc_attr(get_option('hqp_webhook')); ?>"></td></tr>
         <tr><th>Clave secreta de Turnstile</th><td><input class="regular-text" name="hqp_turnstile_secret" value="<?php echo esc_attr(get_option('hqp_turnstile_secret')); ?>"><p class="description">Opcional. Si se rellena, se exige el «no soy un robot» invisible.</p></td></tr>
+        <tr><th>Clave de Resend</th><td><input class="regular-text" type="password" autocomplete="off" name="hqp_resend_key" value="<?php echo esc_attr(get_option('hqp_resend_key')); ?>"><p class="description">Si está puesta, los correos salen por Resend desde info@horiqo.com. Si no, por el correo de WordPress.</p></td></tr>
         <tr><th>Dominio permitido</th><td><input class="regular-text" name="hqp_origen" value="<?php echo esc_attr(get_option('hqp_origen', home_url())); ?>"></td></tr>
       </table><?php submit_button(); ?></form>
     <p>Solicitudes guardadas: <b><?php echo $n; ?></b></p>
@@ -72,6 +73,34 @@ add_action('admin_post_hqp_borrar', function () {
     $n = $email ? (int) $wpdb->delete($wpdb->prefix . HQP_TABLA, ['email' => $email]) : 0;
     wp_safe_redirect(add_query_arg('borradas', $n, admin_url('options-general.php?page=hqp'))); exit;
 });
+
+/* ── Envío de correos: Resend si hay clave, si no wp_mail ── */
+function hqp_plantilla($nombre, $vars) {
+    $dir = plugin_dir_path(__FILE__) . 'emails/';
+    $html = (string) @file_get_contents($dir . $nombre . '.html');
+    $txt = (string) @file_get_contents($dir . $nombre . '.txt');
+    foreach ($vars as $k => $v) {
+        $html = str_replace('{{{' . $k . '}}}', esc_html($v), $html);
+        $txt = str_replace('{{{' . $k . '}}}', $v, $txt);
+    }
+    return [$html, $txt];
+}
+function hqp_enviar_email($para, $asunto, $plantilla, $vars, $idem = '') {
+    [$html, $txt] = hqp_plantilla($plantilla, $vars);
+    $clave = get_option('hqp_resend_key');
+    if ($clave && $html) {
+        $cab = ['Authorization' => 'Bearer ' . $clave, 'Content-Type' => 'application/json'];
+        if ($idem) $cab['Idempotency-Key'] = substr($idem, 0, 256);
+        $r = wp_remote_post('https://api.resend.com/emails', ['timeout' => 10, 'headers' => $cab, 'body' => wp_json_encode([
+            'from' => 'horiqo <info@horiqo.com>', 'reply_to' => 'info@horiqo.com', 'to' => [$para],
+            'subject' => $asunto, 'html' => $html, 'text' => $txt, 'tags' => [['name' => 'tipo', 'value' => $plantilla]],
+        ])]);
+        $code = is_wp_error($r) ? 0 : (int) wp_remote_retrieve_response_code($r);
+        if ($code >= 200 && $code < 300) return true;
+        error_log('horiqo-propuestas: Resend respondió ' . $code . ' al enviar ' . $plantilla); // sin datos personales
+    }
+    return wp_mail($para, $asunto, $txt, ['From: horiqo <info@horiqo.com>']);
+}
 
 /* ── Utilidades ─────────────────────────────────────────── */
 // Solo REMOTE_ADDR: las cabeceras tipo CF-Connecting-IP o X-Forwarded-For las puede inventar cualquiera y saltarse los límites.
@@ -146,9 +175,7 @@ add_action('rest_api_init', function () {
         }
         $codigo = (string) random_int(100000, 999999);
         set_transient('hqp_cod_' . md5($email), ['hash' => wp_hash_password($codigo), 'fallos' => 0, 'tel' => $tel], HQP_CADUCA);
-        $enviado = wp_mail($email, "Tu código de horiqo: $codigo",
-            "Hola " . hqp_texto_email($nombre) . ",\n\nTu código para pedir tu propuesta es: $codigo\n\nCaduca en 10 minutos. Si no lo has pedido tú, ignora este email.\n\nhoriqo · info@horiqo.com",
-            ['From: horiqo <info@horiqo.com>']);
+        $enviado = hqp_enviar_email($email, "Tu código de horiqo: $codigo", 'codigo', ['NOMBRE' => hqp_texto_email($nombre), 'CODIGO' => $codigo], 'codigo/' . md5($email . $codigo));
         return hqp_res((bool) $enviado, $enviado ? [] : ['motivo' => 'email']);
     }]);
 
@@ -245,9 +272,7 @@ add_action('rest_api_init', function () {
 function hqp_aviso_duplicado($email, $nombre) {
     if (get_transient('hqp_dup_' . md5($email))) return; // como mucho un aviso al día
     set_transient('hqp_dup_' . md5($email), 1, DAY_IN_SECONDS);
-    wp_mail($email, 'Ya tienes tu propuesta de horiqo',
-        "Hola " . hqp_texto_email($nombre) . ",\n\nYa nos pediste una propuesta con estos datos. Si no la encuentras, respóndenos a este email y te la reenviamos.\n\nhoriqo · info@horiqo.com",
-        ['From: horiqo <info@horiqo.com>']);
+    hqp_enviar_email($email, 'Ya tienes tu propuesta de horiqo', 'duplicado', ['NOMBRE' => hqp_texto_email($nombre)], 'duplicado/' . md5($email) . '/' . gmdate('Ymd'));
 }
 
 /* ── Bloquear llamadas desde otros dominios ─────────────── */

@@ -1,0 +1,5 @@
+Hola {{{NOMBRE}}},
+
+Ya nos pediste una propuesta con este email o este teléfono. Si no la encuentras o quieres cambiar algo, responde a este correo y te la reenviamos.
+
+horiqo · horiqo.com
