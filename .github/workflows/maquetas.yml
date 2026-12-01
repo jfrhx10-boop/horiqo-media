@@ -24,6 +24,7 @@ jobs:
             # solo tokens con forma segura (los pone el Zap: 20 letras/números)
             if ! [[ "$token" =~ ^[a-z0-9]{16,40}$ ]]; then echo "token raro: $f"; git rm -q "$f"; continue; fi
             out="maquetas/$token"
+            mkdir -p "$out"; python3 -I plantillas/motor/descargar_fotos.py "$f" "$out" || true
             if python3 -I plantillas/motor/propuesta.py "$f" "$out"; then
               mv "$out/datos.json" "maquetas-datos/$token.json" 2>/dev/null || { mkdir -p maquetas-datos; mv "$out/datos.json" "maquetas-datos/$token.json"; }
               echo "ok $token"

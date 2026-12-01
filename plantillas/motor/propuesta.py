@@ -28,7 +28,7 @@ if tel: D["telefono"] = "+" + tel; D["whatsapp"] = tel
 D["frase"] = A.get("frase") or f'{D.get("actividad", "")}. Escríbenos por WhatsApp y te respondemos en el día.'
 if A.get("url"): D["web_actual"] = A["url"]
 if re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", str(A.get("dominioNombre", "")).lower()): D["url"] = "https://" + A["dominioNombre"].lower()
-url_ok = lambda u: isinstance(u, str) and re.match(r"^https://[\w.-]+/[\w./%-]+$", u)  # solo enlaces https normales (nada de javascript:)
+url_ok = lambda u: isinstance(u, str) and (re.match(r"^https://[\w.-]+/[\w./%-]+$", u) or re.match(r"^fotos/(c\d+|logo)\.(jpg|png|webp)$", u))  # https normales o copias locales
 if url_ok(A.get("logo_url")): D["logo"] = A["logo_url"]
 
 # Fotos: las suyas primero; si no hay, las de banco del sector
