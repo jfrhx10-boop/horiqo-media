@@ -2,7 +2,7 @@
 /**
  * Plugin Name: horiqo · Propuestas automáticas
  * Description: Verificación por código de email, control de duplicados y límites para el cuestionario «Tu web desde 249 €». Envía las solicitudes verificadas a Zapier.
- * Version: 1.3.2
+ * Version: 1.3.3
  * Author: horiqo
  */
 
@@ -10,9 +10,9 @@ if (!defined('ABSPATH')) exit;
 
 define('HQP_TABLA', 'hqp_solicitudes');
 define('HQP_CADUCA', 10 * MINUTE_IN_SECONDS);   // el código vale 10 minutos
-define('HQP_MAX_CODIGOS', 3);                    // códigos por email y hora
+define('HQP_MAX_CODIGOS_DEF', 5);                // códigos por email y hora (se puede cambiar en Ajustes)
 define('HQP_MAX_FALLOS', 5);                     // intentos fallidos por código
-define('HQP_MAX_IP_HORA', 6);                    // peticiones de código por IP y hora
+define('HQP_MAX_IP_HORA_DEF', 20);               // peticiones de código por conexión y hora (se puede cambiar en Ajustes)
 define('HQP_MAX_DIA', 20);                       // propuestas al día; el resto queda en cola
 define('HQP_TOPE_DIA', 60);                      // tope duro: a partir de aquí no se aceptan más ese día
 define('HQP_MAX_CODIGOS_HORA', 40);              // códigos enviados en total por hora (que nadie use el servidor para mandar correos)
@@ -46,6 +46,7 @@ add_action('admin_menu', function () {
 });
 add_action('admin_init', function () {
     foreach (['hqp_webhook', 'hqp_turnstile_secret', 'hqp_origen'] as $o) register_setting('hqp', $o, ['sanitize_callback' => 'sanitize_text_field']);
+    foreach (['hqp_lim_ip', 'hqp_lim_email'] as $o) register_setting('hqp', $o, ['sanitize_callback' => 'absint']);
     // La clave de Resend nunca se vuelve a mostrar: vacío = se queda la que hay. Solo se aceptan claves «re_…»
     // (así el autocompletado del navegador no puede colar la contraseña de WordPress).
     register_setting('hqp', 'hqp_resend_key', ['sanitize_callback' => function ($v) {
@@ -66,8 +67,15 @@ function hqp_ajustes() {
         <tr><th>Webhook de Zapier</th><td><input class="regular-text" name="hqp_webhook" value="<?php echo esc_attr(get_option('hqp_webhook')); ?>"></td></tr>
         <tr><th>Clave secreta de Turnstile</th><td><input class="regular-text" name="hqp_turnstile_secret" value="<?php echo esc_attr(get_option('hqp_turnstile_secret')); ?>"><p class="description">Opcional. Si se rellena, se exige el «no soy un robot» invisible.</p></td></tr>
         <tr><th>Clave de Resend</th><td><?php $rk = (string) get_option('hqp_resend_key'); ?><input class="regular-text" type="text" autocomplete="off" spellcheck="false" name="hqp_resend_key" value="" placeholder="<?php echo $rk ? esc_attr('Guardada: re_…' . substr($rk, -4) . ' (déjalo vacío para mantenerla)') : 'Pega aquí la clave re_…'; ?>"><p class="description"><?php echo $rk ? '✅ Los correos salen por Resend desde info@horiqo.com.' : '⚠️ Sin clave: los correos salen por el correo de WordPress.'; ?></p></td></tr>
+        <tr><th>Antispam</th><td>
+          <label>Códigos por email y hora <input type="number" min="1" max="1000" class="small-text" name="hqp_lim_email" value="<?php echo (int) hqp_limite('hqp_lim_email', HQP_MAX_CODIGOS_DEF); ?>"></label>&nbsp;&nbsp;
+          <label>Peticiones por conexión y hora <input type="number" min="1" max="1000" class="small-text" name="hqp_lim_ip" value="<?php echo (int) hqp_limite('hqp_lim_ip', HQP_MAX_IP_HORA_DEF); ?>"></label>
+          <p class="description">Si una oficina con muchos clientes comparte conexión, sube el segundo número.</p></td></tr>
         <tr><th>Dominio permitido</th><td><input class="regular-text" name="hqp_origen" value="<?php echo esc_attr(get_option('hqp_origen', home_url())); ?>"></td></tr>
       </table><?php submit_button(); ?></form>
+    <h2>Antispam</h2>
+    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="hqp_reiniciar"><?php wp_nonce_field('hqp_reiniciar'); ?>
+      <?php submit_button('Reiniciar contadores', 'secondary', 'submit', false); ?> <span class="description">Desbloquea al momento a quien haya llegado al límite (por ejemplo, tras hacer pruebas).</span></form>
     <h2>Probar Resend</h2>
     <?php $u = get_option('hqp_resend_ultimo'); if ($u) { ?><p>Último envío por Resend: <b><?php echo esc_html($u['fecha']); ?></b> · respuesta <b><?php echo (int) $u['codigo']; ?></b> · <?php echo esc_html($u['detalle']); ?></p><?php } ?>
     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="hqp_probar"><?php wp_nonce_field('hqp_probar'); ?>
@@ -146,10 +154,14 @@ function hqp_desechable($email) {
     return false;
 }
 function hqp_contar($clave, $ventana) {
-    $n = (int) get_transient($clave);
-    set_transient($clave, $n + 1, $ventana);
-    return $n + 1;
+    $clave .= '_' . gmdate('YmdH'); // ventana fija: la hora en curso
+    $n = (int) get_transient($clave) + 1;
+    set_transient($clave, $n, $ventana);
+    $idx = (array) get_option('hqp_contadores', []);
+    if (!in_array($clave, $idx, true)) { $idx[] = $clave; update_option('hqp_contadores', array_slice($idx, -500), false); }
+    return $n;
 }
+function hqp_limite($opcion, $def) { $v = (int) get_option($opcion, $def); return $v > 0 ? min($v, 1000) : $def; }
 function hqp_existe($email, $tel, $dom = '') {
     global $wpdb;
     $t = $wpdb->prefix . HQP_TABLA;
@@ -180,8 +192,8 @@ add_action('rest_api_init', function () {
         if (!$email || !$tel || mb_strlen($nombre) < 3 || mb_strlen($negocio) < 2) return hqp_res(false, ['motivo' => 'datos']);
         if (hqp_desechable($email)) return hqp_res(false, ['motivo' => 'datos']);
         if (!hqp_turnstile_ok($r['turnstile'])) return hqp_res(false, ['motivo' => 'robot']);
-        if (hqp_contar('hqp_ip_' . md5(hqp_ip()), HOUR_IN_SECONDS) > HQP_MAX_IP_HORA) return hqp_res(false, ['motivo' => 'limite']);
-        if (hqp_contar('hqp_em_' . md5($email), HOUR_IN_SECONDS) > HQP_MAX_CODIGOS) return hqp_res(false, ['motivo' => 'limite']);
+        if (hqp_contar('hqp_ip_' . md5(hqp_ip()), HOUR_IN_SECONDS) > hqp_limite('hqp_lim_ip', HQP_MAX_IP_HORA_DEF)) return hqp_res(false, ['motivo' => 'limite']);
+        if (hqp_contar('hqp_em_' . md5($email), HOUR_IN_SECONDS) > hqp_limite('hqp_lim_email', HQP_MAX_CODIGOS_DEF)) return hqp_res(false, ['motivo' => 'limite']);
         if (hqp_contar('hqp_global_' . gmdate('YmdH'), HOUR_IN_SECONDS) > HQP_MAX_CODIGOS_HORA) return hqp_res(false, ['motivo' => 'limite']);
         if (hqp_existe($email, $tel)) {
             // Misma respuesta que si fuera nuevo: así nadie puede averiguar quién nos ha pedido propuesta.
@@ -318,5 +330,13 @@ add_action('admin_post_hqp_probar', function () {
     if (!current_user_can('manage_options')) wp_die('No permitido');
     check_admin_referer('hqp_probar');
     hqp_enviar_email(wp_get_current_user()->user_email, 'Prueba de horiqo: 123456', 'codigo', ['NOMBRE' => 'prueba', 'CODIGO' => '123456'], 'prueba/' . time());
+    wp_safe_redirect(admin_url('options-general.php?page=hqp')); exit;
+});
+
+add_action('admin_post_hqp_reiniciar', function () {
+    if (!current_user_can('manage_options')) wp_die('No permitido');
+    check_admin_referer('hqp_reiniciar');
+    foreach ((array) get_option('hqp_contadores', []) as $k) delete_transient($k);
+    update_option('hqp_contadores', [], false);
     wp_safe_redirect(admin_url('options-general.php?page=hqp')); exit;
 });
