@@ -1,7 +1,6 @@
 import { defineDurable } from "@zapier/zapier-durable";
 import { createZapierSdk } from "@zapier/zapier-sdk";
 import { z } from "zod";
-import { REVISION, rellenar, limpio } from "./lib/correos.ts";
 
 const sdk = createZapierSdk();
 
@@ -12,7 +11,6 @@ const TABLE_ID = "tbldeqdLnYW5QppnO"; // Propuestas
 const GITHUB_APP_KEY = "GitHubCLIAPI";
 const GITHUB_CONNECTION = "github_horiqo";
 const REPO = "jfrhx10-boop/horiqo-media";
-const MAQUETAS = "https://horiqo-maquetas.vercel.app"; // proyecto Vercel con raíz en maquetas/
 const RESEND_APP_KEY = "App178572CLIAPI";
 const RESEND_CONNECTION = "resend_horiqo";
 const AVISAR_A = "jfrhx10@gmail.com"; // Juan revisa cada propuesta antes de enviarla
@@ -30,6 +28,7 @@ const InputSchema = z
   })
   .loose();
 
+const limpio = (t: string, max = 60) => t.replace(/(https?:\/\/|www\.)\S*/gi, "").replace(/[\r\n<>]/g, " ").trim().slice(0, max);
 const s = (v: unknown) => (v === null || v === undefined ? "" : String(v).trim());
 const urls = (v: unknown) => s(v).split(/[\s,]+/).filter((u) => /^https:\/\//.test(u));
 
@@ -66,8 +65,7 @@ const workflow = defineDurable({
       const bytes = crypto.getRandomValues(new Uint8Array(20));
       return Array.from(bytes, (b) => abc[b % abc.length]).join("");
     });
-    const maquetaUrl = `${MAQUETAS}/${token}/`;
-
+    
     // Fotos y logo: llegan reducidos en base64 (horiqo.com no deja bajarlos desde fuera) y se guardan junto a la maqueta
     const crudo = rawInput && typeof rawInput === "object" ? (rawInput as Record<string, unknown>) : {};
     const subir = (ruta: string, contenido: string) =>
@@ -105,8 +103,8 @@ const workflow = defineDurable({
         connection: GITHUB_CONNECTION,
         inputs: {
           repo: REPO,
-          path: `maquetas-pedidos/${token}.json`,
-          message: `Pedido de maqueta: ${(negocio || "propuesta").slice(0, 60)}`,
+          path: `propuestas-datos/${token}.json`,
+          message: `Datos de propuesta: ${(negocio || "propuesta").slice(0, 60)}`,
           content: JSON.stringify(pedido, null, 1),
         },
       }),
@@ -128,7 +126,6 @@ const workflow = defineDurable({
       fields__fldsGurWdajO5Oa7I: s(input.plazo),
       fields__fldk9nGCCrbcty0Uk: dominio,
       fields__fldnDT98ZRKz52Ju5: web,
-      fields__flde6sqTWZi65VQ5b: maquetaUrl,
       fields__fld9UQGkfpNQPR7La: portada,
       fields__flddbR8MVeCllsfva: fotos.join(","),
       fields__fldFGuY39AQj9DnCB: urls(input.logo_url)[0] ?? "",
@@ -149,7 +146,7 @@ const workflow = defineDurable({
 
     const recordId = s((fila.data[0] as Record<string, unknown> | undefined)?.id);
     const vars = {
-      NEGOCIO: limpio(negocio) || "(sin nombre)", SECTOR: sector, MAQUETA_URL: maquetaUrl,
+      NEGOCIO: limpio(negocio) || "(sin nombre)", SECTOR: sector, 
       NOMBRE: limpio(s(input.nombre)), TELEFONO: limpio(s(input.telefono), 20), EMAIL: limpio(email, 80),
       DETALLE: limpio(s(input.detalle)) || "—", TIPO_WEB: limpio(s(input.tipoWeb)) || "—",
       EXTRAS: limpio(s(input.extras), 300) || "Ninguno", PLAZO: limpio(s(input.plazo)) || "—",
@@ -157,6 +154,10 @@ const workflow = defineDurable({
       AIRTABLE_URL: recordId ? `https://airtable.com/${BASE_ID}/${TABLE_ID}/${recordId}` : `https://airtable.com/${BASE_ID}/${TABLE_ID}`,
     };
 
+    // Aviso a Juan: la web se hace a medida (no hay maqueta automática); Maqueta se rellena cuando esté lista
+    const filas = [["Negocio", vars.NEGOCIO], ["Sector", `${vars.SECTOR} · ${vars.DETALLE}`], ["Contacto", `${vars.NOMBRE} · ${vars.TELEFONO} · ${vars.EMAIL}`],
+      ["Tipo de web", vars.TIPO_WEB], ["Extras", vars.EXTRAS], ["Plazo", vars.PLAZO], ["Fotos", fotosLocales.length ? `${fotosLocales.length} guardadas` : vars.FOTOS], ["Web actual", web.replace(/^https?:\/\//, "").slice(0, 80) || "—"], ["Precio", `${vars.PRECIO} € + IVA`]];
+    const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
     await ctx.step("send-review-email", async () =>
       sdk.runAction({
         appKey: RESEND_APP_KEY,
@@ -165,15 +166,15 @@ const workflow = defineDurable({
         connection: RESEND_CONNECTION,
         inputs: {
           from: "horiqo <info@horiqo.com>", to: [AVISAR_A],
-          subject: rellenar(REVISION.asunto, vars, false),
-          html: rellenar(REVISION.html, vars, true),
-          text: rellenar(REVISION.texto, vars, false),
+          subject: `Nueva propuesta: ${vars.NEGOCIO} · ${vars.PRECIO} €`,
+          html: `<div style="font-family:Arial,sans-serif;max-width:560px;color:#16181d"><p style="font-size:20px;font-weight:bold">Nueva propuesta: ${esc(vars.NEGOCIO)}</p><p>La web se hace a medida. Pídele a Claude «haz la web de ${esc(vars.NEGOCIO)}» y te mandará la maqueta y la ficha (WordPress o HTML, qué hace falta) para revisar.</p><table style="border-collapse:collapse;width:100%">${filas.map(([a, b]) => `<tr><td style="padding:6px 0;color:#5d636e;border-bottom:1px solid #e5e7eb">${esc(a)}</td><td style="padding:6px 0;text-align:right;font-weight:bold;border-bottom:1px solid #e5e7eb">${esc(b)}</td></tr>`).join("")}</table><p><a href="${vars.AIRTABLE_URL}">Ver la fila en Airtable</a> · código ${token}</p></div>`,
+          text: filas.map(([a, b]) => `${a}: ${b}`).join("\n") + `\n\nAirtable: ${vars.AIRTABLE_URL}\nCódigo: ${token}`,
           tags: { tipo: "revision" },
         },
       }),
     );
 
-    return { airtable: recordId || null, negocio, sector, precio, maqueta: maquetaUrl };
+    return { airtable: recordId || null, negocio, sector, precio, codigo: token };
   },
 });
 
