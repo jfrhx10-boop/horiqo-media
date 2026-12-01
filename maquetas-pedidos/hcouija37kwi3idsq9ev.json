@@ -1,0 +1,22 @@
+{
+ "id": 4,
+ "fecha": "2026-12-01T10:38:00.000Z",
+ "plazo": "Este mes",
+ "estado": "verificado",
+ "extras": "Carta digital + QR de mesa",
+ "nombre": "Juan Fernando",
+ "precio": 349,
+ "sector": "Restaurante o bar",
+ "detalle": "Bar o taberna",
+ "dominio": "No, gestionadlo vosotros",
+ "negocio": "PRUEBA · Bar El Patio",
+ "tipoWeb": "light",
+ "logo_url": "",
+ "objetivo": "Que me encuentren, vean mi carta, horario y cómo llegar",
+ "telefono": "+34696396960",
+ "fotos_urls": "",
+ "colorAcento": "#e9b44c",
+ "portada_url": "",
+ "archivos_urls": "",
+ "colorPrincipal": "#1f3a2e"
+}
