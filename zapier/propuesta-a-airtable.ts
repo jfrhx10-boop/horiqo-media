@@ -1,6 +1,7 @@
 import { defineDurable } from "@zapier/zapier-durable";
 import { createZapierSdk } from "@zapier/zapier-sdk";
 import { z } from "zod";
+import { REVISION, rellenar, limpio } from "./lib/correos.ts";
 
 const sdk = createZapierSdk();
 
@@ -12,6 +13,9 @@ const GITHUB_APP_KEY = "GitHubCLIAPI";
 const GITHUB_CONNECTION = "github_horiqo";
 const REPO = "jfrhx10-boop/horiqo-media";
 const MAQUETAS = "https://horiqo-maquetas.vercel.app"; // proyecto Vercel con raíz en maquetas/
+const RESEND_APP_KEY = "App178572CLIAPI";
+const RESEND_CONNECTION = "resend_horiqo";
+const AVISAR_A = "jfrhx10@gmail.com"; // Juan revisa cada propuesta antes de enviarla
 
 const SECTORES = ["Restaurante o bar", "Clínica o salud", "Distribución o recambios", "Autónomo o servicios", "Comercio o tienda", "Otro"];
 
@@ -118,7 +122,33 @@ const workflow = defineDurable({
       }),
     );
 
-    return { airtable: fila.data[0]?.id ?? null, negocio, sector, precio, maqueta: maquetaUrl };
+    const recordId = s((fila.data[0] as Record<string, unknown> | undefined)?.id);
+    const vars = {
+      NEGOCIO: limpio(negocio) || "(sin nombre)", SECTOR: sector, MAQUETA_URL: maquetaUrl,
+      NOMBRE: limpio(s(input.nombre)), TELEFONO: limpio(s(input.telefono), 20), EMAIL: limpio(email, 80),
+      DETALLE: limpio(s(input.detalle)) || "—", TIPO_WEB: limpio(s(input.tipoWeb)) || "—",
+      EXTRAS: limpio(s(input.extras), 300) || "Ninguno", PLAZO: limpio(s(input.plazo)) || "—",
+      FOTOS: fotos.length ? `${fotos.length}` : "No (usa fotos de banco)", PRECIO: String(precio),
+      AIRTABLE_URL: recordId ? `https://airtable.com/${BASE_ID}/${TABLE_ID}/${recordId}` : `https://airtable.com/${BASE_ID}/${TABLE_ID}`,
+    };
+
+    await ctx.step("send-review-email", async () =>
+      sdk.runAction({
+        appKey: RESEND_APP_KEY,
+        actionType: "write",
+        actionKey: "send_email",
+        connection: RESEND_CONNECTION,
+        inputs: {
+          from: "horiqo <info@horiqo.com>", to: [AVISAR_A],
+          subject: rellenar(REVISION.asunto, vars, false),
+          html: rellenar(REVISION.html, vars, true),
+          text: rellenar(REVISION.texto, vars, false),
+          tags: { tipo: "revision" },
+        },
+      }),
+    );
+
+    return { airtable: recordId || null, negocio, sector, precio, maqueta: maquetaUrl };
   },
 });
 
