@@ -1,0 +1,11 @@
+{
+ "nombre": "Prueba",
+ "precio": "249",
+ "sector": "Restaurante o bar",
+ "detalle": "Bar",
+ "negocio": "PRUEBA · Fotos Zap",
+ "telefono": "600000000",
+ "fotos_urls": [
+  "fotos/c0.jpg"
+ ]
+}
