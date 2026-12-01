@@ -1,0 +1,107 @@
+{
+ "tema": "hosteleria",
+ "fotos_carpeta": "hosteleria",
+ "cta": {
+  "texto": "Reservar por WhatsApp",
+  "mensaje": "Hola, quería reservar mesa"
+ },
+ "cta2": "Ver la carta",
+ "meta_extra": "Carta, horario y reservas.",
+ "schema_tipo": "BarOrPub",
+ "actividad": "Bar de tapas",
+ "protagonista": {
+  "modo": "pizarra",
+  "titulo": "Tapas de hoy",
+  "items": [
+   {
+    "texto": "Tapa del día",
+    "valor": ""
+   },
+   {
+    "texto": "Montadito de la casa",
+    "valor": ""
+   },
+   {
+    "texto": "Vino de la tierra",
+    "valor": ""
+   }
+  ]
+ },
+ "lista": {
+  "id": "carta",
+  "titulo": "Tapas y raciones",
+  "nav": "Carta",
+  "nota": "Todas nuestras tapas también en ración.",
+  "secciones": [
+   {
+    "seccion": "Tapas",
+    "items": [
+     {
+      "nombre": "Tapa 1"
+     },
+     {
+      "nombre": "Tapa 2"
+     },
+     {
+      "nombre": "Tapa 3"
+     }
+    ]
+   },
+   {
+    "seccion": "Raciones",
+    "items": [
+     {
+      "nombre": "Ración 1"
+     },
+     {
+      "nombre": "Ración 2"
+     }
+    ]
+   },
+   {
+    "seccion": "Bebidas",
+    "items": [
+     {
+      "nombre": "Vinos de la tierra"
+     },
+     {
+      "nombre": "Cervezas"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "En la barra",
+   "nota": "",
+   "items": [
+    "Fútbol en directo",
+    "Terraza",
+    "Reservas para grupos",
+    "Tapa con cada consumición"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#1f3a2e",
+  "acento": "#e9b44c"
+ },
+ "nombre": "PRUEBA · Bar El Patio",
+ "telefono": "+34696396960",
+ "whatsapp": "34696396960",
+ "frase": "Bar de tapas. Escríbenos por WhatsApp y te respondemos en el día.",
+ "fotos": {
+  "portada": "fotos/hero.jpg",
+  "galeria": [
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
+  ]
+ },
+ "creditos_fotos": "Fotos: Jason Zeis, Paul y Christopher Jolly en Unsplash",
+ "aviso": "Propuesta para PRUEBA · Bar El Patio · borrador de horiqo pendiente de revisar",
+ "horario": {},
+ "direccion": {}
+}
