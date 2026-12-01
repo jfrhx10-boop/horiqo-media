@@ -1,0 +1,7 @@
+Hola {{{NOMBRE}}},
+
+Tu código para pedir tu propuesta es: {{{CODIGO}}}
+
+Caduca en 10 minutos. Si no lo has pedido tú, ignora este correo.
+
+horiqo · horiqo.com
