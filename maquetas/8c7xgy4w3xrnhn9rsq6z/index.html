@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRUEBA · Fotos Zap · Restaurante</title>
+<meta name="description" content="Restaurante. Escríbenos por WhatsApp y te respondemos en el día. Carta, horario y reservas.">
+
+<meta property="og:title" content="PRUEBA · Fotos Zap">
+<meta property="og:description" content="Restaurante. Escríbenos por WhatsApp y te respondemos en el día.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="fotos/c0.jpg">
+<meta name="theme-color" content="#16181d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fotos/c0.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "PRUEBA · Fotos Zap", "telephone": "+34600000000", "description": "Restaurante. Escríbenos por WhatsApp y te respondemos en el día.", "hasMenu": "#carta", "acceptsReservations": false}</script>
+<style>:root{--c1:#16181d;--c2:#c6f432;--ink:#1f1b18;--paper:#ffffff;--fd:Gloock,Georgia,serif;--fb:Figtree,system-ui,sans-serif;--pd:400;--r:14px}
+/* Base común de las plantillas horiqo. Variables por sector en :root (construir.py). */
+:root{--muted:color-mix(in srgb,var(--ink) 62%,#fff);--tint:color-mix(in srgb,var(--c2) 13%,#fff);--line:color-mix(in srgb,var(--ink) 12%,#fff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--fb)}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2{hyphens:auto;font-family:var(--fd);font-weight:var(--pd);line-height:1.04;margin:0}
+h2{font-size:clamp(32px,4.6vw,50px);color:var(--c1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.demo{background:#111;color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:68px}
+.logo-txt{font-family:var(--fd);font-weight:var(--pd);font-size:26px;color:var(--c1);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-img{height:46px;width:auto}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--c1)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:max(var(--r),999px);background:var(--c1);color:#fff;text-decoration:none;font-weight:700;transition:transform .15s,box-shadow .15s,background .2s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--c1) 35%,transparent)}
+.btn.alt{background:transparent;color:var(--c1);box-shadow:inset 0 0 0 2px var(--c1)}
+.btn.peq{min-height:42px;padding:8px 18px;font-size:15px;white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+
+/* Portada: piezas comunes */
+.hero{position:relative;overflow:hidden}
+.hfoto{object-fit:cover;width:100%;height:100%}
+.hero h1{font-size:clamp(46px,7.6vw,96px)}
+.lema{font-size:clamp(18px,2vw,21px);max-width:36ch;margin:16px 0 26px}
+.estado{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 14px 6px 10px;font-size:15px;margin-bottom:18px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.estado i{width:10px;height:10px;border-radius:50%;background:#9ca3af}
+.estado.on i{background:#22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* Portada completa (hostelería) */
+.h-completa{min-height:min(88vh,760px);display:grid;align-items:end;color:#fff}
+.h-completa .hfoto{position:absolute;inset:0;animation:kb 18s ease-out both}
+.h-completa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 30%,rgba(0,0,0,.74))}
+.h-completa .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:56px;width:100%}
+.h-completa .estado,.h-oscura .estado{background:rgba(0,0,0,.45)}
+.h-completa .btn.alt,.h-oscura .btn.alt,.h-panel .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+/* Portada dividida (clínicas): texto sobre blanco, foto redondeada con la tarjeta encima */
+.h-dividida{background:linear-gradient(180deg,var(--tint),var(--paper))}
+.h-dividida .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-block:clamp(40px,6vw,80px)}
+.h-dividida h1{color:var(--c1);letter-spacing:-.025em}
+.h-dividida .hmedia{position:relative;padding:0 0 70px 0}
+.h-dividida .hfoto{border-radius:var(--r);aspect-ratio:5/4;height:auto}
+.h-dividida .prota{position:absolute;left:-40px;bottom:0;width:min(360px,80%)}
+
+/* Portada oscura (recambios): almacén en blanco y negro, cinta de obra debajo */
+.h-oscura{background:#121212;color:#fff;min-height:min(80vh,680px);display:grid;align-items:center}
+.h-oscura .hfoto{position:absolute;inset:0;filter:grayscale(1) contrast(1.1);opacity:.42}
+.h-oscura .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px;width:100%}
+.h-oscura h1{font-size:clamp(50px,7vw,104px);line-height:.92;color:var(--c2);overflow-wrap:anywhere;text-wrap:balance}
+.cinta-obra{height:16px;background:repeating-linear-gradient(-45deg,var(--c2) 0 22px,#141414 22px 44px)}
+
+/* Portada en panel (servicios): bloque de color a la izquierda, foto a la derecha */
+.h-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(84vh,720px)}
+.h-panel .panel{background:var(--c1);color:#fff;display:flex;align-items:center;padding:56px max(5vw,18px) 56px max(5vw,calc((100vw - 1180px)/2 + 5vw))}
+.h-panel .hmedia{position:relative;display:grid;align-items:end;justify-items:start;padding:40px}
+.h-panel .hfoto{position:absolute;inset:0;animation:kb 18s ease-out both}
+.h-panel .btn{background:var(--c2);color:var(--ink)}
+.h-panel .btn.alt{background:transparent}
+.h-panel .estado{background:rgba(0,0,0,.22)}
+.h-panel .prota{position:relative;width:min(380px,100%)}
+.h-panel h1{font-size:clamp(44px,5.6vw,80px);overflow-wrap:anywhere}
+.prota.pasos li{justify-content:flex-start;border:0}
+
+/* Portada editorial (comercio): nombre grande en cursiva, foto vertical sin bordes */
+.h-editorial .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center;padding-block:clamp(32px,5vw,64px)}
+.h-editorial .novedades{justify-self:end;width:min(360px,100%)}
+.sl img{max-height:56vh}
+.h-editorial h1{font-style:italic;font-size:clamp(58px,9.5vw,132px);line-height:.9;color:var(--c1)}
+.h-editorial .lema{border-top:1px solid var(--ink);padding-top:16px}
+.h-editorial .hmedia{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.h-editorial .hmedia>.hfoto{display:none}
+
+/* ── Bloque protagonista ── */
+.prota{position:relative;z-index:2}
+.ph{font-size:20px;color:var(--c1);margin:0 0 6px;font-family:var(--fb);font-weight:700;line-height:1.3}
+.prota ul,.prota ol{list-style:none;margin:0;padding:0}
+.tarjeta{background:#fff;color:var(--ink);border-radius:max(var(--r),14px);padding:22px 24px;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.tarjeta li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tarjeta li:last-child{border-bottom:0}
+.tarjeta b{color:var(--c1);white-space:nowrap}
+.tarjeta li[style]{opacity:0;animation:entra .5s ease-out forwards;animation-delay:calc(.8s + var(--i)*.25s)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pnota{margin:4px 0 8px;font-size:15px;color:var(--muted)}
+
+/* Pizarra (hostelería) */
+.pizarra{background:#2d2f2c;color:#f4f1ea;border:12px solid #6b4a2f;border-radius:10px;padding:22px 26px 26px;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.pizarra .ph{font-family:Caveat,cursive;font-size:34px;font-weight:600;color:var(--c2)}
+.pizarra li{display:flex;justify-content:space-between;gap:16px;font-family:Caveat,cursive;font-size:27px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.18);clip-path:inset(0 100% 0 0);animation:tiza .9s ease-out forwards;animation-delay:calc(.6s + var(--i)*.55s)}
+.pizarra li b{white-space:nowrap}
+@keyframes tiza{to{clip-path:inset(0 0 0 0)}}
+
+/* Citas (clínicas): huecos que se pueden elegir */
+.citas li{padding:0;border:0;display:block}
+.slot{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;margin:6px 0;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.slot:hover{border-color:var(--c2);transform:translateX(3px)}
+.slot b{transition:color .2s}
+.slot[aria-pressed=true]{border-color:var(--c1);background:var(--c1);color:#fff}
+.slot[aria-pressed=true] b{color:#fff}
+.slot[aria-pressed=true] b::before{content:"✓ ";display:inline-block;animation:check .35s ease-out}
+@keyframes check{from{transform:scale(0)}to{transform:scale(1)}}
+.btn.listo{animation:latido .5s ease-out}
+@keyframes latido{50%{transform:scale(1.06)}}
+
+/* Buscador (recambios): filtra de verdad */
+.caja{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:var(--r);padding:0 12px;margin:6px 0 10px;background:#fff}
+.caja svg{width:20px;height:20px;flex:none;stroke:var(--ink)}
+.caja input{border:0;outline:0;font:inherit;font-size:18px;padding:12px 0;width:100%;background:transparent;color:inherit}
+.buscador li{animation:entra .3s ease-out}
+.buscador b{background:color-mix(in srgb,#16a34a 14%,#fff);color:#166534;border-radius:4px;padding:0 8px;font-size:15px;align-self:center}
+.buscador .nada a{font-weight:700;color:var(--ink)}
+.buscador .pnota{margin:10px 0 0}
+
+/* Pasos (servicios): se van completando */
+.pasos ol{counter-reset:p;position:relative}
+.pasos ol::before{content:"";position:absolute;left:17px;top:22px;bottom:22px;width:3px;background:var(--line)}
+.pasos ol::after{content:"";position:absolute;left:17px;top:22px;width:3px;height:0;background:var(--c1);animation:llena 2.4s ease-in-out .8s forwards}
+@keyframes llena{to{height:calc(100% - 44px)}}
+.pasos li{display:flex;align-items:center;gap:14px;padding:9px 0;position:relative;z-index:1}
+.pasos li i{width:37px;height:37px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#fff;border:3px solid var(--line);color:var(--muted);animation:hecho .4s ease-out forwards;animation-delay:calc(1s + var(--i)*.9s)}
+@keyframes hecho{to{background:var(--c1);border-color:var(--c1);color:#fff}}
+.pq{margin:16px 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--c1);color:var(--c1);text-decoration:none;font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.chip:hover{background:var(--c1);color:#fff}
+
+/* Novedades (comercio): carrusel que avanza solo */
+.novedades .ph{font-family:var(--fd);font-style:italic;font-weight:500;font-size:30px;color:var(--ink)}
+.novedades ul{display:grid;grid-template-areas:"s"}
+.sl{grid-area:s;opacity:0;transform:translateX(30px);transition:opacity .6s ease,transform .6s ease;visibility:hidden}
+.sl.on{opacity:1;transform:none;visibility:visible}
+.sl img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.sl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ink);font-size:19px}
+.sl b{font-weight:600;color:var(--c1)}
+.sl:not(:has(img)) div{font-family:var(--fd);font-style:italic;font-size:clamp(28px,3vw,40px);padding:28px 0 18px}
+.pdots{display:flex;gap:8px;margin-top:12px}
+.pdots button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
+.pdots button::after{content:"";position:absolute;left:8px;right:8px;top:21px;height:2px;background:var(--line)}
+.pdots button[aria-current=true]::after{background:var(--ink);height:3px}
+.barra{height:2px;background:var(--line);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--c1)}
+.barra.va i{animation:barra var(--dur,3.5s) linear forwards}
+@keyframes barra{to{width:100%}}
+
+/* Valoración */
+.nota{background:var(--c1);color:#fff}
+.nota .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:center;padding-block:22px;font-size:18px}
+.nota b{font-family:var(--fd);font-weight:var(--pd);font-size:34px}
+
+/* Secciones */
+section.band{padding:clamp(56px,8vw,96px) 0}
+.tint{background:var(--tint)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.cab p{margin:0;color:var(--muted);max-width:44ch}
+
+/* Lista principal */
+[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+[role=tab]{min-height:44px;padding:8px 20px;border-radius:max(var(--r),999px);border:2px solid var(--c1);background:transparent;color:var(--c1);font:inherit;font-weight:700;cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--c1);color:#fff}
+.t-comercio [role=tab],.t-comercio .btn,.t-comercio .chip{border-radius:0}
+.menu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 48px}
+.menu li{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--c2) 40%,transparent)}
+.pl{display:flex;align-items:baseline;gap:10px}
+.n{font-weight:700;font-size:18px}
+.dots{flex:1;border-bottom:2px dotted color-mix(in srgb,var(--ink) 30%,transparent);transform:translateY(-4px)}
+.pr{font-family:var(--fd);font-weight:var(--pd);font-size:21px;color:var(--c1);white-space:nowrap}
+.menu p{margin:2px 0 0;color:var(--muted);font-size:15px}
+[role=tabpanel]{animation:entra .35s ease-out}
+
+/* Bloques de sector */
+.equipo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.equipo li{background:#fff;border-radius:var(--r);padding:24px;display:grid;gap:4px;box-shadow:0 1px 0 var(--line)}
+.equipo .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--c1);color:#fff;font-weight:700;font-size:22px;margin-bottom:10px}
+.equipo b{font-size:19px}
+.equipo span:not(.av){color:var(--muted)}
+.equipo small{color:var(--muted)}
+.chips.grande li{padding:10px 18px;border-radius:max(var(--r),999px);background:#fff;border:1px solid var(--line);font-weight:500}
+.marcas .cab{margin-bottom:10px}
+.cinta{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cinta ul{display:flex;flex:none;gap:56px;padding:20px 28px;margin:0;list-style:none;animation:cinta 28s linear infinite}
+.cinta:hover ul{animation-play-state:paused}
+.cinta li{font-family:var(--fd);font-weight:var(--pd);font-size:clamp(30px,4vw,46px);color:color-mix(in srgb,var(--ink) 75%,#fff);white-space:nowrap}
+@keyframes cinta{to{transform:translateX(-100%)}}
+.ad{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;max-width:980px;user-select:none}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .antes{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ad .tirador{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.4);pointer-events:none}
+.ad .tirador::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:700;letter-spacing:2px}
+.ad input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ad input:focus-visible+*{outline:none}
+.ad:has(input:focus-visible){outline:3px solid var(--c2);outline-offset:3px}
+.et{position:absolute;top:14px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;pointer-events:none}
+.et.a{left:14px}.et.d{right:14px}
+
+/* Galería */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,38%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{margin:0;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.05)}
+.galnav{display:flex;gap:10px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--c1);background:transparent;color:var(--c1);font-size:22px;cursor:pointer}
+
+/* Horario */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line)}
+th{font-weight:500}
+tr.hoy th,tr.hoy td{color:var(--c1);font-weight:700}
+.donde address{font-style:normal;font-size:19px;margin:10px 0 20px}
+
+/* Pie */
+footer{background:var(--ink);color:#d9d2ca;padding:44px 0 96px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between}
+footer a,footer strong{color:#fff}
+.creditos{color:#9a928a;font-size:13px}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:late 6s ease-in-out 3s infinite}
+.wa svg{width:32px;height:32px;fill:#fff}
+@keyframes late{0%,90%,100%{transform:scale(1)}93%{transform:scale(1.14)}96%{transform:scale(.96)}}
+
+/* Aparición al hacer scroll */
+.rev{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rev.vis{opacity:1;transform:none}
+
+/* Móvil */
+@media (max-width:900px){
+  nav{display:none}
+  .bar{gap:12px;height:60px}
+  .logo-txt{font-size:20px}
+  html{scroll-padding-top:68px}
+  .h-completa{min-height:auto;padding-top:110px}
+  .h-completa .wrap,.h-oscura .wrap,.h-dividida .wrap,.h-editorial .wrap,.dos{grid-template-columns:minmax(0,1fr)}
+  .h-completa .wrap{gap:28px;padding-bottom:32px}
+  .h-oscura .wrap{padding-block:40px 32px;gap:28px}
+  .h-dividida .wrap{gap:24px;padding-block:28px 40px}
+  .h-dividida .hmedia{padding:0}
+  .h-dividida .hfoto{aspect-ratio:16/10}
+  .h-dividida .prota{position:relative;left:auto;width:auto;margin:-48px 12px 0}
+  .h-panel{grid-template-columns:minmax(0,1fr)}
+  .h-panel .panel{padding:36px max(5vw,18px)}
+  .h-panel .hmedia{padding:180px max(5vw,18px) 24px;justify-items:stretch}
+  .h-panel .prota{width:auto}
+  .h-editorial .wrap{gap:24px}
+  .h-editorial .novedades{justify-self:stretch;width:auto}
+  .sl img{max-height:none;aspect-ratio:1}
+  .pizarra{transform:none;border-width:8px;padding:16px 18px}
+  .pizarra .ph{font-size:28px}.pizarra li{font-size:22px}
+  .tarjeta{padding:18px}
+  .gal{grid-auto-columns:82%}
+  .demo{font-size:12px}
+  .acciones .btn{flex:1 1 auto}
+  .btn.peq{padding:8px 14px;font-size:14px;min-height:40px}
+  .cinta ul{gap:36px}
+  .ad{aspect-ratio:4/3}
+}
+@media (max-width:420px){.btn.peq{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pizarra li{clip-path:none}.tarjeta li[style]{opacity:1}
+  .pasos li i{background:var(--c1);border-color:var(--c1);color:#fff}
+  .pasos ol::after{height:calc(100% - 44px)}
+  .rev{opacity:1;transform:none}
+  .cinta{flex-wrap:wrap}.cinta ul[aria-hidden]{display:none}.cinta ul{flex-wrap:wrap}
+}
+</style>
+</head>
+<body class="t-hosteleria">
+<div class="demo">Propuesta de horiqo para PRUEBA · Fotos Zap · los textos y fotos son de ejemplo</div>
+<header><div class="wrap bar">
+  <a href="#" class="logo-txt" aria-label="PRUEBA · Fotos Zap, inicio">PRUEBA · Fotos Zap</a>
+  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#galeria">Galería</a><a href="#horario">Contacto</a></nav>
+  <a class="btn peq" href="https://wa.me/34600000000?text=Hola,%20quería%20reservar%20mesa" target="_blank" rel="noopener" data-base="Reservar por WhatsApp">Reservar por WhatsApp</a>
+</div></header>
+<main>
+<section class="hero h-completa" aria-label="Portada"><img class="hfoto" src="fotos/c0.jpg" alt="Interior de PRUEBA · Fotos Zap" fetchpriority="high" width="1600" height="1067"><div class="wrap"><div class="txt"><h1>PRUEBA · Fotos Zap</h1><p class="lema">Restaurante. Escríbenos por WhatsApp y te respondemos en el día.</p><div class="acciones"><a class="btn grande" id="ctaHero" href="https://wa.me/34600000000?text=Hola,%20quería%20reservar%20mesa" target="_blank" rel="noopener" data-base="Reservar por WhatsApp">Reservar por WhatsApp</a><a class="btn alt" href="#carta">Ver la carta</a></div></div><aside class="prota pizarra" aria-label="Hoy te recomendamos"><h2 class="ph">Hoy te recomendamos</h2><ul><li style="--i:0"><span>Plato del día</span><b></b></li><li style="--i:1"><span>Pescado de lonja</span><b></b></li><li style="--i:2"><span>Postre casero</span><b></b></li></ul></aside></div></section>
+
+<section class="band" id="carta"><div class="wrap rev">
+  <div class="cab"><h2>Nuestra carta</h2><p>Pregunta por los platos fuera de carta.</p></div>
+  <div role="tablist" aria-label="Nuestra carta"><button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Entrantes</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Principales</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Postres</button></div>
+  <div role="tabpanel" id="p0" aria-labelledby="t0" ><ul class="menu"><li><div class="pl"><span class="n">Entrante 1</span></div></li><li><div class="pl"><span class="n">Entrante 2</span></div></li></ul></div><div role="tabpanel" id="p1" aria-labelledby="t1" hidden><ul class="menu"><li><div class="pl"><span class="n">Principal 1</span></div></li><li><div class="pl"><span class="n">Principal 2</span></div></li></ul></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><ul class="menu"><li><div class="pl"><span class="n">Postre 1</span></div></li></ul></div>
+</div></section>
+<section class="band tint"><div class="wrap rev"><div class="cab"><h2>Antes de venir</h2></div><ul class="chips grande"><li>Reservas para grupos</li><li>Menú del día</li><li>Opciones sin gluten</li><li>Terraza</li><li>Accesible</li></ul></div></section>
+<section class="band tint" id="galeria"><div class="wrap rev"><div class="cab"><h2>Así se está en PRUEBA · Fotos Zap</h2><div class="galnav"><button type="button" id="gPrev" aria-label="Foto anterior">‹</button><button type="button" id="gNext" aria-label="Foto siguiente">›</button></div></div><div class="gal" id="gal"><figure><img src="fotos/c0.jpg" alt="PRUEBA · Fotos Zap: foto 1" loading="lazy" width="900" height="600"></figure></div></div></section>
+<section class="band" id="horario"><div class="wrap dos rev">
+  
+  <div class="donde"><h2>Contacto</h2>
+    <div class="acciones"><a class="btn" href="https://wa.me/34600000000?text=Hola,%20quería%20reservar%20mesa" target="_blank" rel="noopener" data-base="Reservar por WhatsApp">Reservar por WhatsApp</a><a class="btn alt" href="tel:+34600000000">Llamar</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>PRUEBA · Fotos Zap</strong><br><br><a href="tel:+34600000000">+34600000000</a></div>
+  <div></div>
+  <div>Web hecha por <a href="https://horiqo.com" target="_blank" rel="noopener">horiqo</a><br><span class="creditos"></span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/34600000000?text=Hola,%20quería%20reservar%20mesa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<script>const CFG = {"horario": {}, "wa": "34600000000"};
+{
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const waUrl = (msg) => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
+
+  // Abierto ahora / cerrado, con el horario del JSON en hora de España
+  const H = CFG.horario, DIAS = ["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
+  const ahora = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
+  const min = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const tramos = (d) => (H[d] || "").split(",").filter(Boolean).map((t) => t.split("-").map(min));
+  const m = ahora.getHours() * 60 + ahora.getMinutes();
+  const hoy = DIAS[ahora.getDay()], ayer = DIAS[(ahora.getDay() + 6) % 7];
+  let abierto = null;
+  for (const [a, b] of tramos(hoy)) { const fin = b <= a ? b + 1440 : b; if (m >= a && m < fin) abierto = fin; }
+  for (const [a, b] of tramos(ayer)) { if (b <= a && m < b) abierto = b; }
+  const fmt = (x) => `${String(Math.floor(x / 60) % 24).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
+  const est = $("#estado");
+  if (est) {
+    if (abierto !== null) { est.classList.add("on"); est.lastElementChild.textContent = `Abierto ahora · cierra a las ${fmt(abierto)}`; }
+    else { const sig = tramos(hoy).find(([a]) => a > m); est.lastElementChild.textContent = sig ? `Cerrado · abrimos a las ${fmt(sig[0])}` : "Cerrado ahora"; }
+  }
+  const fila = $(`tr[data-dia="${(ahora.getDay() + 6) % 7}"]`); if (fila) fila.classList.add("hoy");
+
+  // Citas: elegir un hueco cambia el botón principal y el mensaje de WhatsApp
+  const cta = $("#ctaHero"), href0 = cta && cta.href;
+  $$(".slot").forEach((s) => s.addEventListener("click", () => {
+    const ya = s.getAttribute("aria-pressed") === "true";
+    $$(".slot").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    if (!cta) return;
+    if (ya) { cta.textContent = cta.dataset.base; cta.href = href0; return; }
+    s.setAttribute("aria-pressed", "true");
+    cta.href = waUrl(s.dataset.msg);
+    cta.textContent = `Pedir cita: ${s.querySelector("span").textContent}`;
+    cta.classList.remove("listo"); void cta.offsetWidth; cta.classList.add("listo");
+  }));
+
+  // Buscador: se escribe solo al principio y luego filtra de verdad lo que escribas
+  const bu = $("#busca");
+  if (bu) {
+    const lis = $$("#resultados li[data-q]"), nada = $("#resultados .nada"), enlace = nada.querySelector("a");
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ");
+    const filtra = () => {
+      const q = norm(bu.value).split(" ").filter(Boolean);
+      let n = 0;
+      lis.forEach((li) => { const ok = q.every((w) => norm(li.dataset.q).includes(w)); li.hidden = !ok || n >= 4; if (ok) n++; });
+      nada.hidden = n > 0;
+      enlace.href = waUrl(`${decodeURIComponent(enlace.dataset.base.split("text=")[1] || "")} ${bu.value}`.trim());
+    };
+    bu.addEventListener("input", filtra);
+    const demo = bu.dataset.demo; let tocado = false;
+    bu.addEventListener("focus", () => { tocado = true; });
+    if (demo && !quieto) { let k = 0; const w = () => { if (tocado) return; bu.value = demo.slice(0, ++k); filtra(); if (k < demo.length) setTimeout(w, 85); }; setTimeout(w, 700); }
+    else if (demo) { bu.value = demo; filtra(); }
+  }
+
+  // Novedades: carrusel que avanza solo, se para al pasar el ratón o con el teclado
+  const nov = $(".novedades");
+  if (nov) {
+    const sl = $$(".sl", nov), dots = $$(".pdots button", nov), barra = $(".barra", nov);
+    let i = 0, t = null; const DUR = 3500; barra.style.setProperty("--dur", DUR + "ms");
+    const ver = (k) => {
+      i = (k + sl.length) % sl.length;
+      sl.forEach((s, j) => { s.classList.toggle("on", j === i); s.setAttribute("aria-hidden", j !== i); });
+      dots.forEach((d, j) => d.setAttribute("aria-current", j === i));
+      barra.classList.remove("va"); void barra.offsetWidth; if (t) barra.classList.add("va");
+    };
+    const play = () => { if (quieto || t) return; t = setInterval(() => ver(i + 1), DUR); ver(i); };
+    const stop = () => { clearInterval(t); t = null; barra.classList.remove("va"); };
+    dots.forEach((d, j) => d.addEventListener("click", () => { stop(); ver(j); }));
+    nov.addEventListener("mouseenter", stop); nov.addEventListener("mouseleave", play);
+    nov.addEventListener("focusin", stop);
+    play();
+  }
+
+  // Antes / después
+  $$(".ad").forEach((ad) => { const r = $("input", ad); const f = () => ad.style.setProperty("--x", r.value + "%"); r.addEventListener("input", f); f(); });
+
+  // Lista por pestañas (con teclado)
+  const tabs = $$("[role=tab]");
+  const sel = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); t.focus(); };
+  tabs.forEach((t, i) => { t.addEventListener("click", () => sel(t)); t.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") sel(tabs[(i + 1) % tabs.length]); if (ev.key === "ArrowLeft") sel(tabs[(i - 1 + tabs.length) % tabs.length]); }); });
+
+  // Galería
+  const g = $("#gal");
+  if (g) { const paso = () => g.clientWidth * 0.8; $("#gNext").onclick = () => g.scrollBy({ left: paso(), behavior: "smooth" }); $("#gPrev").onclick = () => g.scrollBy({ left: -paso(), behavior: "smooth" }); }
+
+  // Aparición al hacer scroll + contador de opiniones
+  const io = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) return; x.target.classList.add("vis"); io.unobserve(x.target); }), { threshold: 0.12 });
+  $$(".rev").forEach((x) => io.observe(x));
+  $$("[data-contar]").forEach((el) => {
+    if (quieto) return; const fin = +el.dataset.contar; el.textContent = "0";
+    const co = new IntersectionObserver(([x]) => { if (!x.isIntersecting) return; co.disconnect(); const t0 = performance.now();
+      const f = (t) => { const p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    co.observe(el);
+  });
+}
+</script>
+<!-- horiqo: cuenta atrás de la propuesta. Solo aparece cuando existe caduca.json (lo crea el Zap al enviarla). -->
+<style>
+#hqCaduca{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#16181d;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);white-space:nowrap}
+#hqCaduca b{color:#c6f432;font-variant-numeric:tabular-nums}
+#hqCaduca a{color:#16181d;background:#c6f432;border-radius:999px;padding:6px 12px;text-decoration:none}
+#hqFin{position:fixed;inset:0;z-index:10000;display:none;place-items:center;background:rgba(22,24,29,.92);color:#fff;text-align:center;padding:24px;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#hqFin div{max-width:420px}#hqFin h2{font-size:26px;margin:0 0 8px}#hqFin a{display:inline-block;margin-top:16px;color:#16181d;background:#c6f432;border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none}
+@media (max-width:480px){#hqCaduca{font-size:13px;bottom:20px;left:12px;right:84px;transform:none;justify-content:center;white-space:normal}#hqCaduca a{display:none}}
+</style>
+<div id="hqCaduca" role="status" aria-live="polite">Esta propuesta caduca en <b id="hqCuenta">48 h</b><a href="mailto:info@horiqo.com?subject=Mi%20propuesta%20de%20web">Responder</a></div>
+<div id="hqFin" role="dialog" aria-labelledby="hqFinT"><div><h2 id="hqFinT">Esta propuesta ha caducado</h2><p>Si todavía te interesa, pídenos una nueva y te la preparamos otra vez.</p><a href="https://horiqo.com/propuesta-web/">Pedir otra propuesta</a></div></div>
+<script>
+(function(){
+  var j=function(u){return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+  Promise.all([j("caduca.json"),j("mantener.json")]).then(function(r){
+    var d=r[0]; if(r[1]) return; // Juan la ha dejado activa (cliente o cambios)
+    var fin=d&&Date.parse(d.caduca); if(!fin) return;
+    var bar=document.getElementById("hqCaduca"), out=document.getElementById("hqCuenta");
+    function pinta(){
+      var ms=fin-Date.now();
+      if(ms<=0){bar.style.display="none";document.getElementById("hqFin").style.display="grid";return false}
+      var h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4);
+      out.textContent=h+" h "+(m<10?"0":"")+m+" min"; bar.style.display="flex"; return true;
+    }
+    if(pinta()) setInterval(pinta,30000);
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

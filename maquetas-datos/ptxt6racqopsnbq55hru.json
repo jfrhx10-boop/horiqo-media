@@ -87,14 +87,15 @@
  "telefono": "+34696396960",
  "whatsapp": "34696396960",
  "frase": "Restaurante. Escríbenos por WhatsApp y te respondemos en el día.",
- "logo": "https://horiqo.com/wp-content/uploads/2026/12/logo-juanfe-ramirez-YUmdInG1CH-0.jpg",
  "fotos": {
-  "portada": "https://horiqo.com/wp-content/uploads/2026/12/foto-juanfe-ramirez-jz32cUbfSX-0.jpg",
+  "portada": "fotos/hero.jpg",
   "galeria": [
-   "https://horiqo.com/wp-content/uploads/2026/12/foto-juanfe-ramirez-jz32cUbfSX-0.jpg"
+   "fotos/g1.jpg",
+   "fotos/g2.jpg",
+   "fotos/g3.jpg"
   ]
  },
- "creditos_fotos": "",
+ "creditos_fotos": "Fotos: Jason Zeis, Paul y Christopher Jolly en Unsplash",
  "aviso": "Propuesta de horiqo para JUANFE RAMIREZ · los textos y fotos son de ejemplo",
  "horario": {},
  "direccion": {}
