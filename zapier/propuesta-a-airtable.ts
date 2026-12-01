@@ -25,7 +25,7 @@ const InputSchema = z
   .object({
     id: txt, negocio: txt, nombre: txt, email: txt, telefono: txt,
     sector: txt, detalle: txt, precio: txt, tipoWeb: txt, extras: txt, plazo: txt,
-    dominio: txt, dominioNombre: txt, url: txt, estado: txt, fecha: txt,
+    dominio: txt, dominioNombre: txt, dominio_web: txt, url: txt, estado: txt, fecha: txt,
     portada_url: txt, fotos_urls: txt, logo_url: txt, archivos_urls: txt,
   })
   .loose();
@@ -34,7 +34,9 @@ const s = (v: unknown) => (v === null || v === undefined ? "" : String(v).trim()
 const urls = (v: unknown) => s(v).split(/[\s,]+/).filter((u) => /^https:\/\//.test(u));
 
 // Claves que no aportan al leerlas en Airtable (o que ya van en su columna)
-const OCULTAS = new Set(["token", "codigo", "acepta", "verificado", "pagina", "fotos", "logo", "cartaArchivos"]);
+const OCULTAS = new Set(["token", "codigo", "acepta", "verificado", "pagina", "fotos", "logo", "cartaArchivos", "fotos_b64", "logo_b64"]);
+const B64 = /^[A-Za-z0-9+/=\s]+$/;
+const lista = (v: unknown): string[] => (Array.isArray(v) ? v : typeof v === "string" && v ? v.split(",") : []).map((x) => String(x).replace(/\s/g, "")).filter((x) => x.length > 100 && B64.test(x));
 
 const workflow = defineDurable({
   name: "horiqo-propuesta-a-airtable",
@@ -50,7 +52,7 @@ const workflow = defineDurable({
     const web = urls(input.url)[0] ?? "";
     const fotos = urls(input.fotos_urls);
     const portada = urls(input.portada_url)[0] ?? fotos[0] ?? "";
-    const dominio = s(input.dominioNombre) || s(input.dominio);
+    const dominio = s(input.dominioNombre) || s(input.dominio) || s(input.dominio_web);
     const idWp = Number(s(input.id)) || undefined;
 
     const respuestas = Object.entries(rawInput && typeof rawInput === "object" ? (rawInput as Record<string, unknown>) : {})
@@ -66,11 +68,34 @@ const workflow = defineDurable({
     });
     const maquetaUrl = `${MAQUETAS}/${token}/`;
 
+    // Fotos y logo: llegan reducidos en base64 (horiqo.com no deja bajarlos desde fuera) y se guardan junto a la maqueta
+    const crudo = rawInput && typeof rawInput === "object" ? (rawInput as Record<string, unknown>) : {};
+    const subir = (ruta: string, contenido: string) =>
+      sdk.fetch(`https://api.github.com/repos/${REPO}/contents/maquetas/${token}/${ruta}`, {
+        connection: GITHUB_CONNECTION,
+        method: "PUT",
+        headers: { Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ message: `Foto de maqueta ${token}: ${ruta}`, content: contenido }),
+      }).then(async (r) => ({ ok: r.ok, status: r.status }));
+    const fotosB64 = lista(crudo.fotos_b64).slice(0, 8);
+    const fotosLocales: string[] = [];
+    for (const [i, b64] of fotosB64.entries()) {
+      const r = await ctx.step(`upload-foto-${i}`, async () => subir(`fotos/c${i}.jpg`, b64));
+      if (r.ok) fotosLocales.push(`fotos/c${i}.jpg`);
+    }
+    const logoB64 = lista(crudo.logo_b64)[0] ?? "";
+    let logoLocal = "";
+    if (logoB64) {
+      const r = await ctx.step("upload-logo", async () => subir("fotos/logo.png", logoB64));
+      if (r.ok) logoLocal = "fotos/logo.png";
+    }
+
     // Lo que necesita la maqueta (sin email ni datos de la verificación)
-    const pedido = Object.fromEntries(
-      Object.entries(rawInput && typeof rawInput === "object" ? (rawInput as Record<string, unknown>) : {})
-        .filter(([k]) => !OCULTAS.has(k) && k !== "email"),
+    const pedido: Record<string, unknown> = Object.fromEntries(
+      Object.entries(crudo).filter(([k]) => !OCULTAS.has(k) && k !== "email"),
     );
+    if (fotosLocales.length) pedido.fotos_urls = fotosLocales;
+    if (logoLocal) pedido.logo_url = logoLocal;
 
     await ctx.step("request-maqueta-github", async () =>
       sdk.runAction({
