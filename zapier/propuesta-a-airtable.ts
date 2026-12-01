@@ -8,6 +8,10 @@ const AIRTABLE_APP_KEY = "AirtableCLIAPI";
 const AIRTABLE_CONNECTION = "airtable_horiqo";
 const BASE_ID = "appXowydYacjo83sp"; // horiqo · Propuestas web
 const TABLE_ID = "tbldeqdLnYW5QppnO"; // Propuestas
+const GITHUB_APP_KEY = "GitHubCLIAPI";
+const GITHUB_CONNECTION = "github_horiqo";
+const REPO = "jfrhx10-boop/horiqo-media";
+const MAQUETAS = "https://horiqo-maquetas.vercel.app"; // proyecto Vercel con raíz en maquetas/
 
 const SECTORES = ["Restaurante o bar", "Clínica o salud", "Distribución o recambios", "Autónomo o servicios", "Comercio o tienda", "Otro"];
 
@@ -50,6 +54,35 @@ const workflow = defineDurable({
       .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : s(v)}`)
       .join("\n");
 
+    // Enlace secreto de la maqueta: 20 letras/números al azar (se guarda en el diario para que no cambie al reintentar)
+    const token = await ctx.step("create-maqueta-token", async () => {
+      const abc = "abcdefghijkmnopqrstuvwxyz23456789";
+      const bytes = crypto.getRandomValues(new Uint8Array(20));
+      return Array.from(bytes, (b) => abc[b % abc.length]).join("");
+    });
+    const maquetaUrl = `${MAQUETAS}/${token}/`;
+
+    // Lo que necesita la maqueta (sin email ni datos de la verificación)
+    const pedido = Object.fromEntries(
+      Object.entries(rawInput && typeof rawInput === "object" ? (rawInput as Record<string, unknown>) : {})
+        .filter(([k]) => !OCULTAS.has(k) && k !== "email"),
+    );
+
+    await ctx.step("request-maqueta-github", async () =>
+      sdk.runAction({
+        appKey: GITHUB_APP_KEY,
+        actionType: "write",
+        actionKey: "create_file",
+        connection: GITHUB_CONNECTION,
+        inputs: {
+          repo: REPO,
+          path: `maquetas-pedidos/${token}.json`,
+          message: `Pedido de maqueta: ${(negocio || "propuesta").slice(0, 60)}`,
+          content: JSON.stringify(pedido, null, 1),
+        },
+      }),
+    );
+
     // Solo se mandan los campos con valor (Airtable rechaza fechas o adjuntos vacíos)
     const campos = Object.fromEntries(Object.entries({
       fields__fldGeDGfpIuKtPIzC: negocio || "(sin nombre)",
@@ -66,6 +99,7 @@ const workflow = defineDurable({
       fields__fldsGurWdajO5Oa7I: s(input.plazo),
       fields__fldk9nGCCrbcty0Uk: dominio,
       fields__fldnDT98ZRKz52Ju5: web,
+      fields__flde6sqTWZi65VQ5b: maquetaUrl,
       fields__fld9UQGkfpNQPR7La: portada,
       fields__flddbR8MVeCllsfva: fotos.join(","),
       fields__fldFGuY39AQj9DnCB: urls(input.logo_url)[0] ?? "",
@@ -84,7 +118,7 @@ const workflow = defineDurable({
       }),
     );
 
-    return { airtable: fila.data[0]?.id ?? null, negocio, sector, precio };
+    return { airtable: fila.data[0]?.id ?? null, negocio, sector, precio, maqueta: maquetaUrl };
   },
 });
 
