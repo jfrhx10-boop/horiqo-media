@@ -34,7 +34,10 @@ DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"
 NOMBRE_DIA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 SCHEMA_DIA = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
-c1 = D["colores"]["principal"]; c2 = D["colores"]["acento"]
+import re
+hexok = lambda c, d: c if re.fullmatch(r"#[0-9a-fA-F]{6}", str(c or "")) else d  # nada que no sea un color entra en el CSS
+c1 = hexok(D["colores"].get("principal"), "#16181d"); c2 = hexok(D["colores"].get("acento"), "#c6f432")
+jsonseguro = lambda o: json.dumps(o, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")  # no se puede cerrar el <script>
 dirc = D.get("direccion", {})
 dir_txt = ", ".join(x for x in [dirc.get("calle"), f'{dirc.get("cp","")} {dirc.get("ciudad","")}'.strip()] if x)
 maps = "https://www.google.com/maps/search/?api=1&query=" + "+".join((D["nombre"] + " " + dir_txt).split())
@@ -169,7 +172,7 @@ WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0
 css = open(os.path.join(AQUI, "base.css"), encoding="utf-8").read()
 js = open(os.path.join(AQUI, "base.js"), encoding="utf-8").read()
 vars_css = f':root{{--c1:{c1};--c2:{c2};--ink:{T["ink"]};--paper:{T["papel"]};--fd:{T["fd"]};--fb:{T["fb"]};--pd:{T["pd"]};--r:{T["radio"]}}}'
-cfg = json.dumps({"horario": D.get("horario", {}), "wa": wa}, ensure_ascii=False)
+cfg = jsonseguro({"horario": D.get("horario", {}), "wa": re.sub(r"\D", "", str(wa))})
 titulo = " · ".join(x for x in [D["nombre"], " ".join(x for x in [" y ".join(D.get("cocina", [])[:2]) or D.get("actividad", ""), ("en " + dirc["ciudad"]) if dirc.get("ciudad") else ""] if x)] if x)
 
 page = f"""<!DOCTYPE html>
@@ -188,7 +191,7 @@ page = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{T["fuentes"]}&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="{e(foto)}">
-<script type="application/ld+json">{json.dumps(sch, ensure_ascii=False)}</script>
+<script type="application/ld+json">{jsonseguro(sch)}</script>
 <style>{vars_css}
 {css}</style>
 </head>

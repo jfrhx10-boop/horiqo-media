@@ -2,7 +2,7 @@
 /**
  * Plugin Name: horiqo · Propuestas automáticas
  * Description: Verificación por código de email, control de duplicados y límites para el cuestionario «Tu web desde 249 €». Envía las solicitudes verificadas a Zapier.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: horiqo
  */
 
@@ -14,6 +14,8 @@ define('HQP_MAX_CODIGOS', 3);                    // códigos por email y hora
 define('HQP_MAX_FALLOS', 5);                     // intentos fallidos por código
 define('HQP_MAX_IP_HORA', 6);                    // peticiones de código por IP y hora
 define('HQP_MAX_DIA', 20);                       // propuestas al día; el resto queda en cola
+define('HQP_TOPE_DIA', 60);                      // tope duro: a partir de aquí no se aceptan más ese día
+define('HQP_MAX_CODIGOS_HORA', 40);              // códigos enviados en total por hora (que nadie use el servidor para mandar correos)
 
 /* ── Tabla de solicitudes ───────────────────────────────── */
 register_activation_hook(__FILE__, function () {
@@ -56,11 +58,31 @@ function hqp_ajustes() {
         <tr><th>Clave secreta de Turnstile</th><td><input class="regular-text" name="hqp_turnstile_secret" value="<?php echo esc_attr(get_option('hqp_turnstile_secret')); ?>"><p class="description">Opcional. Si se rellena, se exige el «no soy un robot» invisible.</p></td></tr>
         <tr><th>Dominio permitido</th><td><input class="regular-text" name="hqp_origen" value="<?php echo esc_attr(get_option('hqp_origen', home_url())); ?>"></td></tr>
       </table><?php submit_button(); ?></form>
-    <p>Solicitudes guardadas: <b><?php echo $n; ?></b></p></div>
+    <p>Solicitudes guardadas: <b><?php echo $n; ?></b></p>
+    <h2>Borrar los datos de una persona</h2><p>Si alguien pide que borremos sus datos, escribe su email. Se borra su solicitud (los archivos subidos hay que quitarlos a mano de Medios).</p>
+    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="hqp_borrar"><?php wp_nonce_field('hqp_borrar'); ?>
+      <input type="email" name="email" class="regular-text" required> <?php submit_button('Borrar', 'delete', 'submit', false); ?></form></div>
 <?php }
 
+add_action('admin_post_hqp_borrar', function () {
+    if (!current_user_can('manage_options')) wp_die('No permitido');
+    check_admin_referer('hqp_borrar');
+    global $wpdb;
+    $email = hqp_email($_POST['email'] ?? '');
+    $n = $email ? (int) $wpdb->delete($wpdb->prefix . HQP_TABLA, ['email' => $email]) : 0;
+    wp_safe_redirect(add_query_arg('borradas', $n, admin_url('options-general.php?page=hqp'))); exit;
+});
+
 /* ── Utilidades ─────────────────────────────────────────── */
-function hqp_ip() { return sanitize_text_field($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? ''); }
+// Solo REMOTE_ADDR: las cabeceras tipo CF-Connecting-IP o X-Forwarded-For las puede inventar cualquiera y saltarse los límites.
+function hqp_ip() { return sanitize_text_field($_SERVER['REMOTE_ADDR'] ?? ''); }
+// Texto que va en un email: sin enlaces ni saltos de línea, corto. Evita que alguien use nuestro correo para mandar spam a terceros.
+function hqp_texto_email($t) {
+    $t = preg_replace('#(https?://|www\.)\S*#i', '', (string) $t);
+    $t = preg_replace('/[^\p{L}\p{N} .\'-]/u', '', $t);
+    return mb_substr(trim($t), 0, 40);
+}
+function hqp_nombre_archivo($pre, $neg, $k, $ext) { return $pre . '-' . sanitize_title(mb_substr((string) $neg, 0, 40)) . '-' . wp_generate_password(10, false) . "-$k.$ext"; }
 function hqp_email($e) { $e = strtolower(trim((string) $e)); return is_email($e) ? $e : ''; }
 function hqp_tel($t) {
     $t = preg_replace('/[\s.\-()]/', '', (string) $t);
@@ -99,7 +121,7 @@ function hqp_turnstile_ok($token) {
     $j = json_decode(wp_remote_retrieve_body($r), true);
     return !empty($j['success']);
 }
-function hqp_res($ok, $extra = []) { return new WP_REST_Response(array_merge(['ok' => $ok], $extra), 200); }
+function hqp_res($ok, $extra = []) { $r = new WP_REST_Response(array_merge(['ok' => $ok], $extra), 200); $r->header('Cache-Control', 'no-store'); return $r; }
 
 /* ── Endpoints: /wp-json/horiqo/v1/{codigo,verificar,enviar} ─ */
 add_action('rest_api_init', function () {
@@ -116,14 +138,16 @@ add_action('rest_api_init', function () {
         if (!hqp_turnstile_ok($r['turnstile'])) return hqp_res(false, ['motivo' => 'robot']);
         if (hqp_contar('hqp_ip_' . md5(hqp_ip()), HOUR_IN_SECONDS) > HQP_MAX_IP_HORA) return hqp_res(false, ['motivo' => 'limite']);
         if (hqp_contar('hqp_em_' . md5($email), HOUR_IN_SECONDS) > HQP_MAX_CODIGOS) return hqp_res(false, ['motivo' => 'limite']);
+        if (hqp_contar('hqp_global_' . gmdate('YmdH'), HOUR_IN_SECONDS) > HQP_MAX_CODIGOS_HORA) return hqp_res(false, ['motivo' => 'limite']);
         if (hqp_existe($email, $tel)) {
+            // Misma respuesta que si fuera nuevo: así nadie puede averiguar quién nos ha pedido propuesta.
             hqp_aviso_duplicado($email, $nombre);
-            return hqp_res(false, ['motivo' => 'duplicado']);
+            return hqp_res(true);
         }
         $codigo = (string) random_int(100000, 999999);
         set_transient('hqp_cod_' . md5($email), ['hash' => wp_hash_password($codigo), 'fallos' => 0, 'tel' => $tel], HQP_CADUCA);
         $enviado = wp_mail($email, "Tu código de horiqo: $codigo",
-            "Hola $nombre,\n\nTu código para pedir tu propuesta es: $codigo\n\nCaduca en 10 minutos. Si no lo has pedido tú, ignora este email.\n\nhoriqo · info@horiqo.com",
+            "Hola " . hqp_texto_email($nombre) . ",\n\nTu código para pedir tu propuesta es: $codigo\n\nCaduca en 10 minutos. Si no lo has pedido tú, ignora este email.\n\nhoriqo · info@horiqo.com",
             ['From: horiqo <info@horiqo.com>']);
         return hqp_res((bool) $enviado, $enviado ? [] : ['motivo' => 'email']);
     }]);
@@ -155,6 +179,9 @@ add_action('rest_api_init', function () {
         if (!$tok) return hqp_res(false, ['motivo' => 'token']);
         delete_transient('hqp_tok_' . $token);
         $datos = $r->get_json_params();
+        if (!is_array($datos)) return hqp_res(false, ['motivo' => 'datos']);
+        $hoy = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}" . HQP_TABLA . " WHERE creado >= %s", current_time('Y-m-d 00:00:00')));
+        if ($hoy >= HQP_TOPE_DIA) return hqp_res(false, ['motivo' => 'limite']);
         $dom = hqp_dominio(esc_url_raw($datos['url'] ?? ''));
         if (hqp_existe($tok['email'], $tok['tel'], $dom)) return hqp_res(false, ['motivo' => 'duplicado']);
 
@@ -162,9 +189,9 @@ add_action('rest_api_init', function () {
         $logo_url = '';
         if (!empty($datos['logo']) && preg_match('#^data:image/(png|jpe?g|webp|svg\+xml);base64,#', $datos['logo'], $m)) {
             $bin = base64_decode(substr($datos['logo'], strpos($datos['logo'], ',') + 1));
-            if ($bin && strlen($bin) <= 5 * MB_IN_BYTES && $m[1] !== 'svg+xml') {
+            if ($bin && strlen($bin) <= 5 * MB_IN_BYTES && $m[1] !== 'svg+xml' && @getimagesizefromstring($bin)) {
                 $ext = $m[1] === 'jpeg' ? 'jpg' : $m[1];
-                $up = wp_upload_bits('logo-' . sanitize_title($datos['negocio'] ?? 'cliente') . '-' . time() . '.' . $ext, null, $bin);
+                $up = wp_upload_bits(hqp_nombre_archivo('logo', $datos['negocio'] ?? 'cliente', 0, $ext), null, $bin);
                 if (empty($up['error'])) $logo_url = $up['url'];
             }
         }
@@ -177,7 +204,7 @@ add_action('rest_api_init', function () {
             $bin = base64_decode(substr($f['datos'], strpos($f['datos'], ',') + 1));
             if (!$bin || strlen($bin) > 10 * MB_IN_BYTES) continue;
             $ext = $tipos[strtolower($m[1])];
-            $up = wp_upload_bits('archivo-' . sanitize_title($datos['negocio'] ?? 'cliente') . '-' . time() . "-$k.$ext", null, $bin);
+            $up = wp_upload_bits(hqp_nombre_archivo('archivo', $datos['negocio'] ?? 'cliente', $k, $ext), null, $bin);
             if (empty($up['error'])) $carta_urls[] = $up['url'];
         }
         // Fotos del negocio (ya comprimidas en el navegador): solo imágenes reales, máx. 12 de 4 MB. La portada va primero.
@@ -190,13 +217,13 @@ add_action('rest_api_init', function () {
             $bin = base64_decode(substr($f['datos'], strpos($f['datos'], ',') + 1));
             if (!$bin || strlen($bin) > 4 * MB_IN_BYTES || !@getimagesizefromstring($bin)) continue;
             $ext = $m[1] === 'jpeg' ? 'jpg' : $m[1];
-            $up = wp_upload_bits('foto-' . sanitize_title($datos['negocio'] ?? 'cliente') . '-' . time() . "-$k.$ext", null, $bin);
+            $up = wp_upload_bits(hqp_nombre_archivo('foto', $datos['negocio'] ?? 'cliente', $k, $ext), null, $bin);
             if (empty($up['error'])) $fotos_urls[] = $up['url'];
         }
+        foreach (['colorPrincipal', 'colorAcento', 'colorPropio'] as $c) if (isset($datos[$c]) && !preg_match('/^#[0-9a-fA-F]{6}$/', (string) $datos[$c])) $datos[$c] = '';
         unset($datos['logo'], $datos['cartaArchivos'], $datos['fotos'], $datos['token'], $datos['codigo']);
         $datos['fotos_urls'] = $fotos_urls;
 
-        $hoy = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}" . HQP_TABLA . " WHERE creado >= %s", current_time('Y-m-d 00:00:00')));
         $estado = $hoy >= HQP_MAX_DIA ? 'cola' : 'verificado';
         $wpdb->insert($wpdb->prefix . HQP_TABLA, [
             'creado' => current_time('mysql'), 'email' => $tok['email'], 'telefono' => $tok['tel'], 'dominio' => $dom,
@@ -219,7 +246,7 @@ function hqp_aviso_duplicado($email, $nombre) {
     if (get_transient('hqp_dup_' . md5($email))) return; // como mucho un aviso al día
     set_transient('hqp_dup_' . md5($email), 1, DAY_IN_SECONDS);
     wp_mail($email, 'Ya tienes tu propuesta de horiqo',
-        "Hola $nombre,\n\nYa nos pediste una propuesta con estos datos. Si no la encuentras, respóndenos a este email y te la reenviamos.\n\nhoriqo · info@horiqo.com",
+        "Hola " . hqp_texto_email($nombre) . ",\n\nYa nos pediste una propuesta con estos datos. Si no la encuentras, respóndenos a este email y te la reenviamos.\n\nhoriqo · info@horiqo.com",
         ['From: horiqo <info@horiqo.com>']);
 }
 
