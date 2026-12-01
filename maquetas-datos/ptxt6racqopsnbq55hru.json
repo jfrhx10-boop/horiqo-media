@@ -1,0 +1,101 @@
+{
+ "tema": "hosteleria",
+ "fotos_carpeta": "hosteleria",
+ "cta": {
+  "texto": "Reservar por WhatsApp",
+  "mensaje": "Hola, quería reservar mesa"
+ },
+ "cta2": "Ver la carta",
+ "meta_extra": "Carta, horario y reservas.",
+ "schema_tipo": "Restaurant",
+ "actividad": "Restaurante",
+ "protagonista": {
+  "modo": "pizarra",
+  "titulo": "Hoy te recomendamos",
+  "items": [
+   {
+    "texto": "Plato del día",
+    "valor": ""
+   },
+   {
+    "texto": "Pescado de lonja",
+    "valor": ""
+   },
+   {
+    "texto": "Postre casero",
+    "valor": ""
+   }
+  ]
+ },
+ "lista": {
+  "id": "carta",
+  "titulo": "Nuestra carta",
+  "nav": "Carta",
+  "nota": "Pregunta por los platos fuera de carta.",
+  "secciones": [
+   {
+    "seccion": "Entrantes",
+    "items": [
+     {
+      "nombre": "Entrante 1"
+     },
+     {
+      "nombre": "Entrante 2"
+     }
+    ]
+   },
+   {
+    "seccion": "Principales",
+    "items": [
+     {
+      "nombre": "Principal 1"
+     },
+     {
+      "nombre": "Principal 2"
+     }
+    ]
+   },
+   {
+    "seccion": "Postres",
+    "items": [
+     {
+      "nombre": "Postre 1"
+     }
+    ]
+   }
+  ]
+ },
+ "bloques": [
+  {
+   "tipo": "chips",
+   "titulo": "Antes de venir",
+   "nota": "",
+   "items": [
+    "Reservas para grupos",
+    "Menú del día",
+    "Opciones sin gluten",
+    "Terraza",
+    "Accesible"
+   ]
+  }
+ ],
+ "colores": {
+  "principal": "#123c69",
+  "acento": "#e8d9b5"
+ },
+ "nombre": "JUANFE RAMIREZ",
+ "telefono": "+34696396960",
+ "whatsapp": "34696396960",
+ "frase": "Restaurante. Escríbenos por WhatsApp y te respondemos en el día.",
+ "logo": "https://horiqo.com/wp-content/uploads/2026/12/logo-juanfe-ramirez-YUmdInG1CH-0.jpg",
+ "fotos": {
+  "portada": "https://horiqo.com/wp-content/uploads/2026/12/foto-juanfe-ramirez-jz32cUbfSX-0.jpg",
+  "galeria": [
+   "https://horiqo.com/wp-content/uploads/2026/12/foto-juanfe-ramirez-jz32cUbfSX-0.jpg"
+  ]
+ },
+ "creditos_fotos": "",
+ "aviso": "Propuesta de horiqo para JUANFE RAMIREZ · los textos y fotos son de ejemplo",
+ "horario": {},
+ "direccion": {}
+}
