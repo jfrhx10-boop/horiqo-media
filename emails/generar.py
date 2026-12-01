@@ -64,16 +64,33 @@ T["propuesta"]=dict(asunto="{{{NEGOCIO}}}: tu propuesta de web está lista",
     +boton("Ver mi propuesta","{{{MAQUETA_URL}}}")
     +resumen([("Tipo de web","{{{TIPO_WEB}}}"),("Extras","{{{EXTRAS}}}"),("Plazo","{{{PLAZO}}}"),("Precio","{{{PRECIO}}} € + IVA")])
     +p("¿Quieres cambiar algo? Responde a este correo con lo que sea: textos, colores, fotos o secciones. Si te encaja tal cual, dinos «adelante» y nos ponemos con ella.")
-    +nota("Es una propuesta: los textos y fotos son de ejemplo hasta que nos pases los tuyos.")),
-  texto="Hola {{{NOMBRE}}},\n\nHemos preparado la primera versión de la web de {{{NEGOCIO}}}:\n{{{MAQUETA_URL}}}\n\nTipo de web: {{{TIPO_WEB}}}\nExtras: {{{EXTRAS}}}\nPlazo: {{{PLAZO}}}\nPrecio: {{{PRECIO}}} € + IVA\n\n¿Quieres cambiar algo? Responde a este correo. Si te encaja, dinos «adelante».\n\nhoriqo · horiqo.com",
+    +nota("La propuesta está disponible durante 48 horas. Los textos y fotos son de ejemplo hasta que nos pases los tuyos.")),
+  texto="Hola {{{NOMBRE}}},\n\nHemos preparado la primera versión de la web de {{{NEGOCIO}}}:\n{{{MAQUETA_URL}}}\n\nTipo de web: {{{TIPO_WEB}}}\nExtras: {{{EXTRAS}}}\nPlazo: {{{PLAZO}}}\nPrecio: {{{PRECIO}}} € + IVA\n\nEstá disponible durante 48 horas. ¿Quieres cambiar algo? Responde a este correo. Si te encaja, dinos «adelante».\n\nhoriqo · horiqo.com",
   vars={"NOMBRE":"","NEGOCIO":"tu negocio","MAQUETA_URL":"https://horiqo.com","TIPO_WEB":"Web Light","EXTRAS":"Ninguno","PLAZO":"A convenir","PRECIO":"249"})
-T["recordatorio"]=dict(asunto="¿Has podido ver la web de {{{NEGOCIO}}}?",
-  html=base("Tu propuesta sigue disponible.", titular="¿Le has echado un vistazo?", etiqueta="{{{NEGOCIO}}}", cuerpo=
-    p("Hola {{{NOMBRE}}}, hace unos días te mandamos la propuesta de web para <strong>{{{NEGOCIO}}}</strong>. Sigue disponible aquí:")
+T["recordatorio"]=dict(asunto="{{{NEGOCIO}}}: tu propuesta caduca mañana",
+  html=base("Te quedan 24 horas para ver tu propuesta.", titular="Te quedan 24 horas", etiqueta="Propuesta para {{{NEGOCIO}}}", cuerpo=
+    p("Hola {{{NOMBRE}}}, ayer te mandamos la propuesta de web para <strong>{{{NEGOCIO}}}</strong>. Estará disponible hasta mañana a esta hora:")
     +boton("Ver mi propuesta","{{{MAQUETA_URL}}}")
     +p("Si tienes dudas o quieres algún cambio, responde a este correo. Y si ahora no es el momento, también nos vale saberlo.")),
-  texto="Hola {{{NOMBRE}}},\n\nHace unos días te mandamos la propuesta de web para {{{NEGOCIO}}}. Sigue disponible aquí:\n{{{MAQUETA_URL}}}\n\nSi tienes dudas o quieres algún cambio, responde a este correo.\n\nhoriqo · horiqo.com",
+  texto="Hola {{{NOMBRE}}},\n\nAyer te mandamos la propuesta de web para {{{NEGOCIO}}}. Estará disponible hasta mañana a esta hora:\n{{{MAQUETA_URL}}}\n\nSi tienes dudas o quieres algún cambio, responde a este correo.\n\nhoriqo · horiqo.com",
   vars={"NOMBRE":"","NEGOCIO":"tu negocio","MAQUETA_URL":"https://horiqo.com"})
+# Internos (para Juan)
+T["revision"]=dict(asunto="Revisar: {{{NEGOCIO}}} · {{{PRECIO}}} €",
+  html=base("Nueva propuesta lista para revisar.", titular="Nueva propuesta para revisar", etiqueta="{{{NEGOCIO}}} · {{{SECTOR}}}", cuerpo=
+    p("Ha entrado una propuesta nueva. La maqueta tarda uno o dos minutos en estar publicada.")
+    +boton("Ver la maqueta","{{{MAQUETA_URL}}}")
+    +resumen([("Contacto","{{{NOMBRE}}}"),("Teléfono","{{{TELEFONO}}}"),("Email","{{{EMAIL}}}"),("Tipo de negocio","{{{DETALLE}}}"),("Tipo de web","{{{TIPO_WEB}}}"),("Extras","{{{EXTRAS}}}"),("Plazo","{{{PLAZO}}}"),("Fotos propias","{{{FOTOS}}}"),("Precio","{{{PRECIO}}} € + IVA")])
+    +boton("Aprobar en Airtable","{{{AIRTABLE_URL}}}")
+    +nota("Para enviarla, pon la fila en «Aprobada». Al cliente le llega el correo y empieza su cuenta atrás de 48 horas; después te mando el botón de WhatsApp.")),
+  texto="Nueva propuesta: {{{NEGOCIO}}} ({{{SECTOR}}})\nMaqueta: {{{MAQUETA_URL}}}\nContacto: {{{NOMBRE}}} · {{{TELEFONO}}} · {{{EMAIL}}}\nPrecio: {{{PRECIO}}} € + IVA\n\nAprobar: {{{AIRTABLE_URL}}}",
+  vars={"NEGOCIO":"","SECTOR":"","MAQUETA_URL":"https://horiqo.com","NOMBRE":"","TELEFONO":"","EMAIL":"","DETALLE":"","TIPO_WEB":"","EXTRAS":"","PLAZO":"","FOTOS":"","PRECIO":"249","AIRTABLE_URL":"https://airtable.com"})
+T["enviada"]=dict(asunto="Enviada: {{{NEGOCIO}}} · mándala por WhatsApp",
+  html=base("Propuesta enviada. Falta el WhatsApp.", titular="Propuesta enviada", etiqueta="{{{NEGOCIO}}}", cuerpo=
+    p("{{{NOMBRE}}} ya tiene la propuesta en su correo. La cuenta atrás termina el <strong>{{{CADUCA}}}</strong>; a las 24 horas le llega el recordatorio y a las 48 la maqueta se borra.")
+    +boton("Mandar por WhatsApp","{{{WHATSAPP_URL}}}")
+    +nota("El botón abre WhatsApp con el mensaje ya escrito para {{{TELEFONO}}}. Solo tienes que pulsar enviar.")),
+  texto="{{{NOMBRE}}} ({{{NEGOCIO}}}) ya tiene la propuesta. Caduca el {{{CADUCA}}}.\nMandar por WhatsApp: {{{WHATSAPP_URL}}}",
+  vars={"NEGOCIO":"","NOMBRE":"","CADUCA":"","WHATSAPP_URL":"https://wa.me/","TELEFONO":""})
 json.dump(T,open("plantillas.json","w"),ensure_ascii=False,indent=1)
 for k,v in T.items(): open(f"{k}.html","w").write(v["html"])
 print("ok")

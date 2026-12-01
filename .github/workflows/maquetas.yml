@@ -4,7 +4,7 @@ name: Generar maquetas de propuestas
 # Vercel (proyecto horiqo-maquetas, carpeta maquetas/) lo publica solo.
 on:
   push:
-    paths: ["maquetas-pedidos/*.json"]
+    paths: ["maquetas-pedidos/*.json", "maquetas-borrar/*.json"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -33,9 +33,20 @@ jobs:
             fi
             git rm -q "$f"
           done
+      - name: Borrar caducadas
+        run: |
+          shopt -s nullglob
+          for f in maquetas-borrar/*.json; do
+            token=$(basename "$f" .json)
+            if [[ "$token" =~ ^[a-z0-9]{16,40}$ ]]; then
+              git rm -rq --ignore-unmatch "maquetas/$token" "maquetas-datos/$token.json"
+              echo "borrada $token"
+            fi
+            git rm -q "$f"
+          done
       - name: Guardar
         run: |
           git config user.name "horiqo-bot"; git config user.email "info@horiqo.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Maquetas generadas"
+          git diff --cached --quiet || git commit -m "Maquetas: generadas o borradas"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 3; done

@@ -55,10 +55,14 @@ else:
         shutil.copy(os.path.join(AQUI, "..", pb), os.path.join(dst, "hero.jpg"))
         D["creditos_fotos"] = D["creditos_fotos"].replace("Fotos: ", f'Fotos: {D["credito_portada"]}, ')
     # En las novedades sin fotos propias no se ponen fotos de banco de productos que no son suyos
-D["aviso"] = f'Propuesta para {D["nombre"]} · borrador de horiqo pendiente de revisar'
+D["aviso"] = f'Propuesta de horiqo para {D["nombre"]} · los textos y fotos son de ejemplo'
 D["horario"] = A.get("horario") or {}
 # Sin dirección todavía: el bloque de «Cómo llegar» se queda con el botón de Maps por nombre
 D["direccion"] = A.get("direccion") or {}
 
 json.dump(D, open(os.path.join(OUT, "datos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 subprocess.run([sys.executable, os.path.join(AQUI, "construir.py"), os.path.join(OUT, "datos.json"), os.path.join(OUT, "index.html")], check=True)
+# Cuenta atrás de 48 h: el bloque solo se ve cuando el Zap crea caduca.json al enviar la propuesta
+idx = os.path.join(OUT, "index.html"); html = open(idx, encoding="utf-8").read()
+html = html.replace("</body>", open(os.path.join(AQUI, "caduca.html"), encoding="utf-8").read() + "</body>", 1)
+open(idx, "w", encoding="utf-8").write(html)
